@@ -3,7 +3,7 @@
 import { encodePathParam, withQuery } from '@aionix/client-core';
 import type { CallEngine, CallOptions } from '@aionix/client-core';
 import { OPERATIONS } from './catalog.js';
-import type { ProviderhubProviderChipResolveResponse, ProviderhubProviderIconReadQuery, ProviderhubProviderIconReadResponse, ProviderhubProviderListQuery, ProviderhubProviderListResponse, ProviderhubProviderReadResponse } from './types.js';
+import type { ProviderhubProviderBuiltinListResponse, ProviderhubProviderChipResolveResponse, ProviderhubProviderIconReadQuery, ProviderhubProviderIconReadResponse, ProviderhubProviderListQuery, ProviderhubProviderListResponse, ProviderhubProviderReadResponse } from './types.js';
 import type { ResolveProviderChipsRequest } from "@aionix/client-types/providerhub";
 
 /** The `providerhub` service. */
@@ -23,6 +23,23 @@ export class ProviderhubProviderResource {
   /** Not part of the public API. */
   constructor(engine: CallEngine) {
     this.#engine = engine;
+  }
+
+  /**
+   * List built-in providers
+   *
+   * List the built-in Providers shipped with the product
+   *
+   * List the built-in Providers shipped with this product. Resources are filed under one with its trn:providerhub:system:global:provider/<key> TRN.
+   *
+   * Replay: has no effect; retried after an attempt with an unknown result.
+   * Declared errors: `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`.
+   *
+   * @param options Call options.
+   * @throws {AionixCallError} when the call fails, summarized over its attempts.
+   */
+  builtinList(options?: CallOptions): Promise<ProviderhubProviderBuiltinListResponse> {
+    return this.#engine.call<ProviderhubProviderBuiltinListResponse>(OPERATIONS.providerhub_provider_builtin_list, { path: `/builtin-providers` }, options);
   }
 
   /**

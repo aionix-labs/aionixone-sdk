@@ -37,6 +37,34 @@ class ProviderhubProviderResource:
         """Not part of the public API."""
         self._engine = engine
 
+    def builtin_list(
+        self,
+        *,
+        timeout: float | None = None,
+    ) -> _types_providerhub.BuiltinProviderListResponse:
+        """List built-in providers
+
+        List the built-in Providers shipped with the product
+
+        List the built-in Providers shipped with this product. Resources are filed under one with its trn:providerhub:system:global:provider/<key> TRN.
+
+        Replay: has no effect; retried after an attempt with an unknown result.
+        Declared errors: `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`.
+
+        Args:
+            timeout: The time budget of the whole call in seconds, retries and waits included.
+
+        Raises:
+            AionixCallError: When a call fails, summarized over its attempts.
+        """
+        return _typing.cast("_types_providerhub.BuiltinProviderListResponse", self._engine.call(
+            _catalog.PROVIDERHUB_PROVIDER_BUILTIN_LIST,
+            path={},
+            query={},
+            body=None,
+            timeout=timeout,
+        ))
+
     def chip_resolve(
         self,
         body: _types_providerhub.ResolveProviderChipsRequest,

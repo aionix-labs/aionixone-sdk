@@ -72,7 +72,7 @@
           "additionalProperties": false
         },
         "providerRef": {
-          "description": "The Provider this resource is filed under, as a ProviderHub Provider\nTRN of the resource's own tenant.\n\nIt only files the resource for filtering and display; it never\nchanges how the resource runs. A Provider resource carries none.",
+          "description": "The Provider this resource is filed under: a ProviderHub Provider TRN\nnaming one of the resource's own tenant's Providers or a built-in\nProvider shipped with the product.\n\nIt only files the resource for filtering and display; it never\nchanges how the resource runs. A Provider resource carries none.",
           "anyOf": [
             {
               "$ref": "#/$defs/contracts.declarative.ResourceTrn"
@@ -116,7 +116,7 @@
       ]
     },
     "contracts.core.OperationReference": {
-      "description": "One original operation, its optional concrete resource binding and, for\nan operation that calls through a caller-selected connection, that\nconnection. The operation identity is never inferred from the resource's\nservice or kind.",
+      "description": "One original operation, its optional concrete resource binding and, for\nan operation whose call binding declares them, the resources the call\nuses. The operation identity is never inferred from the resource's service\nor kind.",
       "type": "object",
       "properties": {
         "operationId": {
@@ -126,10 +126,16 @@
           "type": "string",
           "x-aionix-reference": true
         },
-        "connectionRef": {
-          "description": "The connection the call goes through, exactly when the operation's\ncall binding declares one. A connection is current state: its TRN\nnever carries a version qualifier.",
-          "type": "string",
-          "x-aionix-reference": true
+        "using": {
+          "description": "The resources the call uses, exactly when the operation's call\nbinding declares them.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/contracts.core.OperationUsing"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false,
@@ -140,6 +146,78 @@
     "contracts.core.OperationId": {
       "description": "Typed operation identifier (`namespace.subject.action`) validated at construction.",
       "type": "string"
+    },
+    "contracts.core.OperationUsing": {
+      "description": "The resources a call uses: the connection it goes through, the material it\nauthenticates with and the bucket prefix the files it produces are stored\nunder. An operation's call binding declares which of them its calls name.",
+      "type": "object",
+      "properties": {
+        "connectionRef": {
+          "description": "The connection the call goes through. A connection is current state:\nits TRN never carries a version qualifier.",
+          "type": "string",
+          "x-aionix-reference": true
+        },
+        "credentialRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-aionix-reference": true
+        },
+        "oauth2AuthorizationRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-aionix-reference": true
+        },
+        "fileStorage": {
+          "description": "Where the files the call produces are stored.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/contracts.core.FileStorageTarget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "not": {
+        "required": [
+          "credentialRef",
+          "oauth2AuthorizationRef"
+        ]
+      }
+    },
+    "contracts.core.FileStorageTarget": {
+      "description": "The user bucket and stable prefix under which a call stores the files it\nproduces. Each file is the object `<prefix><unique id>`; its file name is\nkept with the object, not in its key.",
+      "type": "object",
+      "properties": {
+        "bucketRef": {
+          "description": "The user bucket the files are stored in, named by its stable TRN.",
+          "type": "string",
+          "x-aionix-reference": true
+        },
+        "prefix": {
+          "description": "The stable prefix inside the bucket: path segments each ending in `/`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fileName": {
+          "description": "The file name the stored file carries, taking precedence over any\nname the remote system gives.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "bucketRef"
+      ]
     },
     "contracts.authz.RuntimeServiceAccountTrn": {
       "type": "string",

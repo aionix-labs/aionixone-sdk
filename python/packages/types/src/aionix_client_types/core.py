@@ -266,6 +266,12 @@ ExpectedOccurrence = TypedDict("ExpectedOccurrence", {
     "resourceUid": Required["ResourceUid"],
 })
 
+FileStorageTarget = TypedDict("FileStorageTarget", {
+    "bucketRef": Required["str"],
+    "fileName": NotRequired["None | str"],
+    "prefix": NotRequired["None | str"],
+})
+
 class ForwardCursorPage[T](TypedDict):
     hasMore: Required[bool]
     items: Required[list[T]]
@@ -773,9 +779,16 @@ OperationCall = TypedDict("OperationCall", {
 type OperationId = str
 
 OperationReference = TypedDict("OperationReference", {
-    "connectionRef": NotRequired["str"],
     "operationId": Required["OperationId"],
     "resourceRef": NotRequired["str"],
+    "using": NotRequired["OperationUsing | None"],
+})
+
+OperationUsing = TypedDict("OperationUsing", {
+    "connectionRef": NotRequired["str"],
+    "credentialRef": NotRequired["None | str"],
+    "fileStorage": NotRequired["FileStorageTarget | None"],
+    "oauth2AuthorizationRef": NotRequired["None | str"],
 })
 
 type PathPrefix = str
@@ -909,16 +922,15 @@ ToolApprovalRequestedEvent = TypedDict("ToolApprovalRequestedEvent", {
 
 ToolCallRef = TypedDict("ToolCallRef", {
     "callId": Required["str"],
-    "connectionRef": NotRequired["str"],
     "observedResourceRef": NotRequired["None | str"],
     "operationId": NotRequired["OperationId"],
     "resourceRef": NotRequired["str"],
     "toolName": Required["str"],
+    "using": NotRequired["OperationUsing | None"],
 })
 
 ToolContractSpec = TypedDict("ToolContractSpec", {
     "annotations": NotRequired["dict[str, JsonValue]"],
-    "connectionRef": NotRequired["str"],
     "description": NotRequired["None | str"],
     "executionBoundaryId": Required["ExecutionBoundaryId"],
     "inputSchema": Required["JsonValue"],
@@ -926,6 +938,7 @@ ToolContractSpec = TypedDict("ToolContractSpec", {
     "operationId": Required["OperationId"],
     "resourceRef": NotRequired["str"],
     "title": NotRequired["None | str"],
+    "using": NotRequired["OperationUsing | None"],
 })
 
 ToolOutputInline = TypedDict("ToolOutputInline", {

@@ -7,8 +7,8 @@ from typing import TYPE_CHECKING, Literal, Never, NotRequired, Required, TypedDi
 if TYPE_CHECKING:
     from aionix_client_core import JsonValue
     from .connector import ContentEncoding
-    from .core import DurableInvocationHandle, DurableInvocationPayloadRef, DurableInvocationStatus, ExpectedOccurrence, ProviderChip, Timestamp, ToolContractSpec
-    from .declarative import ActionSpec, ConnectionSpec, MaterialRefs, McpSourceSpec, ResourceMetadata, ResourceTrn, VersionTrn
+    from .core import DurableInvocationHandle, DurableInvocationPayloadRef, DurableInvocationStatus, ExpectedOccurrence, OperationUsing, ProviderChip, Timestamp, ToolContractSpec
+    from .declarative import ActionSpec, ConnectionSpec, McpSourceSpec, ResourceMetadata, VersionTrn
 
 
 ActionListItem = TypedDict("ActionListItem", {
@@ -40,19 +40,12 @@ ActionView = TypedDict("ActionView", {
 })
 
 Attachment = TypedDict("Attachment", {
-    "content": Required["str"],
+    "content": Required["JsonValue"],
+    "contentEncoding": NotRequired["ContentEncoding"],
     "contentId": NotRequired["None | str"],
-    "contentType": NotRequired["str"],
-    "filename": Required["str"],
+    "contentType": NotRequired["None | str"],
+    "filename": NotRequired["None | str"],
     "inline": NotRequired["bool"],
-})
-
-ConnectionAccessContent = TypedDict("ConnectionAccessContent", {
-    "materialRefs": NotRequired["MaterialRefs"],
-})
-
-ConnectionAccessRequirementsRequest = TypedDict("ConnectionAccessRequirementsRequest", {
-    "content": NotRequired["ConnectionAccessContent | None"],
 })
 
 ConnectionListItem = TypedDict("ConnectionListItem", {
@@ -95,7 +88,7 @@ ConnectorRoleDescriptor = TypedDict("ConnectorRoleDescriptor", {
     "configSchema": Required["JsonValue"],
 })
 
-type ConnectorVariant = Literal["http", "sftp", "smtp"]
+type ConnectorVariant = Literal["http", "postgresql", "sftp", "smtp"]
 
 EmailBody = TypedDict("EmailBody", {
     "html": NotRequired["None | str"],
@@ -110,14 +103,15 @@ EmailHeader = TypedDict("EmailHeader", {
 type EncryptionMode = Literal["none"] | Literal["startTls"] | Literal["tls"]
 
 ExecuteActionRequest = TypedDict("ExecuteActionRequest", {
-    "connectionRef": Required["ResourceTrn"],
     "input": Required["JsonValue"],
     "timeoutMs": NotRequired["None | int"],
+    "using": Required["OperationUsing"],
 })
 
 ExecuteMcpToolRequest = TypedDict("ExecuteMcpToolRequest", {
     "input": Required["JsonValue"],
     "timeoutMs": NotRequired["None | int"],
+    "using": NotRequired["OperationUsing | None"],
 })
 
 ExecutionSummary = TypedDict("ExecutionSummary", {
@@ -146,6 +140,25 @@ ExecutionView = TypedDict("ExecutionView", {
     "updatedAt": Required["Timestamp"],
 })
 
+FileAccessDetails = TypedDict("FileAccessDetails", {
+    "bucketTrn": Required["str"],
+    "objectKey": Required["str"],
+    "permission": Required["str"],
+})
+
+FileUnavailableDetails = TypedDict("FileUnavailableDetails", {
+    "objectTrn": Required["str"],
+    "reason": Required["FileUnavailableReason"],
+    "version": Required["str"],
+})
+
+type FileUnavailableReason = Literal["replaced"] | Literal["missing"]
+
+FileVersionDetails = TypedDict("FileVersionDetails", {
+    "objectTrn": Required["str"],
+    "version": Required["str"],
+})
+
 HostKeyMismatchDetails = TypedDict("HostKeyMismatchDetails", {
     "expectedHostKeySha256": Required["str"],
     "observedHostKeySha256": Required["str"],
@@ -154,6 +167,7 @@ HostKeyMismatchDetails = TypedDict("HostKeyMismatchDetails", {
 HttpActionConfig = TypedDict("HttpActionConfig", {
     "request": Required["HttpRequestSpec"],
     "requestBinding": Required["HttpRequestBindingSpec"],
+    "response": NotRequired["HttpResponseSpec"],
 })
 
 HttpConnectionBindingSpec = TypedDict("HttpConnectionBindingSpec", {
@@ -197,12 +211,10 @@ HttpRequestSpec = TypedDict("HttpRequestSpec", {
     "successStatus": NotRequired["list[int]"],
 })
 
-McpSourceAccessContent = TypedDict("McpSourceAccessContent", {
-    "materialRefs": NotRequired["MaterialRefs"],
-})
+type HttpResponseFormat = Literal["auto"] | Literal["json"] | Literal["text"] | Literal["file"]
 
-McpSourceAccessRequirementsRequest = TypedDict("McpSourceAccessRequirementsRequest", {
-    "content": NotRequired["McpSourceAccessContent | None"],
+HttpResponseSpec = TypedDict("HttpResponseSpec", {
+    "format": NotRequired["HttpResponseFormat"],
 })
 
 McpSourceListItem = TypedDict("McpSourceListItem", {
@@ -282,9 +294,49 @@ OpenActValidationResponse = TypedDict("OpenActValidationResponse", {
     "workloadKind": Required["str"],
 })
 
+PostgresActionConfig = TypedDict("PostgresActionConfig", {
+    "operation": Required["PostgresOperation"],
+    "parameters": NotRequired["list[JsonValue]"],
+    "statement": Required["str"],
+})
+
+PostgresConnectionConfig = TypedDict("PostgresConnectionConfig", {
+    "connectTimeoutSecs": NotRequired["int"],
+    "database": Required["str"],
+    "host": Required["str"],
+    "login": Required["PostgresLogin"],
+    "pool": NotRequired["PostgresPoolConfig"],
+    "port": NotRequired["int"],
+    "tls": NotRequired["PostgresTlsConfig"],
+})
+
+PostgresLogin = TypedDict("PostgresLogin", {
+    "password": Required["str"],
+    "username": Required["str"],
+})
+
+type PostgresOperation = Literal["query"] | Literal["mutate"]
+
+PostgresPoolConfig = TypedDict("PostgresPoolConfig", {
+    "idleTimeoutSecs": NotRequired["int"],
+    "maxConnections": NotRequired["int"],
+})
+
+PostgresTlsConfig = TypedDict("PostgresTlsConfig", {
+    "caCertificates": NotRequired["list[str]"],
+    "mode": NotRequired["PostgresTlsMode"],
+})
+
+type PostgresTlsMode = Literal["verifyFull"] | Literal["require"] | Literal["disable"]
+
 type Priority = Literal["high"] | Literal["normal"] | Literal["low"]
 
 type Recipients = str | list[str]
+
+RefreshMcpToolsRequest = TypedDict("RefreshMcpToolsRequest", {
+    "credentialRef": NotRequired["None | str"],
+    "oauth2AuthorizationRef": NotRequired["None | str"],
+})
 
 RemotePathDetails = TypedDict("RemotePathDetails", {
     "basePath": NotRequired["None | str"],
@@ -303,7 +355,7 @@ SftpActionConfig = TypedDict("SftpActionConfig", {
 })
 
 SftpCommandUpload = TypedDict("SftpCommandUpload", {
-    "content": Required["str"],
+    "content": Required["JsonValue"],
     "contentEncoding": NotRequired["ContentEncoding"],
     "overwrite": NotRequired["bool"],
     "remotePath": Required["str"],
@@ -311,7 +363,7 @@ SftpCommandUpload = TypedDict("SftpCommandUpload", {
 })
 
 SftpCommandDownload = TypedDict("SftpCommandDownload", {
-    "outputEncoding": NotRequired["ContentEncoding"],
+    "format": NotRequired["SftpDownloadFormat"],
     "remotePath": Required["str"],
     "type": Required["Literal[\"download\"]"],
 })
@@ -348,6 +400,8 @@ SftpConnectionConfig = TypedDict("SftpConnectionConfig", {
     "port": NotRequired["int"],
     "timeoutSecs": NotRequired["int"],
 })
+
+type SftpDownloadFormat = Literal["file"] | Literal["text"]
 
 type SftpHostKeySha256 = str
 
@@ -395,12 +449,18 @@ SmtpLogin = TypedDict("SmtpLogin", {
 })
 
 SubmitActionRequest = TypedDict("SubmitActionRequest", {
-    "connectionRef": Required["ResourceTrn"],
     "input": Required["JsonValue"],
+    "using": Required["OperationUsing"],
 })
 
 SubmitMcpToolRequest = TypedDict("SubmitMcpToolRequest", {
     "input": Required["JsonValue"],
+    "using": NotRequired["OperationUsing | None"],
+})
+
+TestConnectionRequest = TypedDict("TestConnectionRequest", {
+    "credentialRef": NotRequired["None | str"],
+    "oauth2AuthorizationRef": NotRequired["None | str"],
 })
 
 TestConnectionResponse = TypedDict("TestConnectionResponse", {
@@ -413,10 +473,11 @@ ToolName = TypedDict("ToolName", {
 })
 
 ValidateActionRequest = TypedDict("ValidateActionRequest", {
-    "connectionRef": Required["ResourceTrn"],
     "input": Required["JsonValue"],
+    "using": Required["OperationUsing"],
 })
 
 ValidateMcpToolRequest = TypedDict("ValidateMcpToolRequest", {
     "input": Required["JsonValue"],
+    "using": NotRequired["OperationUsing | None"],
 })

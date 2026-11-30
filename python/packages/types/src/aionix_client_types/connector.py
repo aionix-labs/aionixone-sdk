@@ -5,4 +5,4 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Literal, Never, NotRequired, Required, TypedDict
 
 
-type ContentEncoding = Literal["utf8"] | Literal["base64"]
+type ContentEncoding = Literal["utf8"] | Literal["base64"] | Literal["file"]

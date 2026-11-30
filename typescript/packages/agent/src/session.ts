@@ -86,20 +86,6 @@ export function interruptRequest(
   });
 }
 
-export function rollbackRequest(
-  id: SessionRequestId,
-  context: SessionRequestContext,
-  threadTrn: string,
-  request: schema_types.RollbackThreadRequest,
-): schema_types.AgentSessionClientEnvelope {
-  return sessionRequest(id, {
-    rollback: {
-      context,
-      threadTrn,
-      request,
-    },
-  });
-}
 
 export function shutdownRequest(
   id: SessionRequestId,

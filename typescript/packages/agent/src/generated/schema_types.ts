@@ -98,8 +98,6 @@ export type { RequestTemplateInvocation } from "@aionix/client-types/agent";
 export type { ResolvePromptRequest } from "@aionix/client-types/agent";
 export type { ResolveThreadInteractionRequest } from "@aionix/client-types/agent";
 export type { ResolveThreadInteractionResponse } from "@aionix/client-types/agent";
-export type { RollbackThreadRequest } from "@aionix/client-types/agent";
-export type { RollbackThreadResponse } from "@aionix/client-types/agent";
 export type { ShutdownThreadRequest } from "@aionix/client-types/agent";
 export type { ShutdownThreadResponse } from "@aionix/client-types/agent";
 export type { SkillPackageContentKind } from "@aionix/client-types/agent";

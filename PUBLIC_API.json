@@ -480,17 +480,6 @@
         "family": "service",
         "namespace": "agent"
       },
-      "operation_id": "agent.thread.rollback",
-      "method": "POST",
-      "path_template": "/threads/{trn}/rollback",
-      "request_type_id": "contracts.agent.RollbackThreadRequest",
-      "response_type_id": "contracts.agent.RollbackThreadResponse"
-    },
-    {
-      "domain": {
-        "family": "service",
-        "namespace": "agent"
-      },
       "operation_id": "agent.thread.shutdown",
       "method": "POST",
       "path_template": "/threads/{trn}/shutdown",
@@ -2273,6 +2262,39 @@
         "family": "service",
         "namespace": "objectstore"
       },
+      "operation_id": "objectstore.bucket.retention_apply",
+      "method": "POST",
+      "path_template": "/buckets/{trn}/retention/apply",
+      "request_type_id": "contracts.objectstore.BucketRetentionSelection",
+      "response_type_id": "contracts.objectstore.BucketRetentionProgress"
+    },
+    {
+      "domain": {
+        "family": "service",
+        "namespace": "objectstore"
+      },
+      "operation_id": "objectstore.bucket.retention_preview",
+      "method": "POST",
+      "path_template": "/buckets/{trn}/retention/preview",
+      "request_type_id": "contracts.objectstore.BucketRetentionSelection",
+      "response_type_id": "contracts.objectstore.BucketRetentionPreview"
+    },
+    {
+      "domain": {
+        "family": "service",
+        "namespace": "objectstore"
+      },
+      "operation_id": "objectstore.bucket.retention_status_read",
+      "method": "GET",
+      "path_template": "/buckets/{trn}/retention/status",
+      "request_type_id": "contracts.core.Unit",
+      "response_type_id": "contracts.objectstore.BucketRetentionStatus"
+    },
+    {
+      "domain": {
+        "family": "service",
+        "namespace": "objectstore"
+      },
       "operation_id": "objectstore.object.copy",
       "method": "POST",
       "path_template": "/objects/{trn}/copy",
@@ -2625,17 +2647,6 @@
         "family": "service",
         "namespace": "openact"
       },
-      "operation_id": "openact.connection.access_requirement_list",
-      "method": "POST",
-      "path_template": "/connections/{trn}/access-requirements",
-      "request_type_id": "contracts.openact.ConnectionAccessRequirementsRequest",
-      "response_type_id": "contracts.core.AccessRequirementSet"
-    },
-    {
-      "domain": {
-        "family": "service",
-        "namespace": "openact"
-      },
       "operation_id": "openact.connection.list",
       "method": "GET",
       "path_template": "/connections",
@@ -2661,7 +2672,7 @@
       "operation_id": "openact.connection.test",
       "method": "POST",
       "path_template": "/connections/{trn}/test",
-      "request_type_id": "contracts.core.Unit",
+      "request_type_id": "contracts.openact.TestConnectionRequest",
       "response_type_id": "contracts.openact.TestConnectionResponse"
     },
     {
@@ -2724,17 +2735,6 @@
         "family": "service",
         "namespace": "openact"
       },
-      "operation_id": "openact.mcp-source.access_requirement_list",
-      "method": "POST",
-      "path_template": "/mcp-sources/{trn}/access-requirements",
-      "request_type_id": "contracts.openact.McpSourceAccessRequirementsRequest",
-      "response_type_id": "contracts.core.AccessRequirementSet"
-    },
-    {
-      "domain": {
-        "family": "service",
-        "namespace": "openact"
-      },
       "operation_id": "openact.mcp-source.list",
       "method": "GET",
       "path_template": "/mcp-sources",
@@ -2760,7 +2760,7 @@
       "operation_id": "openact.mcp-source.tool_refresh",
       "method": "POST",
       "path_template": "/mcp-sources/{trn}/refresh",
-      "request_type_id": "contracts.core.Unit",
+      "request_type_id": "contracts.openact.RefreshMcpToolsRequest",
       "response_type_id": "contracts.openact.McpSourceView"
     },
     {
@@ -3560,6 +3560,17 @@
         "family": "service",
         "namespace": "providerhub"
       },
+      "operation_id": "providerhub.provider.builtin_list",
+      "method": "GET",
+      "path_template": "/builtin-providers",
+      "request_type_id": "contracts.core.Unit",
+      "response_type_id": "contracts.providerhub.BuiltinProviderListResponse"
+    },
+    {
+      "domain": {
+        "family": "service",
+        "namespace": "providerhub"
+      },
       "operation_id": "providerhub.provider.chip_resolve",
       "method": "POST",
       "path_template": "/provider-chips/resolve",
@@ -4181,8 +4192,6 @@
     "contracts.agent.ResolvePromptRequest",
     "contracts.agent.ResolveThreadInteractionRequest",
     "contracts.agent.ResolveThreadInteractionResponse",
-    "contracts.agent.RollbackThreadRequest",
-    "contracts.agent.RollbackThreadResponse",
     "contracts.agent.ShutdownThreadRequest",
     "contracts.agent.ShutdownThreadResponse",
     "contracts.agent.SkillResponse",
@@ -4423,6 +4432,10 @@
     "contracts.igniter.TriggerVariant",
     "contracts.igniter.WebhookSourceResponse",
     "contracts.objectstore.BucketResponse",
+    "contracts.objectstore.BucketRetentionPreview",
+    "contracts.objectstore.BucketRetentionProgress",
+    "contracts.objectstore.BucketRetentionSelection",
+    "contracts.objectstore.BucketRetentionStatus",
     "contracts.objectstore.CompleteMultipartUploadRequest",
     "contracts.objectstore.CompleteMultipartUploadResponse",
     "contracts.objectstore.CopyMultipartPartRequest",
@@ -4465,21 +4478,21 @@
     "contracts.observability.TraceSpanQueryResponse",
     "contracts.openact.ActionVersionResponse",
     "contracts.openact.ActionView",
-    "contracts.openact.ConnectionAccessRequirementsRequest",
     "contracts.openact.ConnectionView",
     "contracts.openact.ConnectorDescriptor",
     "contracts.openact.ConnectorVariant",
     "contracts.openact.ExecuteActionRequest",
     "contracts.openact.ExecuteMcpToolRequest",
     "contracts.openact.ExecutionView",
-    "contracts.openact.McpSourceAccessRequirementsRequest",
     "contracts.openact.McpSourceView",
     "contracts.openact.McpToolMaterializationState",
     "contracts.openact.McpToolView",
     "contracts.openact.OpenActExecuteResponse",
     "contracts.openact.OpenActValidationResponse",
+    "contracts.openact.RefreshMcpToolsRequest",
     "contracts.openact.SubmitActionRequest",
     "contracts.openact.SubmitMcpToolRequest",
+    "contracts.openact.TestConnectionRequest",
     "contracts.openact.TestConnectionResponse",
     "contracts.openact.ValidateActionRequest",
     "contracts.openact.ValidateMcpToolRequest",
@@ -4516,6 +4529,7 @@
     "contracts.product.ProductCapabilitiesResponse",
     "contracts.product.ProductEntitlementStatus",
     "contracts.product.ProductLicenseStatusResponse",
+    "contracts.providerhub.BuiltinProviderListResponse",
     "contracts.providerhub.ProviderIconReadResponse",
     "contracts.providerhub.ProviderUpsertResponse",
     "contracts.providerhub.ResolveProviderChipsRequest",

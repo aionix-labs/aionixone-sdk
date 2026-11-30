@@ -2,7 +2,7 @@
 
 import type { BinaryResponse } from '@aionix/client-core';
 import type { CollectionSort, ObjectChecksum, OffsetPage, PathPrefix, ProviderFilter, SearchTerm, TagSelector } from "@aionix/client-types/core";
-import type { BucketResponse, CompleteMultipartUploadResponse, CopyObjectResponse, CreateBatchDownloadSignedUrlsResponse, CreateDownloadSignedUrlResponse, CreateMultipartUploadResponse, CreateUploadSignedUrlResponse, DeleteObjectsResponse, GetObjectResponse, HeadObjectResponse, MoveObjectResponse, MultipartPartRecord, MultipartPartSort, MultipartUploadRecord, MultipartUploadStatus, ObjectDeleteCondition, ObjectListEntry, ObjectSort, ObjectWriteCondition, PutObjectResponse, UpdateObjectMetadataResponse, UploadMultipartPartResponse } from "@aionix/client-types/objectstore";
+import type { BucketResponse, BucketRetentionPreview, BucketRetentionProgress, BucketRetentionStatus, CompleteMultipartUploadResponse, CopyObjectResponse, CreateBatchDownloadSignedUrlsResponse, CreateDownloadSignedUrlResponse, CreateMultipartUploadResponse, CreateUploadSignedUrlResponse, DeleteObjectsResponse, GetObjectResponse, HeadObjectResponse, MoveObjectResponse, MultipartPartRecord, MultipartPartSort, MultipartUploadRecord, MultipartUploadStatus, ObjectDeleteCondition, ObjectListEntry, ObjectSort, ObjectWriteCondition, PutObjectResponse, UpdateObjectMetadataResponse, UploadMultipartPartResponse } from "@aionix/client-types/objectstore";
 
 /** The result of `objectstore.bucket.list`. */
 export type ObjectstoreBucketListResponse = OffsetPage<BucketResponse>;
@@ -38,6 +38,15 @@ export interface ObjectstoreBucketListQuery {
 /** The result of `objectstore.bucket.read`. */
 export type ObjectstoreBucketReadResponse = BucketResponse;
 
+/** The result of `objectstore.bucket.retention_apply`. */
+export type ObjectstoreBucketRetentionApplyResponse = BucketRetentionProgress;
+
+/** The result of `objectstore.bucket.retention_preview`. */
+export type ObjectstoreBucketRetentionPreviewResponse = BucketRetentionPreview;
+
+/** The result of `objectstore.bucket.retention_status_read`. */
+export type ObjectstoreBucketRetentionStatusReadResponse = BucketRetentionStatus;
+
 /** The result of `objectstore.object.copy`. */
 export type ObjectstoreObjectCopyResponse = CopyObjectResponse;
 
@@ -57,6 +66,10 @@ export type ObjectstoreObjectDownloadResponse = BinaryResponse<GetObjectResponse
 
 /** The query of `objectstore.object.download`, by wire names. */
 export interface ObjectstoreObjectDownloadQuery {
+  /**
+   * Require the current version to equal this value, including on range reads.
+   */
+  readonly version?: string | null;
   readonly downloadName?: string | null;
   /**
    * First byte of a bounded or open-ended range.
@@ -206,6 +219,7 @@ export type ObjectstoreObjectReadResponse = HeadObjectResponse;
 
 /** The query of `objectstore.object.read`, by wire names. */
 export interface ObjectstoreObjectReadQuery {
+  readonly version?: string | null;
   readonly ifMatch?: string | null;
   readonly ifNoneMatch?: string | null;
   readonly ifModifiedSince?: string | null;

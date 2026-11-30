@@ -26,6 +26,37 @@ BucketResponse = TypedDict("BucketResponse", {
     "updatedAt": Required["Timestamp"],
 })
 
+BucketRetentionPolicy = TypedDict("BucketRetentionPolicy", {
+    "defaultSeconds": NotRequired["None | int"],
+    "prefixes": NotRequired["dict[str, None | int]"],
+})
+
+BucketRetentionPreview = TypedDict("BucketRetentionPreview", {
+    "affectedBytes": Required["int"],
+    "affectedObjects": Required["int"],
+    "earliestExpiration": NotRequired["Timestamp | None"],
+    "selection": Required["BucketRetentionSelection"],
+})
+
+BucketRetentionProgress = TypedDict("BucketRetentionProgress", {
+    "affectedObjects": Required["int"],
+    "selection": Required["BucketRetentionSelection"],
+    "startedAt": Required["Timestamp"],
+    "state": Required["BucketRetentionState"],
+    "updatedAt": Required["Timestamp"],
+})
+
+BucketRetentionSelection = TypedDict("BucketRetentionSelection", {
+    "occurrence": Required["ExpectedOccurrence"],
+    "prefix": NotRequired["None | str"],
+})
+
+type BucketRetentionState = Literal["running", "completed", "superseded"]
+
+BucketRetentionStatus = TypedDict("BucketRetentionStatus", {
+    "latest": NotRequired["BucketRetentionProgress | None"],
+})
+
 CompleteMultipartPart = TypedDict("CompleteMultipartPart", {
     "etag": NotRequired["None | str"],
     "partNumber": Required["int"],
@@ -82,7 +113,7 @@ CreateMultipartUploadRequest = TypedDict("CreateMultipartUploadRequest", {
 })
 
 CreateMultipartUploadResponse = TypedDict("CreateMultipartUploadResponse", {
-    "upload": Required["MultipartUploadRecord"],
+    "uploadId": Required["str"],
 })
 
 CreateUploadSignedUrlRequest = TypedDict("CreateUploadSignedUrlRequest", {
@@ -140,7 +171,6 @@ MultipartUploadRecord = TypedDict("MultipartUploadRecord", {
     "key": Required["str"],
     "metadata": Required["ObjectMetadata"],
     "status": Required["MultipartUploadStatus"],
-    "targetVersion": Required["str"],
     "uploadId": Required["str"],
     "userMetadata": NotRequired["dict[str, str]"],
 })
@@ -247,11 +277,13 @@ ObjectReadConditions = TypedDict("ObjectReadConditions", {
     "ifModifiedSince": NotRequired["Timestamp | None"],
     "ifNoneMatch": NotRequired["None | str"],
     "ifUnmodifiedSince": NotRequired["Timestamp | None"],
+    "version": NotRequired["None | str"],
 })
 
 ObjectRecord = TypedDict("ObjectRecord", {
     "bucketTrn": Required["str"],
     "createdAt": Required["Timestamp"],
+    "expiresAt": NotRequired["Timestamp | None"],
     "key": Required["str"],
     "metadata": Required["ObjectMetadata"],
     "objectTrn": Required["str"],
@@ -272,6 +304,7 @@ ObjectSummary = TypedDict("ObjectSummary", {
     "contentType": NotRequired["None | str"],
     "createdAt": NotRequired["Timestamp | None"],
     "etag": NotRequired["None | str"],
+    "expiresAt": NotRequired["Timestamp | None"],
     "key": Required["str"],
     "objectTrn": Required["str"],
     "size": NotRequired["None | int"],

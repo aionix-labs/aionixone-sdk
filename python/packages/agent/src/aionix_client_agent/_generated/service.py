@@ -1884,40 +1884,6 @@ class AgentThreadResource:
             timeout=timeout,
         ))
 
-    def rollback(
-        self,
-        trn: str,
-        body: _types_agent.RollbackThreadRequest,
-        /,
-        *,
-        timeout: float | None = None,
-    ) -> _types_agent.RollbackThreadResponse:
-        """Rollback thread
-
-        Submit durable thread rollback command
-
-        Submit a durable rollback command for one idle thread. Busy threads fail in the worker command plane.
-
-        Replay: not declared; an attempt with an unknown result is not retried.
-        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Agent_ThreadNotFound`, `Internal_IdempotencyKeyReused`, `Internal_Conflict`.
-
-        Args:
-            trn: Agent TRN in the route path, for example trn:agent:tenant:test0001:profile/runtime-assistant, trn:agent:tenant:test0001:prompt/support-core, trn:agent:tenant:test0001:skill/support-docs, or trn:agent:tenant:test0001:thread/runtime-assistant/<thread_id> depending on the command
-            body: The request body.
-            timeout: The time budget of the whole call in seconds, retries and waits included.
-
-        Raises:
-            AionixCallError: When a call fails, summarized over its attempts.
-        """
-        return _typing.cast("_types_agent.RollbackThreadResponse", self._engine.call(
-            _catalog.AGENT_THREAD_ROLLBACK,
-            path={"trn": trn},
-            query={},
-            body=body,
-            primary_resource_trn=trn,
-            timeout=timeout,
-        ))
-
     def shutdown(
         self,
         trn: str,

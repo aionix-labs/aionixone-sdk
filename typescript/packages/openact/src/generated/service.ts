@@ -3,9 +3,9 @@
 import { encodePathParam, withQuery } from '@aionix/client-core';
 import type { CallEngine, CallOptions, ExecutionCallOptions } from '@aionix/client-core';
 import { OPERATIONS } from './catalog.js';
-import type { OpenactActionExecuteResponse, OpenactActionListQuery, OpenactActionListResponse, OpenactActionReadResponse, OpenactActionSchemaReadResponse, OpenactActionSubmitResponse, OpenactActionValidateResponse, OpenactActionVersionDeleteResponse, OpenactActionVersionListQuery, OpenactActionVersionListResponse, OpenactActionVersionReadResponse, OpenactActionVersionSetCurrentResponse, OpenactConnectionAccessRequirementListResponse, OpenactConnectionListQuery, OpenactConnectionListResponse, OpenactConnectionReadResponse, OpenactConnectionTestResponse, OpenactConnectorListQuery, OpenactConnectorListResponse, OpenactConnectorReadResponse, OpenactExecutionCancelResponse, OpenactExecutionListQuery, OpenactExecutionListResponse, OpenactExecutionReadResponse, OpenactMcpSourceAccessRequirementListResponse, OpenactMcpSourceListQuery, OpenactMcpSourceListResponse, OpenactMcpSourceReadResponse, OpenactMcpSourceToolRefreshResponse, OpenactMcpToolExecuteResponse, OpenactMcpToolListQuery, OpenactMcpToolListResponse, OpenactMcpToolReadResponse, OpenactMcpToolSchemaReadResponse, OpenactMcpToolSubmitResponse, OpenactMcpToolValidateResponse } from './types.js';
+import type { OpenactActionExecuteResponse, OpenactActionListQuery, OpenactActionListResponse, OpenactActionReadResponse, OpenactActionSchemaReadResponse, OpenactActionSubmitResponse, OpenactActionValidateResponse, OpenactActionVersionDeleteResponse, OpenactActionVersionListQuery, OpenactActionVersionListResponse, OpenactActionVersionReadResponse, OpenactActionVersionSetCurrentResponse, OpenactConnectionListQuery, OpenactConnectionListResponse, OpenactConnectionReadResponse, OpenactConnectionTestResponse, OpenactConnectorListQuery, OpenactConnectorListResponse, OpenactConnectorReadResponse, OpenactExecutionCancelResponse, OpenactExecutionListQuery, OpenactExecutionListResponse, OpenactExecutionReadResponse, OpenactMcpSourceListQuery, OpenactMcpSourceListResponse, OpenactMcpSourceReadResponse, OpenactMcpSourceToolRefreshResponse, OpenactMcpToolExecuteResponse, OpenactMcpToolListQuery, OpenactMcpToolListResponse, OpenactMcpToolReadResponse, OpenactMcpToolSchemaReadResponse, OpenactMcpToolSubmitResponse, OpenactMcpToolValidateResponse } from './types.js';
 import type { DurableInvocationCancelRequest } from "@aionix/client-types/core";
-import type { ConnectionAccessRequirementsRequest, ExecuteActionRequest, ExecuteMcpToolRequest, McpSourceAccessRequirementsRequest, SubmitActionRequest, SubmitMcpToolRequest, ValidateActionRequest, ValidateMcpToolRequest } from "@aionix/client-types/openact";
+import type { ExecuteActionRequest, ExecuteMcpToolRequest, RefreshMcpToolsRequest, SubmitActionRequest, SubmitMcpToolRequest, TestConnectionRequest, ValidateActionRequest, ValidateMcpToolRequest } from "@aionix/client-types/openact";
 
 /** The `openact` service. */
 export class OpenactService {
@@ -44,7 +44,7 @@ export class OpenactActionResource {
    * Execute one OpenAct action within the request deadline and return its business output without creating a durable invocation.
    *
    * Replay: not idempotent; an attempt with an unknown result is not retried.
-   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Execution_PayloadLimitExceeded`, `OpenAct_InputSchemaValidationFailed`, `OpenAct_ActionConfigBindingFailed`, `OpenAct_ConnectionConfigBindingFailed`, `OpenAct_OutputMappingFailed`, `OpenAct_ConnectorNotFound`, `OpenAct_ConnectionFailed`, `OpenAct_HostKeyVerificationFailed`, `OpenAct_InvalidRemotePath`, `OpenAct_InvalidResponse`, `OpenAct_RateLimited`, `OpenAct_Timeout`, `OpenAct_ExecutionFailed`, `OpenAct_UnknownEffectOutcome`, `Execution_RemoteRejected`, `Http_Timeout`, `Http_BadGateway`, `Http_ServiceUnavailable`, `Http_GatewayTimeout`, `Internal_ConfigurationError`, `Internal_Cancelled`, `OpenAct_ActionNotFound`, `OpenAct_ConnectionNotFound`, `OpenAct_ExecuteCapacityExceeded`, `OpenAct_WorkloadConcurrencyLimitExceeded`, `Internal_IdempotencyKeyReused`.
+   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Execution_PayloadLimitExceeded`, `OpenAct_InputSchemaValidationFailed`, `OpenAct_ActionConfigBindingFailed`, `OpenAct_ConnectionConfigBindingFailed`, `OpenAct_OutputMappingFailed`, `OpenAct_ConnectorNotFound`, `OpenAct_ConnectionFailed`, `OpenAct_HostKeyVerificationFailed`, `OpenAct_InvalidRemotePath`, `OpenAct_InvalidResponse`, `OpenAct_RateLimited`, `OpenAct_Timeout`, `OpenAct_ExecutionFailed`, `OpenAct_UnknownEffectOutcome`, `Execution_RemoteRejected`, `Http_Timeout`, `Http_BadGateway`, `Http_ServiceUnavailable`, `Http_GatewayTimeout`, `Internal_ConfigurationError`, `Internal_Cancelled`, `OpenAct_ActionNotFound`, `OpenAct_ConnectionNotFound`, `OpenAct_FileStorageRequired`, `OpenAct_FileReadDenied`, `OpenAct_FileWriteDenied`, `OpenAct_FileNotGranted`, `OpenAct_FileUnavailable`, `OpenAct_ExecuteCapacityExceeded`, `OpenAct_WorkloadConcurrencyLimitExceeded`, `Internal_IdempotencyKeyReused`.
    *
    * @param trn OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
    * @param body The request body.
@@ -133,7 +133,7 @@ export class OpenactActionResource {
    * Create one durable OpenAct action invocation and return its handle immediately.
    *
    * Replay: the idempotency key replays the accepted execution for 3600 seconds. An attempt answered with `OpenAct_ActionNotFound` was not admitted.
-   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_Timeout`, `OpenAct_ActionNotFound`, `OpenAct_ConnectionNotFound`, `OpenAct_InputSchemaValidationFailed`, `Execution_PayloadLimitExceeded`, `Internal_IdempotencyKeyReused`, `Internal_Conflict`, `Internal_ConfigurationError`.
+   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_Timeout`, `OpenAct_ActionNotFound`, `OpenAct_ConnectionNotFound`, `OpenAct_FileStorageRequired`, `OpenAct_FileReadDenied`, `OpenAct_FileWriteDenied`, `OpenAct_InputSchemaValidationFailed`, `Execution_PayloadLimitExceeded`, `Internal_IdempotencyKeyReused`, `Internal_Conflict`, `Internal_ConfigurationError`.
    *
    * @param trn OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
    * @param body The request body.
@@ -152,7 +152,7 @@ export class OpenactActionResource {
    * Validate and freeze one OpenAct action execution without creating an invocation or running its effect.
    *
    * Replay: has no effect; retried after an attempt with an unknown result.
-   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `OpenAct_ActionNotFound`, `OpenAct_ConnectionNotFound`, `OpenAct_InputSchemaValidationFailed`, `Execution_PayloadLimitExceeded`, `Internal_ConfigurationError`.
+   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `OpenAct_ActionNotFound`, `OpenAct_ConnectionNotFound`, `OpenAct_FileStorageRequired`, `OpenAct_FileReadDenied`, `OpenAct_FileWriteDenied`, `OpenAct_InputSchemaValidationFailed`, `Execution_PayloadLimitExceeded`, `Internal_ConfigurationError`.
    *
    * @param trn OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
    * @param body The request body.
@@ -260,25 +260,6 @@ export class OpenactConnectionResource {
   }
 
   /**
-   * List connection access requirements
-   *
-   * List the permissions a connection's runtime identity needs
-   *
-   * List the permissions a connection's runtime identity needs, calculated from the saved connection or unsaved content.
-   *
-   * Replay: has no effect; retried after an attempt with an unknown result.
-   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `OpenAct_ConnectionNotFound`.
-   *
-   * @param trn OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
-   * @param body The request body.
-   * @param options Call options.
-   * @throws {AionixCallError} when the call fails, summarized over its attempts.
-   */
-  accessRequirementList(trn: string, body: ConnectionAccessRequirementsRequest, options?: CallOptions): Promise<OpenactConnectionAccessRequirementListResponse> {
-    return this.#engine.call<OpenactConnectionAccessRequirementListResponse>(OPERATIONS.openact_connection_access_requirement_list, { path: `/connections/${encodePathParam(trn)}/access-requirements`, body, primaryResourceTrn: trn }, options);
-  }
-
-  /**
    * List OpenAct connections
    *
    * List OpenAct connections with optional connector-variant and pagination filters.
@@ -341,11 +322,12 @@ export class OpenactConnectionResource {
    * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Execution_PayloadLimitExceeded`, `OpenAct_InputSchemaValidationFailed`, `OpenAct_ActionConfigBindingFailed`, `OpenAct_ConnectionConfigBindingFailed`, `OpenAct_OutputMappingFailed`, `OpenAct_ConnectorNotFound`, `OpenAct_ConnectionFailed`, `OpenAct_HostKeyVerificationFailed`, `OpenAct_InvalidRemotePath`, `OpenAct_InvalidResponse`, `OpenAct_RateLimited`, `OpenAct_Timeout`, `OpenAct_ExecutionFailed`, `OpenAct_UnknownEffectOutcome`, `Execution_RemoteRejected`, `Http_Timeout`, `Http_BadGateway`, `Http_ServiceUnavailable`, `Http_GatewayTimeout`, `Internal_ConfigurationError`, `Internal_Cancelled`, `OpenAct_ConnectionNotFound`.
    *
    * @param trn OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
+   * @param body The request body.
    * @param options Call options.
    * @throws {AionixCallError} when the call fails, summarized over its attempts.
    */
-  test(trn: string, options?: CallOptions): Promise<OpenactConnectionTestResponse> {
-    return this.#engine.call<OpenactConnectionTestResponse>(OPERATIONS.openact_connection_test, { path: `/connections/${encodePathParam(trn)}/test`, primaryResourceTrn: trn }, options);
+  test(trn: string, body: TestConnectionRequest, options?: CallOptions): Promise<OpenactConnectionTestResponse> {
+    return this.#engine.call<OpenactConnectionTestResponse>(OPERATIONS.openact_connection_test, { path: `/connections/${encodePathParam(trn)}/test`, body, primaryResourceTrn: trn }, options);
   }
 }
 
@@ -500,25 +482,6 @@ export class OpenactMcpSourceResource {
   }
 
   /**
-   * List MCP source access requirements
-   *
-   * List the permissions an MCP source's runtime identity needs
-   *
-   * List the permissions an MCP source's runtime identity needs, calculated from the saved source or unsaved content.
-   *
-   * Replay: has no effect; retried after an attempt with an unknown result.
-   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `OpenAct_McpSourceNotFound`.
-   *
-   * @param trn OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
-   * @param body The request body.
-   * @param options Call options.
-   * @throws {AionixCallError} when the call fails, summarized over its attempts.
-   */
-  accessRequirementList(trn: string, body: McpSourceAccessRequirementsRequest, options?: CallOptions): Promise<OpenactMcpSourceAccessRequirementListResponse> {
-    return this.#engine.call<OpenactMcpSourceAccessRequirementListResponse>(OPERATIONS.openact_mcp_source_access_requirement_list, { path: `/mcp-sources/${encodePathParam(trn)}/access-requirements`, body, primaryResourceTrn: trn }, options);
-  }
-
-  /**
    * List OpenAct MCP sources
    *
    * List OpenAct MCP source definitions with pagination across the configured source catalog.
@@ -581,11 +544,12 @@ export class OpenactMcpSourceResource {
    * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Execution_PayloadLimitExceeded`, `OpenAct_InputSchemaValidationFailed`, `OpenAct_ActionConfigBindingFailed`, `OpenAct_ConnectionConfigBindingFailed`, `OpenAct_OutputMappingFailed`, `OpenAct_ConnectorNotFound`, `OpenAct_ConnectionFailed`, `OpenAct_HostKeyVerificationFailed`, `OpenAct_InvalidRemotePath`, `OpenAct_InvalidResponse`, `OpenAct_RateLimited`, `OpenAct_Timeout`, `OpenAct_ExecutionFailed`, `OpenAct_UnknownEffectOutcome`, `Execution_RemoteRejected`, `Http_Timeout`, `Http_BadGateway`, `Http_ServiceUnavailable`, `Http_GatewayTimeout`, `Internal_ConfigurationError`, `Internal_Cancelled`, `OpenAct_McpSourceNotFound`, `OpenAct_ExecuteCapacityExceeded`, `Internal_Conflict`.
    *
    * @param trn OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
+   * @param body The request body.
    * @param options Call options.
    * @throws {AionixCallError} when the call fails, summarized over its attempts.
    */
-  toolRefresh(trn: string, options?: CallOptions): Promise<OpenactMcpSourceToolRefreshResponse> {
-    return this.#engine.call<OpenactMcpSourceToolRefreshResponse>(OPERATIONS.openact_mcp_source_tool_refresh, { path: `/mcp-sources/${encodePathParam(trn)}/refresh`, primaryResourceTrn: trn }, options);
+  toolRefresh(trn: string, body: RefreshMcpToolsRequest, options?: CallOptions): Promise<OpenactMcpSourceToolRefreshResponse> {
+    return this.#engine.call<OpenactMcpSourceToolRefreshResponse>(OPERATIONS.openact_mcp_source_tool_refresh, { path: `/mcp-sources/${encodePathParam(trn)}/refresh`, body, primaryResourceTrn: trn }, options);
   }
 }
 

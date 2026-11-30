@@ -20,7 +20,7 @@ OPENACT_ACTION_EXECUTE = OperationFacts(
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
     ),
-    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Execution_PayloadLimitExceeded", "OpenAct_InputSchemaValidationFailed", "OpenAct_ActionConfigBindingFailed", "OpenAct_ConnectionConfigBindingFailed", "OpenAct_OutputMappingFailed", "OpenAct_ConnectorNotFound", "OpenAct_ConnectionFailed", "OpenAct_HostKeyVerificationFailed", "OpenAct_InvalidRemotePath", "OpenAct_InvalidResponse", "OpenAct_RateLimited", "OpenAct_Timeout", "OpenAct_ExecutionFailed", "OpenAct_UnknownEffectOutcome", "Execution_RemoteRejected", "Http_Timeout", "Http_BadGateway", "Http_ServiceUnavailable", "Http_GatewayTimeout", "Internal_ConfigurationError", "Internal_Cancelled", "OpenAct_ActionNotFound", "OpenAct_ConnectionNotFound", "OpenAct_ExecuteCapacityExceeded", "OpenAct_WorkloadConcurrencyLimitExceeded", "Internal_IdempotencyKeyReused"),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Execution_PayloadLimitExceeded", "OpenAct_InputSchemaValidationFailed", "OpenAct_ActionConfigBindingFailed", "OpenAct_ConnectionConfigBindingFailed", "OpenAct_OutputMappingFailed", "OpenAct_ConnectorNotFound", "OpenAct_ConnectionFailed", "OpenAct_HostKeyVerificationFailed", "OpenAct_InvalidRemotePath", "OpenAct_InvalidResponse", "OpenAct_RateLimited", "OpenAct_Timeout", "OpenAct_ExecutionFailed", "OpenAct_UnknownEffectOutcome", "Execution_RemoteRejected", "Http_Timeout", "Http_BadGateway", "Http_ServiceUnavailable", "Http_GatewayTimeout", "Internal_ConfigurationError", "Internal_Cancelled", "OpenAct_ActionNotFound", "OpenAct_ConnectionNotFound", "OpenAct_FileStorageRequired", "OpenAct_FileReadDenied", "OpenAct_FileWriteDenied", "OpenAct_FileNotGranted", "OpenAct_FileUnavailable", "OpenAct_ExecuteCapacityExceeded", "OpenAct_WorkloadConcurrencyLimitExceeded", "Internal_IdempotencyKeyReused"),
 )
 
 OPENACT_ACTION_LIST = OperationFacts(
@@ -106,7 +106,7 @@ OPENACT_ACTION_SUBMIT = OperationFacts(
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
     ),
-    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_Timeout", "OpenAct_ActionNotFound", "OpenAct_ConnectionNotFound", "OpenAct_InputSchemaValidationFailed", "Execution_PayloadLimitExceeded", "Internal_IdempotencyKeyReused", "Internal_Conflict", "Internal_ConfigurationError"),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_Timeout", "OpenAct_ActionNotFound", "OpenAct_ConnectionNotFound", "OpenAct_FileStorageRequired", "OpenAct_FileReadDenied", "OpenAct_FileWriteDenied", "OpenAct_InputSchemaValidationFailed", "Execution_PayloadLimitExceeded", "Internal_IdempotencyKeyReused", "Internal_Conflict", "Internal_ConfigurationError"),
 )
 
 OPENACT_ACTION_VALIDATE = OperationFacts(
@@ -126,7 +126,7 @@ OPENACT_ACTION_VALIDATE = OperationFacts(
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
     ),
-    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "OpenAct_ActionNotFound", "OpenAct_ConnectionNotFound", "OpenAct_InputSchemaValidationFailed", "Execution_PayloadLimitExceeded", "Internal_ConfigurationError"),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "OpenAct_ActionNotFound", "OpenAct_ConnectionNotFound", "OpenAct_FileStorageRequired", "OpenAct_FileReadDenied", "OpenAct_FileWriteDenied", "OpenAct_InputSchemaValidationFailed", "Execution_PayloadLimitExceeded", "Internal_ConfigurationError"),
 )
 
 OPENACT_ACTION_VERSION_DELETE = OperationFacts(
@@ -212,26 +212,6 @@ OPENACT_ACTION_VERSION_SET_CURRENT = OperationFacts(
     error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "OpenAct_ActionNotFound", "Internal_Conflict"),
 )
 
-OPENACT_CONNECTION_ACCESS_REQUIREMENT_LIST = OperationFacts(
-    operation_id="openact.connection.access_requirement_list",
-    sdk_method=("openact", "connection", "access_requirement_list"),
-    method="POST",
-    service_base_path="/api/openact",
-    path_template="/connections/{trn}/access-requirements",
-    request_body_encoding="json",
-    response_body_encoding="standard_envelope",
-    success_http_status=200,
-    safe_replay=True,
-    rejections=(),
-    idempotency_key="none",
-    admits_execution_name=False,
-    replay_window_seconds=None,
-    parameters=(
-        ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
-    ),
-    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "OpenAct_ConnectionNotFound"),
-)
-
 OPENACT_CONNECTION_LIST = OperationFacts(
     operation_id="openact.connection.list",
     sdk_method=("openact", "connection", "list"),
@@ -284,7 +264,7 @@ OPENACT_CONNECTION_TEST = OperationFacts(
     method="POST",
     service_base_path="/api/openact",
     path_template="/connections/{trn}/test",
-    request_body_encoding="none",
+    request_body_encoding="json",
     response_body_encoding="standard_envelope",
     success_http_status=200,
     safe_replay=False,
@@ -408,26 +388,6 @@ OPENACT_EXECUTION_READ = OperationFacts(
     error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "OpenAct_ExecutionNotFound"),
 )
 
-OPENACT_MCP_SOURCE_ACCESS_REQUIREMENT_LIST = OperationFacts(
-    operation_id="openact.mcp-source.access_requirement_list",
-    sdk_method=("openact", "mcp_source", "access_requirement_list"),
-    method="POST",
-    service_base_path="/api/openact",
-    path_template="/mcp-sources/{trn}/access-requirements",
-    request_body_encoding="json",
-    response_body_encoding="standard_envelope",
-    success_http_status=200,
-    safe_replay=True,
-    rejections=(),
-    idempotency_key="none",
-    admits_execution_name=False,
-    replay_window_seconds=None,
-    parameters=(
-        ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
-    ),
-    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "OpenAct_McpSourceNotFound"),
-)
-
 OPENACT_MCP_SOURCE_LIST = OperationFacts(
     operation_id="openact.mcp-source.list",
     sdk_method=("openact", "mcp_source", "list"),
@@ -479,7 +439,7 @@ OPENACT_MCP_SOURCE_TOOL_REFRESH = OperationFacts(
     method="POST",
     service_base_path="/api/openact",
     path_template="/mcp-sources/{trn}/refresh",
-    request_body_encoding="none",
+    request_body_encoding="json",
     response_body_encoding="standard_envelope",
     success_http_status=200,
     safe_replay=False,
@@ -630,7 +590,6 @@ OPERATIONS = (
     OPENACT_ACTION_VERSION_LIST,
     OPENACT_ACTION_VERSION_READ,
     OPENACT_ACTION_VERSION_SET_CURRENT,
-    OPENACT_CONNECTION_ACCESS_REQUIREMENT_LIST,
     OPENACT_CONNECTION_LIST,
     OPENACT_CONNECTION_READ,
     OPENACT_CONNECTION_TEST,
@@ -639,7 +598,6 @@ OPERATIONS = (
     OPENACT_EXECUTION_CANCEL,
     OPENACT_EXECUTION_LIST,
     OPENACT_EXECUTION_READ,
-    OPENACT_MCP_SOURCE_ACCESS_REQUIREMENT_LIST,
     OPENACT_MCP_SOURCE_LIST,
     OPENACT_MCP_SOURCE_READ,
     OPENACT_MCP_SOURCE_TOOL_REFRESH,

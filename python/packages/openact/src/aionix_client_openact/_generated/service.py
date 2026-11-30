@@ -61,7 +61,7 @@ class OpenactActionResource:
         Execute one OpenAct action within the request deadline and return its business output without creating a durable invocation.
 
         Replay: not idempotent; an attempt with an unknown result is not retried.
-        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Execution_PayloadLimitExceeded`, `OpenAct_InputSchemaValidationFailed`, `OpenAct_ActionConfigBindingFailed`, `OpenAct_ConnectionConfigBindingFailed`, `OpenAct_OutputMappingFailed`, `OpenAct_ConnectorNotFound`, `OpenAct_ConnectionFailed`, `OpenAct_HostKeyVerificationFailed`, `OpenAct_InvalidRemotePath`, `OpenAct_InvalidResponse`, `OpenAct_RateLimited`, `OpenAct_Timeout`, `OpenAct_ExecutionFailed`, `OpenAct_UnknownEffectOutcome`, `Execution_RemoteRejected`, `Http_Timeout`, `Http_BadGateway`, `Http_ServiceUnavailable`, `Http_GatewayTimeout`, `Internal_ConfigurationError`, `Internal_Cancelled`, `OpenAct_ActionNotFound`, `OpenAct_ConnectionNotFound`, `OpenAct_ExecuteCapacityExceeded`, `OpenAct_WorkloadConcurrencyLimitExceeded`, `Internal_IdempotencyKeyReused`.
+        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Execution_PayloadLimitExceeded`, `OpenAct_InputSchemaValidationFailed`, `OpenAct_ActionConfigBindingFailed`, `OpenAct_ConnectionConfigBindingFailed`, `OpenAct_OutputMappingFailed`, `OpenAct_ConnectorNotFound`, `OpenAct_ConnectionFailed`, `OpenAct_HostKeyVerificationFailed`, `OpenAct_InvalidRemotePath`, `OpenAct_InvalidResponse`, `OpenAct_RateLimited`, `OpenAct_Timeout`, `OpenAct_ExecutionFailed`, `OpenAct_UnknownEffectOutcome`, `Execution_RemoteRejected`, `Http_Timeout`, `Http_BadGateway`, `Http_ServiceUnavailable`, `Http_GatewayTimeout`, `Internal_ConfigurationError`, `Internal_Cancelled`, `OpenAct_ActionNotFound`, `OpenAct_ConnectionNotFound`, `OpenAct_FileStorageRequired`, `OpenAct_FileReadDenied`, `OpenAct_FileWriteDenied`, `OpenAct_FileNotGranted`, `OpenAct_FileUnavailable`, `OpenAct_ExecuteCapacityExceeded`, `OpenAct_WorkloadConcurrencyLimitExceeded`, `Internal_IdempotencyKeyReused`.
 
         Args:
             trn: OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
@@ -238,7 +238,7 @@ class OpenactActionResource:
         Create one durable OpenAct action invocation and return its handle immediately.
 
         Replay: the idempotency key replays the accepted execution for 3600 seconds. An attempt answered with `OpenAct_ActionNotFound` was not admitted.
-        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_Timeout`, `OpenAct_ActionNotFound`, `OpenAct_ConnectionNotFound`, `OpenAct_InputSchemaValidationFailed`, `Execution_PayloadLimitExceeded`, `Internal_IdempotencyKeyReused`, `Internal_Conflict`, `Internal_ConfigurationError`.
+        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_Timeout`, `OpenAct_ActionNotFound`, `OpenAct_ConnectionNotFound`, `OpenAct_FileStorageRequired`, `OpenAct_FileReadDenied`, `OpenAct_FileWriteDenied`, `OpenAct_InputSchemaValidationFailed`, `Execution_PayloadLimitExceeded`, `Internal_IdempotencyKeyReused`, `Internal_Conflict`, `Internal_ConfigurationError`.
 
         Args:
             trn: OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
@@ -278,7 +278,7 @@ class OpenactActionResource:
         Validate and freeze one OpenAct action execution without creating an invocation or running its effect.
 
         Replay: has no effect; retried after an attempt with an unknown result.
-        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `OpenAct_ActionNotFound`, `OpenAct_ConnectionNotFound`, `OpenAct_InputSchemaValidationFailed`, `Execution_PayloadLimitExceeded`, `Internal_ConfigurationError`.
+        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `OpenAct_ActionNotFound`, `OpenAct_ConnectionNotFound`, `OpenAct_FileStorageRequired`, `OpenAct_FileReadDenied`, `OpenAct_FileWriteDenied`, `OpenAct_InputSchemaValidationFailed`, `Execution_PayloadLimitExceeded`, `Internal_ConfigurationError`.
 
         Args:
             trn: OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
@@ -466,40 +466,6 @@ class OpenactConnectionResource:
         """Not part of the public API."""
         self._engine = engine
 
-    def access_requirement_list(
-        self,
-        trn: str,
-        body: _types_openact.ConnectionAccessRequirementsRequest,
-        /,
-        *,
-        timeout: float | None = None,
-    ) -> _types_core.AccessRequirementSet:
-        """List connection access requirements
-
-        List the permissions a connection's runtime identity needs
-
-        List the permissions a connection's runtime identity needs, calculated from the saved connection or unsaved content.
-
-        Replay: has no effect; retried after an attempt with an unknown result.
-        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `OpenAct_ConnectionNotFound`.
-
-        Args:
-            trn: OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
-            body: The request body.
-            timeout: The time budget of the whole call in seconds, retries and waits included.
-
-        Raises:
-            AionixCallError: When a call fails, summarized over its attempts.
-        """
-        return _typing.cast("_types_core.AccessRequirementSet", self._engine.call(
-            _catalog.OPENACT_CONNECTION_ACCESS_REQUIREMENT_LIST,
-            path={"trn": trn},
-            query={},
-            body=body,
-            primary_resource_trn=trn,
-            timeout=timeout,
-        ))
-
     def list(
         self,
         *,
@@ -611,6 +577,7 @@ class OpenactConnectionResource:
     def test(
         self,
         trn: str,
+        body: _types_openact.TestConnectionRequest,
         /,
         *,
         timeout: float | None = None,
@@ -626,6 +593,7 @@ class OpenactConnectionResource:
 
         Args:
             trn: OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
+            body: The request body.
             timeout: The time budget of the whole call in seconds, retries and waits included.
 
         Raises:
@@ -635,7 +603,7 @@ class OpenactConnectionResource:
             _catalog.OPENACT_CONNECTION_TEST,
             path={"trn": trn},
             query={},
-            body=None,
+            body=body,
             primary_resource_trn=trn,
             timeout=timeout,
         ))
@@ -910,40 +878,6 @@ class OpenactMcpSourceResource:
         """Not part of the public API."""
         self._engine = engine
 
-    def access_requirement_list(
-        self,
-        trn: str,
-        body: _types_openact.McpSourceAccessRequirementsRequest,
-        /,
-        *,
-        timeout: float | None = None,
-    ) -> _types_core.AccessRequirementSet:
-        """List MCP source access requirements
-
-        List the permissions an MCP source's runtime identity needs
-
-        List the permissions an MCP source's runtime identity needs, calculated from the saved source or unsaved content.
-
-        Replay: has no effect; retried after an attempt with an unknown result.
-        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `OpenAct_McpSourceNotFound`.
-
-        Args:
-            trn: OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
-            body: The request body.
-            timeout: The time budget of the whole call in seconds, retries and waits included.
-
-        Raises:
-            AionixCallError: When a call fails, summarized over its attempts.
-        """
-        return _typing.cast("_types_core.AccessRequirementSet", self._engine.call(
-            _catalog.OPENACT_MCP_SOURCE_ACCESS_REQUIREMENT_LIST,
-            path={"trn": trn},
-            query={},
-            body=body,
-            primary_resource_trn=trn,
-            timeout=timeout,
-        ))
-
     def list(
         self,
         *,
@@ -1051,6 +985,7 @@ class OpenactMcpSourceResource:
     def tool_refresh(
         self,
         trn: str,
+        body: _types_openact.RefreshMcpToolsRequest,
         /,
         *,
         timeout: float | None = None,
@@ -1066,6 +1001,7 @@ class OpenactMcpSourceResource:
 
         Args:
             trn: OpenAct resource TRN in the route path, for example trn:openact:tenant:test0001:action/request-main
+            body: The request body.
             timeout: The time budget of the whole call in seconds, retries and waits included.
 
         Raises:
@@ -1075,7 +1011,7 @@ class OpenactMcpSourceResource:
             _catalog.OPENACT_MCP_SOURCE_TOOL_REFRESH,
             path={"trn": trn},
             query={},
-            body=None,
+            body=body,
             primary_resource_trn=trn,
             timeout=timeout,
         ))

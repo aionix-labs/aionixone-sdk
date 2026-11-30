@@ -72,7 +72,7 @@
           "additionalProperties": false
         },
         "providerRef": {
-          "description": "The Provider this resource is filed under, as a ProviderHub Provider\nTRN of the resource's own tenant.\n\nIt only files the resource for filtering and display; it never\nchanges how the resource runs. A Provider resource carries none.",
+          "description": "The Provider this resource is filed under: a ProviderHub Provider TRN\nnaming one of the resource's own tenant's Providers or a built-in\nProvider shipped with the product.\n\nIt only files the resource for filtering and display; it never\nchanges how the resource runs. A Provider resource carries none.",
           "anyOf": [
             {
               "$ref": "#/$defs/contracts.declarative.ResourceTrn"
@@ -106,6 +106,48 @@
             },
             "config": {
               "$ref": "#/$defs/contracts.openact.HttpActionConfig"
+            },
+            "outputMapping": {
+              "default": null
+            },
+            "inputSchema": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/contracts.declarative.SchemaSpec"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "execution": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/contracts.core.WorkloadExecutionPolicy"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "variant",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "variant": {
+              "type": "string",
+              "const": "postgresql"
+            },
+            "config": {
+              "$ref": "#/$defs/contracts.openact.PostgresActionConfig"
             },
             "outputMapping": {
               "default": null
@@ -234,6 +276,13 @@
         },
         "requestBinding": {
           "$ref": "#/$defs/contracts.openact.HttpRequestBindingSpec"
+        },
+        "response": {
+          "description": "How a successful response body becomes `result.body`.",
+          "$ref": "#/$defs/contracts.openact.HttpResponseSpec",
+          "default": {
+            "format": "auto"
+          }
         }
       },
       "additionalProperties": false,
@@ -254,7 +303,7 @@
           "type": "string"
         },
         "bodyEncoding": {
-          "description": "Representation of binary body data. Other codecs require utf8.",
+          "description": "Representation of the request body. `base64` and `file` carry raw\nbytes and need a binary Content-Type; `file` streams the file version\nbound to `requestBinding.body`, under the file's own media type when\nthe request names no Content-Type. Other codecs require utf8; a\n`multipart/form-data` body is an array of parts sent under a boundary\nthe connector generates. A body streamed from files is sent once: a\n307 or 308 redirect that would resend it is not followed, and its\nresponse is the result. While it is being sent, the request timeout\nbounds each pause between its chunks.",
           "$ref": "#/$defs/contracts.connector.ContentEncoding",
           "default": "utf8"
         },
@@ -295,7 +344,7 @@
       ]
     },
     "contracts.connector.ContentEncoding": {
-      "description": "Text representation used when a connector boundary carries arbitrary bytes.",
+      "description": "How a connector boundary carries arbitrary bytes.",
       "oneOf": [
         {
           "title": "UTF-8",
@@ -308,6 +357,12 @@
           "description": "The authored value contains standard padded base64.",
           "type": "string",
           "const": "base64"
+        },
+        {
+          "title": "File",
+          "description": "The value is a file value naming one stored object version.",
+          "type": "string",
+          "const": "file"
         }
       ]
     },
@@ -340,6 +395,89 @@
         }
       },
       "additionalProperties": false
+    },
+    "contracts.openact.HttpResponseSpec": {
+      "description": "How a successful HTTP response body becomes `result.body`.",
+      "type": "object",
+      "properties": {
+        "format": {
+          "description": "Representation of the response body; omitted means `auto`. Each\nresponse head, redirects included, and a JSON or text body arrive\nwithin the 30-second request timeout of the request being sent. A\nbody stored as a file streams into storage: each chunk must arrive\nwithin that timeout of the one before, and the whole download within\nthe attempt's budget.",
+          "$ref": "#/$defs/contracts.openact.HttpResponseFormat",
+          "default": "auto"
+        }
+      },
+      "additionalProperties": false
+    },
+    "contracts.openact.HttpResponseFormat": {
+      "description": "Representation of a successful HTTP response body.",
+      "oneOf": [
+        {
+          "title": "Auto",
+          "description": "Chosen by the response Content-Type: JSON media types are parsed,\ntext media types are returned as a string, and any other media type\nis stored as a file.",
+          "type": "string",
+          "const": "auto"
+        },
+        {
+          "title": "JSON",
+          "description": "Parsed as JSON whatever the Content-Type says.",
+          "type": "string",
+          "const": "json"
+        },
+        {
+          "title": "Text",
+          "description": "Returned as UTF-8 text whatever the Content-Type says.",
+          "type": "string",
+          "const": "text"
+        },
+        {
+          "title": "File",
+          "description": "Stored as a file whatever the Content-Type says.",
+          "type": "string",
+          "const": "file"
+        }
+      ]
+    },
+    "contracts.openact.PostgresActionConfig": {
+      "description": "One fixed SQL statement published as an Action.\n\nPublishing rejects only a blank or templated statement; the platform does\nnot interpret SQL. When called, the database accepts one statement and\nthe login's privileges decide what it may do.",
+      "type": "object",
+      "properties": {
+        "operation": {
+          "description": "Read with `query` or write with `mutate`.",
+          "$ref": "#/$defs/contracts.openact.PostgresOperation"
+        },
+        "statement": {
+          "description": "Static SQL. Values reach it only through `$1`, `$2`, ... placeholders.",
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Values bound to `$1`, `$2`, ... in order, usually expressions over\n`input`. The database gives each the type the statement implies; a\nJSON array bound to an array parameter becomes a PostgreSQL array,\nany other object or array is sent as JSON text, and null is SQL NULL.",
+          "type": "array",
+          "items": true,
+          "default": []
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "statement"
+      ]
+    },
+    "contracts.openact.PostgresOperation": {
+      "description": "How one PostgreSQL Action call treats its statement.",
+      "oneOf": [
+        {
+          "title": "Query",
+          "description": "Runs the statement in a read-only transaction; the result is `{rows}`.",
+          "type": "string",
+          "const": "query"
+        },
+        {
+          "title": "Mutate",
+          "description": "Runs the statement in a read-write transaction; the result is\n`{affectedRows, rows}`, the row count being what the database reports.",
+          "type": "string",
+          "const": "mutate"
+        }
+      ]
     },
     "contracts.openact.SftpActionConfig": {
       "description": "SFTP action configuration",
@@ -378,8 +516,7 @@
               "type": "string"
             },
             "content": {
-              "description": "File content",
-              "type": "string"
+              "description": "The bytes to write: text for `utf8`, standard base64 for\n`base64`, or a file value for `file`."
             },
             "contentEncoding": {
               "description": "Content encoding",
@@ -405,17 +542,17 @@
         },
         {
           "title": "Download file",
-          "description": "Download file from remote server.\n\nFiles larger than 8 MiB, the connector response limit, fail with\n`OpenAct_InvalidResponse`.",
+          "description": "Download file from remote server.\n\nThe result is `{path, size, content}`. For `file`, `content` is the\nfile value of the bytes stored in the caller's `using.fileStorage`,\nnamed after the remote path's last segment. For `text`, it is the\nUTF-8 text; a `text` download larger than 8 MiB, the connector\nresponse limit, fails with `OpenAct_InvalidResponse`.",
           "type": "object",
           "properties": {
             "remotePath": {
               "description": "Remote path (relative to basePath)",
               "type": "string"
             },
-            "outputEncoding": {
-              "description": "Output encoding",
-              "$ref": "#/$defs/contracts.connector.ContentEncoding",
-              "default": "utf8"
+            "format": {
+              "description": "What the download produces; omitted means `file`.",
+              "$ref": "#/$defs/contracts.openact.SftpDownloadFormat",
+              "default": "file"
             },
             "type": {
               "type": "string",
@@ -520,6 +657,23 @@
             "type",
             "remotePath"
           ]
+        }
+      ]
+    },
+    "contracts.openact.SftpDownloadFormat": {
+      "description": "What an SFTP download produces.",
+      "oneOf": [
+        {
+          "title": "File",
+          "description": "The downloaded bytes are stored as a file in the caller's\n`using.fileStorage`.",
+          "type": "string",
+          "const": "file"
+        },
+        {
+          "title": "Text",
+          "description": "The downloaded bytes are returned inline as UTF-8 text.",
+          "type": "string",
+          "const": "text"
         }
       ]
     },
@@ -661,18 +815,29 @@
       "description": "Email attachment",
       "type": "object",
       "properties": {
+        "contentEncoding": {
+          "description": "How `content` carries the attachment; omitted means `base64`.",
+          "$ref": "#/$defs/contracts.connector.ContentEncoding",
+          "default": "base64"
+        },
         "filename": {
-          "description": "File name",
-          "type": "string"
+          "description": "File name. Required for `utf8` and `base64`; a `file` attachment\nuses the name its file value carries when omitted.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
         },
         "contentType": {
-          "description": "Content type (MIME type)",
-          "type": "string",
-          "default": "application/octet-stream"
+          "description": "Content type (MIME type). Required for `utf8` and `base64`; a `file`\nattachment uses the type its file value carries when omitted.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
         },
         "content": {
-          "description": "Base64 encoded content",
-          "type": "string"
+          "description": "The attachment: text for `utf8`, standard base64 for `base64`, or a\nfile value for `file`."
         },
         "inline": {
           "description": "Inline attachment (for embedding in HTML)",
@@ -690,7 +855,6 @@
       },
       "additionalProperties": false,
       "required": [
-        "filename",
         "content"
       ]
     },

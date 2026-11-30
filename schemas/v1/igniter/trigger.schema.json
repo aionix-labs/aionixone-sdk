@@ -72,7 +72,7 @@
           "additionalProperties": false
         },
         "providerRef": {
-          "description": "The Provider this resource is filed under, as a ProviderHub Provider\nTRN of the resource's own tenant.\n\nIt only files the resource for filtering and display; it never\nchanges how the resource runs. A Provider resource carries none.",
+          "description": "The Provider this resource is filed under: a ProviderHub Provider TRN\nnaming one of the resource's own tenant's Providers or a built-in\nProvider shipped with the product.\n\nIt only files the resource for filtering and display; it never\nchanges how the resource runs. A Provider resource carries none.",
           "anyOf": [
             {
               "$ref": "#/$defs/contracts.declarative.ResourceTrn"
@@ -230,7 +230,7 @@
       ]
     },
     "contracts.igniter.ImapSourceConfig": {
-      "description": "IMAP trigger source configuration.\n\n```yaml\nsource:\n  host: imap.example.com\n  mailbox: INBOX\n  materialRefs:\n    mailbox: trn:credvault:tenant:example:credential/support-mailbox\n  login:\n    username: \"{% auth.mailbox.username %}\"\n    password: \"{% auth.mailbox.password %}\"\n  pollIntervalSeconds: 60\n  start: { mode: now }\n  postProcess: none\n  filter:\n    from: \"*@vendor.example\"\n```",
+      "description": "IMAP trigger source configuration.\n\n```yaml\nsource:\n  host: imap.example.com\n  mailbox: INBOX\n  credentialRef: trn:credvault:tenant:example:credential/support-mailbox\n  login:\n    username: \"{% auth.username %}\"\n    password: \"{% auth.password %}\"\n  pollIntervalSeconds: 60\n  start: { mode: now }\n  postProcess: none\n  filter:\n    from: \"*@vendor.example\"\n```",
       "type": "object",
       "properties": {
         "host": {
@@ -252,9 +252,13 @@
           "type": "string",
           "default": "INBOX"
         },
-        "materialRefs": {
-          "description": "Named credentials revealed under the Trigger's Service Account each round.",
-          "$ref": "#/$defs/contracts.declarative.MaterialRefs"
+        "credentialRef": {
+          "description": "The credential `login` reads at `auth`, revealed under the Trigger's\nService Account each round.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-aionix-reference": true
         },
         "login": {
           "description": "Explicit LOGIN parameters, mapped with the shared auth-only context.",
@@ -292,13 +296,6 @@
         "host",
         "login"
       ]
-    },
-    "contracts.declarative.MaterialRefs": {
-      "description": "Local names mapped to literal CredVault references. A single reference\nmay supply several fields; different names may select the same resource.",
-      "type": "object",
-      "additionalProperties": {
-        "$ref": "#/$defs/contracts.declarative.ResourceTrn"
-      }
     },
     "contracts.igniter.ImapLogin": {
       "description": "IMAP LOGIN parameters. Strings may contain shared material expressions.",
@@ -475,7 +472,7 @@
       ]
     },
     "contracts.igniter.PollingSourcePollConfig": {
-      "description": "One original operation, its optional concrete resource binding and, for\nan operation that calls through a caller-selected connection, that\nconnection. The operation identity is never inferred from the resource's\nservice or kind.",
+      "description": "One original operation, its optional concrete resource binding and, for\nan operation whose call binding declares them, the resources the call\nuses. The operation identity is never inferred from the resource's service\nor kind.",
       "type": "object",
       "properties": {
         "operationId": {
@@ -485,10 +482,16 @@
           "type": "string",
           "x-aionix-reference": true
         },
-        "connectionRef": {
-          "description": "The connection the call goes through, exactly when the operation's\ncall binding declares one. A connection is current state: its TRN\nnever carries a version qualifier.",
-          "type": "string",
-          "x-aionix-reference": true
+        "using": {
+          "description": "The resources the call uses, exactly when the operation's call\nbinding declares them.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/contracts.core.OperationUsing"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "timeoutSeconds": {
           "type": [
@@ -508,6 +511,78 @@
     "contracts.core.OperationId": {
       "description": "Typed operation identifier (`namespace.subject.action`) validated at construction.",
       "type": "string"
+    },
+    "contracts.core.OperationUsing": {
+      "description": "The resources a call uses: the connection it goes through, the material it\nauthenticates with and the bucket prefix the files it produces are stored\nunder. An operation's call binding declares which of them its calls name.",
+      "type": "object",
+      "properties": {
+        "connectionRef": {
+          "description": "The connection the call goes through. A connection is current state:\nits TRN never carries a version qualifier.",
+          "type": "string",
+          "x-aionix-reference": true
+        },
+        "credentialRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-aionix-reference": true
+        },
+        "oauth2AuthorizationRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-aionix-reference": true
+        },
+        "fileStorage": {
+          "description": "Where the files the call produces are stored.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/contracts.core.FileStorageTarget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "not": {
+        "required": [
+          "credentialRef",
+          "oauth2AuthorizationRef"
+        ]
+      }
+    },
+    "contracts.core.FileStorageTarget": {
+      "description": "The user bucket and stable prefix under which a call stores the files it\nproduces. Each file is the object `<prefix><unique id>`; its file name is\nkept with the object, not in its key.",
+      "type": "object",
+      "properties": {
+        "bucketRef": {
+          "description": "The user bucket the files are stored in, named by its stable TRN.",
+          "type": "string",
+          "x-aionix-reference": true
+        },
+        "prefix": {
+          "description": "The stable prefix inside the bucket: path segments each ending in `/`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fileName": {
+          "description": "The file name the stored file carries, taking precedence over any\nname the remote system gives.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "bucketRef"
+      ]
     },
     "contracts.igniter.PollingCursorConfig": {
       "type": "object",
@@ -580,7 +655,7 @@
       ]
     },
     "contracts.igniter.WebhookTriggerSource": {
-      "description": "Webhook trigger source configuration.\n\n```yaml\nsource:\n  sourceRef: trn:igniter:tenant:example:webhook-source/github/repository-events\n  connectionRef: trn:openact:tenant:example:connection/github/work\n  input:\n    repository: example/orders\n  materialRefs:\n    signing: trn:credvault:tenant:example:credential/github/orders-webhook-signing\n```",
+      "description": "Webhook trigger source configuration.\n\n```yaml\nsource:\n  sourceRef: trn:igniter:tenant:example:webhook-source/github/repository-events\n  input:\n    repository: example/orders\n  credentialRef: trn:credvault:tenant:example:credential/github/orders-webhook-signing\n  using:\n    connectionRef: trn:openact:tenant:example:connection/github\n    credentialRef: trn:credvault:tenant:example:credential/github/work\n```",
       "type": "object",
       "properties": {
         "sourceRef": {
@@ -592,17 +667,24 @@
           "description": "Instance parameters validated against the Source's inputSchema.",
           "default": {}
         },
-        "materialRefs": {
-          "description": "Named credentials for receiver verification.",
-          "$ref": "#/$defs/contracts.declarative.MaterialRefs"
-        },
-        "connectionRef": {
-          "description": "The account the Source's subscription callbacks call through: an\nOpenAct Connection TRN, stable or with a `v<n>` qualifier. Declared\nexactly when the callbacks call through a connection.",
+        "credentialRef": {
+          "description": "The credential the Source's verification reads at `auth`.",
           "type": [
             "string",
             "null"
           ],
           "x-aionix-reference": true
+        },
+        "using": {
+          "description": "The resources the Source's subscription callbacks use: the connection and\nmaterial each callback call names. A shared Source names none; each\nTrigger selects its own account here.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/contracts.core.OperationUsing"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false,
@@ -625,10 +707,16 @@
           "type": "string",
           "x-aionix-reference": true
         },
-        "connectionRef": {
-          "description": "The connection the call goes through, exactly when the operation's\ncall binding declares one. A connection is current state: its TRN\nnever carries a version qualifier.",
-          "type": "string",
-          "x-aionix-reference": true
+        "using": {
+          "description": "The resources the call uses, exactly when the operation's call\nbinding declares them.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/contracts.core.OperationUsing"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "condition": {
           "description": "Optional condition expression.",

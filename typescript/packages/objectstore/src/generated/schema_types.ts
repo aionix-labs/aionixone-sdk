@@ -2,6 +2,12 @@
 
 export type { BucketFileSizeLimit } from "@aionix/client-types/objectstore";
 export type { BucketResponse } from "@aionix/client-types/objectstore";
+export type { BucketRetentionPolicy } from "@aionix/client-types/objectstore";
+export type { BucketRetentionPreview } from "@aionix/client-types/objectstore";
+export type { BucketRetentionProgress } from "@aionix/client-types/objectstore";
+export type { BucketRetentionSelection } from "@aionix/client-types/objectstore";
+export type { BucketRetentionState } from "@aionix/client-types/objectstore";
+export type { BucketRetentionStatus } from "@aionix/client-types/objectstore";
 export type { CompleteMultipartPart } from "@aionix/client-types/objectstore";
 export type { CompleteMultipartUploadRequest } from "@aionix/client-types/objectstore";
 export type { CompleteMultipartUploadResponse } from "@aionix/client-types/objectstore";

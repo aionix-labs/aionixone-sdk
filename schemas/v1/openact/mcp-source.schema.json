@@ -72,7 +72,7 @@
           "additionalProperties": false
         },
         "providerRef": {
-          "description": "The Provider this resource is filed under, as a ProviderHub Provider\nTRN of the resource's own tenant.\n\nIt only files the resource for filtering and display; it never\nchanges how the resource runs. A Provider resource carries none.",
+          "description": "The Provider this resource is filed under: a ProviderHub Provider TRN\nnaming one of the resource's own tenant's Providers or a built-in\nProvider shipped with the product.\n\nIt only files the resource for filtering and display; it never\nchanges how the resource runs. A Provider resource carries none.",
           "anyOf": [
             {
               "$ref": "#/$defs/contracts.declarative.ResourceTrn"
@@ -94,26 +94,11 @@
       "x-aionix-reference": true
     },
     "contracts.declarative.McpSourceSpec": {
-      "description": "Declarative OpenAct MCP source: a remote MCP server reached over HTTP.",
+      "description": "Declarative OpenAct MCP source: a remote MCP server reached over HTTP. It\nnames no material: its request binding reads the `auth` root, which is the\nmaterial each call passes.",
       "type": "object",
       "properties": {
-        "serviceAccountRef": {
-          "description": "Runtime identity used to read the declared materials.",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/contracts.authz.RuntimeServiceAccountTrn"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
         "url": {
           "type": "string"
-        },
-        "materialRefs": {
-          "$ref": "#/$defs/contracts.declarative.MaterialRefs",
-          "default": {}
         },
         "requestBinding": {
           "$ref": "#/$defs/contracts.core.HttpParameterBindings"
@@ -141,17 +126,6 @@
       "required": [
         "url"
       ]
-    },
-    "contracts.authz.RuntimeServiceAccountTrn": {
-      "type": "string",
-      "x-aionix-reference": true
-    },
-    "contracts.declarative.MaterialRefs": {
-      "description": "Local names mapped to literal CredVault references. A single reference\nmay supply several fields; different names may select the same resource.",
-      "type": "object",
-      "additionalProperties": {
-        "$ref": "#/$defs/contracts.declarative.ResourceTrn"
-      }
     },
     "contracts.core.HttpParameterBindings": {
       "description": "Structured Header/Query values before protocol conversion. Consumers may\nevaluate templates first; only `prepare` produces transport parameters.",

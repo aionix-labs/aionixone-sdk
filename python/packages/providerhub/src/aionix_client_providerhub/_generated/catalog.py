@@ -3,6 +3,24 @@
 
 from aionix_client_core.models import EventStreamEnd, OperationFacts, ParameterFacts
 
+PROVIDERHUB_PROVIDER_BUILTIN_LIST = OperationFacts(
+    operation_id="providerhub.provider.builtin_list",
+    sdk_method=("providerhub", "provider", "builtin_list"),
+    method="GET",
+    service_base_path="/api/providerhub",
+    path_template="/builtin-providers",
+    request_body_encoding="none",
+    response_body_encoding="standard_envelope",
+    success_http_status=200,
+    safe_replay=True,
+    rejections=(),
+    idempotency_key="none",
+    admits_execution_name=False,
+    replay_window_seconds=None,
+    parameters=(),
+    error_codes=("Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState"),
+)
+
 PROVIDERHUB_PROVIDER_CHIP_RESOLVE = OperationFacts(
     operation_id="providerhub.provider.chip_resolve",
     sdk_method=("providerhub", "provider", "chip_resolve"),
@@ -87,6 +105,7 @@ PROVIDERHUB_PROVIDER_READ = OperationFacts(
 )
 
 OPERATIONS = (
+    PROVIDERHUB_PROVIDER_BUILTIN_LIST,
     PROVIDERHUB_PROVIDER_CHIP_RESOLVE,
     PROVIDERHUB_PROVIDER_ICON_READ,
     PROVIDERHUB_PROVIDER_LIST,

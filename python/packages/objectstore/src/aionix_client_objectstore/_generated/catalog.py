@@ -48,6 +48,66 @@ OBJECTSTORE_BUCKET_READ = OperationFacts(
     error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "ObjectStore_BucketNotFound"),
 )
 
+OBJECTSTORE_BUCKET_RETENTION_APPLY = OperationFacts(
+    operation_id="objectstore.bucket.retention_apply",
+    sdk_method=("objectstore", "bucket", "retention_apply"),
+    method="POST",
+    service_base_path="/api/objectstore",
+    path_template="/buckets/{trn}/retention/apply",
+    request_body_encoding="json",
+    response_body_encoding="standard_envelope",
+    success_http_status=200,
+    safe_replay=False,
+    rejections=(),
+    idempotency_key="none",
+    admits_execution_name=False,
+    replay_window_seconds=None,
+    parameters=(
+        ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
+    ),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_PreconditionFailed", "Internal_Conflict"),
+)
+
+OBJECTSTORE_BUCKET_RETENTION_PREVIEW = OperationFacts(
+    operation_id="objectstore.bucket.retention_preview",
+    sdk_method=("objectstore", "bucket", "retention_preview"),
+    method="POST",
+    service_base_path="/api/objectstore",
+    path_template="/buckets/{trn}/retention/preview",
+    request_body_encoding="json",
+    response_body_encoding="standard_envelope",
+    success_http_status=200,
+    safe_replay=False,
+    rejections=(),
+    idempotency_key="none",
+    admits_execution_name=False,
+    replay_window_seconds=None,
+    parameters=(
+        ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
+    ),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_PreconditionFailed", "Internal_Conflict"),
+)
+
+OBJECTSTORE_BUCKET_RETENTION_STATUS_READ = OperationFacts(
+    operation_id="objectstore.bucket.retention_status_read",
+    sdk_method=("objectstore", "bucket", "retention_status_read"),
+    method="GET",
+    service_base_path="/api/objectstore",
+    path_template="/buckets/{trn}/retention/status",
+    request_body_encoding="none",
+    response_body_encoding="standard_envelope",
+    success_http_status=200,
+    safe_replay=False,
+    rejections=(),
+    idempotency_key="none",
+    admits_execution_name=False,
+    replay_window_seconds=None,
+    parameters=(
+        ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
+    ),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "ObjectStore_BucketNotFound"),
+)
+
 OBJECTSTORE_OBJECT_COPY = OperationFacts(
     operation_id="objectstore.object.copy",
     sdk_method=("objectstore", "object", "copy"),
@@ -125,6 +185,7 @@ OBJECTSTORE_OBJECT_DOWNLOAD = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
+        ParameterFacts(location="query", wire_name="version", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="downloadName", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="rangeStart", required=False, type_id="contracts.core.UInt64"),
         ParameterFacts(location="query", wire_name="rangeEnd", required=False, type_id="contracts.core.UInt64"),
@@ -380,6 +441,7 @@ OBJECTSTORE_OBJECT_READ = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
+        ParameterFacts(location="query", wire_name="version", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="ifMatch", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="ifNoneMatch", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="ifModifiedSince", required=False, type_id="contracts.core.String"),
@@ -478,6 +540,9 @@ OBJECTSTORE_OBJECT_UPLOAD = OperationFacts(
 OPERATIONS = (
     OBJECTSTORE_BUCKET_LIST,
     OBJECTSTORE_BUCKET_READ,
+    OBJECTSTORE_BUCKET_RETENTION_APPLY,
+    OBJECTSTORE_BUCKET_RETENTION_PREVIEW,
+    OBJECTSTORE_BUCKET_RETENTION_STATUS_READ,
     OBJECTSTORE_OBJECT_COPY,
     OBJECTSTORE_OBJECT_DELETE,
     OBJECTSTORE_OBJECT_DELETE_MANY,

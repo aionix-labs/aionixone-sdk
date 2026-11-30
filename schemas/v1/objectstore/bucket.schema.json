@@ -72,7 +72,7 @@
           "additionalProperties": false
         },
         "providerRef": {
-          "description": "The Provider this resource is filed under, as a ProviderHub Provider\nTRN of the resource's own tenant.\n\nIt only files the resource for filtering and display; it never\nchanges how the resource runs. A Provider resource carries none.",
+          "description": "The Provider this resource is filed under: a ProviderHub Provider TRN\nnaming one of the resource's own tenant's Providers or a built-in\nProvider shipped with the product.\n\nIt only files the resource for filtering and display; it never\nchanges how the resource runs. A Provider resource carries none.",
           "anyOf": [
             {
               "$ref": "#/$defs/contracts.declarative.ResourceTrn"
@@ -119,6 +119,17 @@
             "type": "string"
           },
           "minItems": 1
+        },
+        "retention": {
+          "description": "Applies to newly published objects in this user bucket.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/contracts.objectstore.BucketRetentionPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false
@@ -136,6 +147,32 @@
       "required": [
         "bytes"
       ]
+    },
+    "contracts.objectstore.BucketRetentionPolicy": {
+      "description": "Retention from publication, in seconds. A null duration retains an object\nindefinitely. Prefixes name whole path segments, without a trailing slash.",
+      "type": "object",
+      "properties": {
+        "defaultSeconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 1
+        },
+        "prefixes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "uint32",
+            "minimum": 1
+          }
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

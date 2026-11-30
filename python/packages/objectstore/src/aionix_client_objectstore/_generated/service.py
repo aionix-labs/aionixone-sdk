@@ -145,6 +145,100 @@ class ObjectstoreBucketResource:
             timeout=timeout,
         ))
 
+    def retention_apply(
+        self,
+        trn: str,
+        body: _types_objectstore.BucketRetentionSelection,
+        /,
+        *,
+        timeout: float | None = None,
+    ) -> _types_objectstore.BucketRetentionProgress:
+        """Apply retention to existing objects
+
+        Apply the current retention policy to existing objects
+
+        Replay: not declared; an attempt with an unknown result is not retried.
+        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_PreconditionFailed`, `Internal_Conflict`.
+
+        Args:
+            trn: Objectstore TRN in the route path
+            body: The request body.
+            timeout: The time budget of the whole call in seconds, retries and waits included.
+
+        Raises:
+            AionixCallError: When a call fails, summarized over its attempts.
+        """
+        return _typing.cast("_types_objectstore.BucketRetentionProgress", self._engine.call(
+            _catalog.OBJECTSTORE_BUCKET_RETENTION_APPLY,
+            path={"trn": trn},
+            query={},
+            body=body,
+            primary_resource_trn=trn,
+            timeout=timeout,
+        ))
+
+    def retention_preview(
+        self,
+        trn: str,
+        body: _types_objectstore.BucketRetentionSelection,
+        /,
+        *,
+        timeout: float | None = None,
+    ) -> _types_objectstore.BucketRetentionPreview:
+        """Preview retention for existing objects
+
+        Preview the effects of applying retention to existing objects
+
+        Replay: not declared; an attempt with an unknown result is not retried.
+        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_PreconditionFailed`, `Internal_Conflict`.
+
+        Args:
+            trn: Objectstore TRN in the route path
+            body: The request body.
+            timeout: The time budget of the whole call in seconds, retries and waits included.
+
+        Raises:
+            AionixCallError: When a call fails, summarized over its attempts.
+        """
+        return _typing.cast("_types_objectstore.BucketRetentionPreview", self._engine.call(
+            _catalog.OBJECTSTORE_BUCKET_RETENTION_PREVIEW,
+            path={"trn": trn},
+            query={},
+            body=body,
+            primary_resource_trn=trn,
+            timeout=timeout,
+        ))
+
+    def retention_status_read(
+        self,
+        trn: str,
+        /,
+        *,
+        timeout: float | None = None,
+    ) -> _types_objectstore.BucketRetentionStatus:
+        """Read bucket retention progress
+
+        Read the latest bucket retention recalculation
+
+        Replay: not declared; an attempt with an unknown result is not retried.
+        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `ObjectStore_BucketNotFound`.
+
+        Args:
+            trn: Objectstore TRN in the route path
+            timeout: The time budget of the whole call in seconds, retries and waits included.
+
+        Raises:
+            AionixCallError: When a call fails, summarized over its attempts.
+        """
+        return _typing.cast("_types_objectstore.BucketRetentionStatus", self._engine.call(
+            _catalog.OBJECTSTORE_BUCKET_RETENTION_STATUS_READ,
+            path={"trn": trn},
+            query={},
+            body=None,
+            primary_resource_trn=trn,
+            timeout=timeout,
+        ))
+
 
 class ObjectstoreObjectResource:
     """The `object` operations of the `objectstore` service."""
@@ -262,6 +356,7 @@ class ObjectstoreObjectResource:
         trn: str,
         /,
         *,
+        version: str | None = None,
         download_name: str | None = None,
         range_start: int | None = None,
         range_end: int | None = None,
@@ -283,6 +378,7 @@ class ObjectstoreObjectResource:
 
         Args:
             trn: Objectstore object TRN in the route path
+            version: Require the current version to equal this value, including on range reads.
             download_name: The `downloadName` query parameter.
             range_start: First byte of a bounded or open-ended range.
             range_end: Last byte, inclusive, of a bounded range; requires `rangeStart`.
@@ -300,7 +396,7 @@ class ObjectstoreObjectResource:
         return _typing.cast("BinaryResponse[_types_objectstore.GetObjectResponse]", self._engine.call(
             _catalog.OBJECTSTORE_OBJECT_DOWNLOAD,
             path={"trn": trn},
-            query={"downloadName": download_name, "rangeStart": range_start, "rangeEnd": range_end, "rangeSuffix": range_suffix, "ifMatch": if_match, "ifNoneMatch": if_none_match, "ifModifiedSince": if_modified_since, "ifUnmodifiedSince": if_unmodified_since},
+            query={"version": version, "downloadName": download_name, "rangeStart": range_start, "rangeEnd": range_end, "rangeSuffix": range_suffix, "ifMatch": if_match, "ifNoneMatch": if_none_match, "ifModifiedSince": if_modified_since, "ifUnmodifiedSince": if_unmodified_since},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -814,6 +910,7 @@ class ObjectstoreObjectResource:
         trn: str,
         /,
         *,
+        version: str | None = None,
         if_match: str | None = None,
         if_none_match: str | None = None,
         if_modified_since: str | None = None,
@@ -831,6 +928,7 @@ class ObjectstoreObjectResource:
 
         Args:
             trn: Objectstore object TRN in the route path
+            version: The `version` query parameter.
             if_match: The `ifMatch` query parameter.
             if_none_match: The `ifNoneMatch` query parameter.
             if_modified_since: The `ifModifiedSince` query parameter.
@@ -843,7 +941,7 @@ class ObjectstoreObjectResource:
         return _typing.cast("_types_objectstore.HeadObjectResponse", self._engine.call(
             _catalog.OBJECTSTORE_OBJECT_READ,
             path={"trn": trn},
-            query={"ifMatch": if_match, "ifNoneMatch": if_none_match, "ifModifiedSince": if_modified_since, "ifUnmodifiedSince": if_unmodified_since},
+            query={"version": version, "ifMatch": if_match, "ifNoneMatch": if_none_match, "ifModifiedSince": if_modified_since, "ifUnmodifiedSince": if_unmodified_since},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,

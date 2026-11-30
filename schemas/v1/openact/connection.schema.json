@@ -72,7 +72,7 @@
           "additionalProperties": false
         },
         "providerRef": {
-          "description": "The Provider this resource is filed under, as a ProviderHub Provider\nTRN of the resource's own tenant.\n\nIt only files the resource for filtering and display; it never\nchanges how the resource runs. A Provider resource carries none.",
+          "description": "The Provider this resource is filed under: a ProviderHub Provider TRN\nnaming one of the resource's own tenant's Providers or a built-in\nProvider shipped with the product.\n\nIt only files the resource for filtering and display; it never\nchanges how the resource runs. A Provider resource carries none.",
           "anyOf": [
             {
               "$ref": "#/$defs/contracts.declarative.ResourceTrn"
@@ -106,20 +106,23 @@
             },
             "config": {
               "$ref": "#/$defs/contracts.openact.HttpConnectionConfig"
+            }
+          },
+          "required": [
+            "variant",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "variant": {
+              "type": "string",
+              "const": "postgresql"
             },
-            "serviceAccountRef": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/contracts.authz.RuntimeServiceAccountTrn"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null
-            },
-            "materialRefs": {
-              "$ref": "#/$defs/contracts.declarative.MaterialRefs"
+            "config": {
+              "$ref": "#/$defs/contracts.openact.PostgresConnectionConfig"
             }
           },
           "required": [
@@ -137,20 +140,6 @@
             },
             "config": {
               "$ref": "#/$defs/contracts.openact.SftpConnectionConfig"
-            },
-            "serviceAccountRef": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/contracts.authz.RuntimeServiceAccountTrn"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null
-            },
-            "materialRefs": {
-              "$ref": "#/$defs/contracts.declarative.MaterialRefs"
             }
           },
           "required": [
@@ -168,20 +157,6 @@
             },
             "config": {
               "$ref": "#/$defs/contracts.openact.SmtpConnectionConfig"
-            },
-            "serviceAccountRef": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/contracts.authz.RuntimeServiceAccountTrn"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null
-            },
-            "materialRefs": {
-              "$ref": "#/$defs/contracts.declarative.MaterialRefs"
             }
           },
           "required": [
@@ -210,7 +185,7 @@
           }
         },
         "followRedirects": {
-          "description": "Whether to follow HTTP redirects",
+          "description": "Whether to follow HTTP redirects. A redirect to another origin, such\nas a signed download URL, carries the Action's own headers but none of\nthe Connection's parameters, no credential headers or cookies and no\nrequest body; a redirect that would resend the body there is not\nfollowed.",
           "type": "boolean",
           "default": true
         },
@@ -245,6 +220,138 @@
           "type": "object",
           "additionalProperties": true,
           "default": {}
+        }
+      },
+      "additionalProperties": false
+    },
+    "contracts.openact.PostgresConnectionConfig": {
+      "description": "A PostgreSQL database and the login each call reads from its credential.\n\nDeploying a Connection stores it; sessions are opened by calls.",
+      "type": "object",
+      "properties": {
+        "host": {
+          "description": "Host name or IP address of the database server.",
+          "type": "string"
+        },
+        "port": {
+          "description": "TCP port; omitted means 5432.",
+          "type": "integer",
+          "format": "uint16",
+          "minimum": 1,
+          "maximum": 65535,
+          "default": 5432
+        },
+        "database": {
+          "description": "Database name.",
+          "type": "string"
+        },
+        "login": {
+          "description": "User name and password, each an expression over `auth`.",
+          "$ref": "#/$defs/contracts.openact.PostgresLogin"
+        },
+        "tls": {
+          "description": "Encryption and server identity; omitted means `verifyFull`.",
+          "$ref": "#/$defs/contracts.openact.PostgresTlsConfig",
+          "default": {
+            "mode": "verifyFull"
+          }
+        },
+        "connectTimeoutSecs": {
+          "description": "Longest time to obtain a session, waiting for an idle one and opening\na new one with TLS and login both counted; omitted means 5.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1,
+          "default": 5
+        },
+        "pool": {
+          "description": "Session reuse on each worker.",
+          "$ref": "#/$defs/contracts.openact.PostgresPoolConfig",
+          "default": {
+            "maxConnections": 4,
+            "idleTimeoutSecs": 60
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "host",
+        "database",
+        "login"
+      ]
+    },
+    "contracts.openact.PostgresLogin": {
+      "type": "object",
+      "properties": {
+        "username": {
+          "description": "Database user, for example `{% auth.username %}`.",
+          "type": "string"
+        },
+        "password": {
+          "description": "Password, for example `{% auth.password %}`.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "username",
+        "password"
+      ]
+    },
+    "contracts.openact.PostgresTlsConfig": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "description": "`verifyFull`, `require` or `disable`.",
+          "$ref": "#/$defs/contracts.openact.PostgresTlsMode",
+          "default": "verifyFull"
+        },
+        "caCertificates": {
+          "description": "PEM certificates of private CAs trusted in addition to the operating\nsystem store; only with `verifyFull`.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "contracts.openact.PostgresTlsMode": {
+      "oneOf": [
+        {
+          "title": "Verify full",
+          "description": "Encrypt and accept only a certificate that chains to the operating\nsystem store or `caCertificates` and names the host.",
+          "type": "string",
+          "const": "verifyFull"
+        },
+        {
+          "title": "Require",
+          "description": "Encrypt without checking the server certificate.",
+          "type": "string",
+          "const": "require"
+        },
+        {
+          "title": "Disable",
+          "description": "Connect in plain text.",
+          "type": "string",
+          "const": "disable"
+        }
+      ]
+    },
+    "contracts.openact.PostgresPoolConfig": {
+      "type": "object",
+      "properties": {
+        "maxConnections": {
+          "description": "Sessions one pool keeps on one worker; omitted means 4. Each worker\nkeeps one pool per rendered configuration, so per login.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1,
+          "default": 4
+        },
+        "idleTimeoutSecs": {
+          "description": "Seconds a returned session stays open unused; omitted means 60.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1,
+          "default": 60
         }
       },
       "additionalProperties": false
@@ -453,17 +560,6 @@
         "username",
         "password"
       ]
-    },
-    "contracts.authz.RuntimeServiceAccountTrn": {
-      "type": "string",
-      "x-aionix-reference": true
-    },
-    "contracts.declarative.MaterialRefs": {
-      "description": "Local names mapped to literal CredVault references. A single reference\nmay supply several fields; different names may select the same resource.",
-      "type": "object",
-      "additionalProperties": {
-        "$ref": "#/$defs/contracts.declarative.ResourceTrn"
-      }
     }
   }
 }

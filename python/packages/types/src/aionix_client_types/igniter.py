@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Literal, Never, NotRequired, Required, TypedDi
 
 if TYPE_CHECKING:
     from aionix_client_core import JsonValue
-    from .core import ExpectedOccurrence, OperationId, OperationReference, ProviderChip, Timestamp
-    from .declarative import DispatchTarget, MaterialRefs, ResourceMetadata, TriggerSpec, WebhookSourceSpec
+    from .core import ExpectedOccurrence, OperationId, OperationReference, OperationUsing, ProviderChip, Timestamp
+    from .declarative import DispatchTarget, ResourceMetadata, TriggerSpec, WebhookSourceSpec
 
 
 type CronConcurrencyPolicy = Literal["forbid"] | Literal["allow"]
@@ -84,11 +84,11 @@ ImapLogin = TypedDict("ImapLogin", {
 type ImapPostProcess = Literal["none"] | Literal["markSeen"]
 
 ImapSourceConfig = TypedDict("ImapSourceConfig", {
+    "credentialRef": NotRequired["None | str"],
     "filter": NotRequired["ImapFilterConfig | None"],
     "host": Required["str"],
     "login": Required["ImapLogin"],
     "mailbox": NotRequired["str"],
-    "materialRefs": NotRequired["MaterialRefs"],
     "pollIntervalSeconds": NotRequired["int"],
     "port": NotRequired["int"],
     "postProcess": NotRequired["ImapPostProcess"],
@@ -141,11 +141,11 @@ PollingSourceConfig = TypedDict("PollingSourceConfig", {
 })
 
 PollingSourcePollConfig = TypedDict("PollingSourcePollConfig", {
-    "connectionRef": NotRequired["str"],
     "input": NotRequired["JsonValue"],
     "operationId": Required["OperationId"],
     "resourceRef": NotRequired["str"],
     "timeoutSeconds": NotRequired["None | int"],
+    "using": NotRequired["OperationUsing | None"],
 })
 
 PollingStartNow = TypedDict("PollingStartNow", {
@@ -408,10 +408,10 @@ WebhookSubscription = TypedDict("WebhookSubscription", {
 })
 
 WebhookTriggerSource = TypedDict("WebhookTriggerSource", {
-    "connectionRef": NotRequired["None | str"],
+    "credentialRef": NotRequired["None | str"],
     "input": NotRequired["JsonValue"],
-    "materialRefs": NotRequired["MaterialRefs"],
     "sourceRef": Required["str"],
+    "using": NotRequired["OperationUsing | None"],
 })
 
 WebhookVerificationHmacSha256 = TypedDict("WebhookVerificationHmacSha256", {

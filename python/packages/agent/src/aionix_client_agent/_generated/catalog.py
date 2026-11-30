@@ -908,26 +908,6 @@ AGENT_THREAD_RENAME = OperationFacts(
     error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Agent_ThreadNotFound"),
 )
 
-AGENT_THREAD_ROLLBACK = OperationFacts(
-    operation_id="agent.thread.rollback",
-    sdk_method=("agent", "thread", "rollback"),
-    method="POST",
-    service_base_path="/api/agent",
-    path_template="/threads/{trn}/rollback",
-    request_body_encoding="json",
-    response_body_encoding="standard_envelope",
-    success_http_status=200,
-    safe_replay=False,
-    rejections=(),
-    idempotency_key="none",
-    admits_execution_name=False,
-    replay_window_seconds=None,
-    parameters=(
-        ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
-    ),
-    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Agent_ThreadNotFound", "Internal_IdempotencyKeyReused", "Internal_Conflict"),
-)
-
 AGENT_THREAD_SHUTDOWN = OperationFacts(
     operation_id="agent.thread.shutdown",
     sdk_method=("agent", "thread", "shutdown"),
@@ -1186,7 +1166,6 @@ OPERATIONS = (
     AGENT_THREAD_PENDING_INTERACTION_LIST,
     AGENT_THREAD_READ,
     AGENT_THREAD_RENAME,
-    AGENT_THREAD_ROLLBACK,
     AGENT_THREAD_SHUTDOWN,
     AGENT_THREAD_STATISTICS_READ,
     AGENT_THREAD_STATUS_READ,

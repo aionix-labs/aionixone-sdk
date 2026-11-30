@@ -2,7 +2,10 @@
 
 import type { BinaryResponse } from '@aionix/client-core';
 import type { CollectionSort, OffsetPage, SearchTerm, TagSelector } from "@aionix/client-types/core";
-import type { ProviderIconReadResponse, ProviderListItem, ProviderUpsertResponse, ResolveProviderChipsResponse } from "@aionix/client-types/providerhub";
+import type { BuiltinProviderListResponse, ProviderIconReadResponse, ProviderListItem, ProviderUpsertResponse, ResolveProviderChipsResponse } from "@aionix/client-types/providerhub";
+
+/** The result of `providerhub.provider.builtin_list`. */
+export type ProviderhubProviderBuiltinListResponse = BuiltinProviderListResponse;
 
 /** The result of `providerhub.provider.chip_resolve`. */
 export type ProviderhubProviderChipResolveResponse = ResolveProviderChipsResponse;

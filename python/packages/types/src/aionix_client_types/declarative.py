@@ -9,11 +9,11 @@ if TYPE_CHECKING:
     from .agent import AgentLanguageModelSpec, ContextCompactionPolicy
     from .aionixfn import LayerReference, RuntimeId
     from .authz import RuntimeServiceAccountTrn
-    from .core import ExpectedOccurrence, HttpParameterBindings, LanguageModelToolChoice, OperationId, OperationReference, ProfiledWorkloadExecutionPolicy, ServiceError, Timestamp, WorkloadExecutionPolicy
+    from .core import ExpectedOccurrence, HttpParameterBindings, LanguageModelToolChoice, OperationId, OperationReference, OperationUsing, ProfiledWorkloadExecutionPolicy, ServiceError, Timestamp, WorkloadExecutionPolicy
     from .credvault import OAuth2AccountBinding, OAuth2IdentitySource, OAuth2OidcIdentitySource, ProviderSubject
     from .igniter import CronSourceConfig, ImapSourceConfig, PollingSourceConfig, WebhookEventMapping, WebhookProtocol, WebhookSubscription, WebhookTriggerSource, WebhookVerification
-    from .objectstore import BucketFileSizeLimit
-    from .openact import HttpActionConfig, HttpConnectionConfig, SftpActionConfig, SftpConnectionConfig, SmtpActionConfig, SmtpConnectionConfig
+    from .objectstore import BucketFileSizeLimit, BucketRetentionPolicy
+    from .openact import HttpActionConfig, HttpConnectionConfig, PostgresActionConfig, PostgresConnectionConfig, SftpActionConfig, SftpConnectionConfig, SmtpActionConfig, SmtpConnectionConfig
     from .operation import StepflowExecutionMode
     from .paramstore import ParamType
 
@@ -24,6 +24,14 @@ ActionSpecHttp = TypedDict("ActionSpecHttp", {
     "inputSchema": NotRequired["SchemaSpec | None"],
     "outputMapping": NotRequired["JsonValue"],
     "variant": Required["Literal[\"http\"]"],
+})
+
+ActionSpecPostgresql = TypedDict("ActionSpecPostgresql", {
+    "config": Required["PostgresActionConfig"],
+    "execution": NotRequired["WorkloadExecutionPolicy | None"],
+    "inputSchema": NotRequired["SchemaSpec | None"],
+    "outputMapping": NotRequired["JsonValue"],
+    "variant": Required["Literal[\"postgresql\"]"],
 })
 
 ActionSpecSftp = TypedDict("ActionSpecSftp", {
@@ -42,7 +50,7 @@ ActionSpecSmtp = TypedDict("ActionSpecSmtp", {
     "variant": Required["Literal[\"smtp\"]"],
 })
 
-type ActionSpec = ActionSpecHttp | ActionSpecSftp | ActionSpecSmtp
+type ActionSpec = ActionSpecHttp | ActionSpecPostgresql | ActionSpecSftp | ActionSpecSmtp
 
 AgentProfileSpec = TypedDict("AgentProfileSpec", {
     "contextCompaction": NotRequired["ContextCompactionPolicy"],
@@ -58,10 +66,10 @@ AgentProfileSpec = TypedDict("AgentProfileSpec", {
 })
 
 AgentToolSpec = TypedDict("AgentToolSpec", {
-    "connectionRef": NotRequired["str"],
     "operationId": Required["OperationId"],
     "requiresApproval": NotRequired["bool"],
     "resourceRef": NotRequired["str"],
+    "using": NotRequired["OperationUsing | None"],
 })
 
 AionixFnSourceSpecDirectory = TypedDict("AionixFnSourceSpecDirectory", {
@@ -88,30 +96,30 @@ type ApiVersion = Literal["v1"]
 BucketSpec = TypedDict("BucketSpec", {
     "allowedMimeTypes": NotRequired["None | list[str]"],
     "fileSizeLimit": NotRequired["BucketFileSizeLimit | None"],
+    "retention": NotRequired["BucketRetentionPolicy | None"],
 })
 
 ConnectionSpecHttp = TypedDict("ConnectionSpecHttp", {
     "config": Required["HttpConnectionConfig"],
-    "materialRefs": NotRequired["MaterialRefs"],
-    "serviceAccountRef": NotRequired["RuntimeServiceAccountTrn | None"],
     "variant": Required["Literal[\"http\"]"],
+})
+
+ConnectionSpecPostgresql = TypedDict("ConnectionSpecPostgresql", {
+    "config": Required["PostgresConnectionConfig"],
+    "variant": Required["Literal[\"postgresql\"]"],
 })
 
 ConnectionSpecSftp = TypedDict("ConnectionSpecSftp", {
     "config": Required["SftpConnectionConfig"],
-    "materialRefs": NotRequired["MaterialRefs"],
-    "serviceAccountRef": NotRequired["RuntimeServiceAccountTrn | None"],
     "variant": Required["Literal[\"sftp\"]"],
 })
 
 ConnectionSpecSmtp = TypedDict("ConnectionSpecSmtp", {
     "config": Required["SmtpConnectionConfig"],
-    "materialRefs": NotRequired["MaterialRefs"],
-    "serviceAccountRef": NotRequired["RuntimeServiceAccountTrn | None"],
     "variant": Required["Literal[\"smtp\"]"],
 })
 
-type ConnectionSpec = ConnectionSpecHttp | ConnectionSpecSftp | ConnectionSpecSmtp
+type ConnectionSpec = ConnectionSpecHttp | ConnectionSpecPostgresql | ConnectionSpecSftp | ConnectionSpecSmtp
 
 CurrentVersionResponse = TypedDict("CurrentVersionResponse", {
     "currentVersionTrn": Required["VersionTrn"],
@@ -173,10 +181,10 @@ type DeclarativePrecondition = DeclarativePreconditionMustBeAbsent | Declarative
 
 DispatchTarget = TypedDict("DispatchTarget", {
     "condition": NotRequired["None | str"],
-    "connectionRef": NotRequired["str"],
     "input": NotRequired["JsonValue"],
     "operationId": Required["OperationId"],
     "resourceRef": NotRequired["str"],
+    "using": NotRequired["OperationUsing | None"],
 })
 
 FunctionSpec = TypedDict("FunctionSpec", {
@@ -195,8 +203,6 @@ LayerSpec = TypedDict("LayerSpec", {
     "runtime": Required["RuntimeId"],
 })
 
-type MaterialRefs = dict[str, ResourceTrn]
-
 McpEndpointSpec = TypedDict("McpEndpointSpec", {
     "serviceAccountRef": Required["RuntimeServiceAccountTrn"],
     "tools": NotRequired["list[OperationReference]"],
@@ -205,10 +211,8 @@ McpEndpointSpec = TypedDict("McpEndpointSpec", {
 McpSourceSpec = TypedDict("McpSourceSpec", {
     "connectTimeoutMs": NotRequired["int"],
     "idleTimeoutMs": NotRequired["int"],
-    "materialRefs": NotRequired["MaterialRefs"],
     "requestBinding": NotRequired["HttpParameterBindings"],
     "requestTimeoutMs": NotRequired["int"],
-    "serviceAccountRef": NotRequired["RuntimeServiceAccountTrn | None"],
     "url": Required["str"],
 })
 

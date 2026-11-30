@@ -3,8 +3,8 @@
 import { encodePathParam, withQuery } from '@aionix/client-core';
 import type { BinaryRequestBody, CallEngine, CallOptions } from '@aionix/client-core';
 import { OPERATIONS } from './catalog.js';
-import type { ObjectstoreBucketListQuery, ObjectstoreBucketListResponse, ObjectstoreBucketReadResponse, ObjectstoreObjectCopyResponse, ObjectstoreObjectDeleteManyResponse, ObjectstoreObjectDeleteQuery, ObjectstoreObjectDeleteResponse, ObjectstoreObjectDownloadQuery, ObjectstoreObjectDownloadResponse, ObjectstoreObjectListQuery, ObjectstoreObjectListResponse, ObjectstoreObjectMetadataUpdateResponse, ObjectstoreObjectMoveResponse, ObjectstoreObjectMultipartAbortResponse, ObjectstoreObjectMultipartCompleteResponse, ObjectstoreObjectMultipartCreateResponse, ObjectstoreObjectMultipartListQuery, ObjectstoreObjectMultipartListResponse, ObjectstoreObjectMultipartPartCopyResponse, ObjectstoreObjectMultipartPartListQuery, ObjectstoreObjectMultipartPartListResponse, ObjectstoreObjectMultipartPartUploadQuery, ObjectstoreObjectMultipartPartUploadResponse, ObjectstoreObjectReadQuery, ObjectstoreObjectReadResponse, ObjectstoreObjectSignedDownloadUrlCreateManyResponse, ObjectstoreObjectSignedDownloadUrlCreateResponse, ObjectstoreObjectSignedUploadUrlCreateResponse, ObjectstoreObjectUploadQuery, ObjectstoreObjectUploadResponse } from './types.js';
-import type { CompleteMultipartUploadRequest, CopyMultipartPartRequest, CopyObjectRequest, CreateBatchDownloadSignedUrlsRequest, CreateDownloadSignedUrlRequest, CreateMultipartUploadRequest, CreateUploadSignedUrlRequest, DeleteObjectsRequest, MoveObjectRequest, UpdateObjectMetadataRequest } from "@aionix/client-types/objectstore";
+import type { ObjectstoreBucketListQuery, ObjectstoreBucketListResponse, ObjectstoreBucketReadResponse, ObjectstoreBucketRetentionApplyResponse, ObjectstoreBucketRetentionPreviewResponse, ObjectstoreBucketRetentionStatusReadResponse, ObjectstoreObjectCopyResponse, ObjectstoreObjectDeleteManyResponse, ObjectstoreObjectDeleteQuery, ObjectstoreObjectDeleteResponse, ObjectstoreObjectDownloadQuery, ObjectstoreObjectDownloadResponse, ObjectstoreObjectListQuery, ObjectstoreObjectListResponse, ObjectstoreObjectMetadataUpdateResponse, ObjectstoreObjectMoveResponse, ObjectstoreObjectMultipartAbortResponse, ObjectstoreObjectMultipartCompleteResponse, ObjectstoreObjectMultipartCreateResponse, ObjectstoreObjectMultipartListQuery, ObjectstoreObjectMultipartListResponse, ObjectstoreObjectMultipartPartCopyResponse, ObjectstoreObjectMultipartPartListQuery, ObjectstoreObjectMultipartPartListResponse, ObjectstoreObjectMultipartPartUploadQuery, ObjectstoreObjectMultipartPartUploadResponse, ObjectstoreObjectReadQuery, ObjectstoreObjectReadResponse, ObjectstoreObjectSignedDownloadUrlCreateManyResponse, ObjectstoreObjectSignedDownloadUrlCreateResponse, ObjectstoreObjectSignedUploadUrlCreateResponse, ObjectstoreObjectUploadQuery, ObjectstoreObjectUploadResponse } from './types.js';
+import type { BucketRetentionSelection, CompleteMultipartUploadRequest, CopyMultipartPartRequest, CopyObjectRequest, CreateBatchDownloadSignedUrlsRequest, CreateDownloadSignedUrlRequest, CreateMultipartUploadRequest, CreateUploadSignedUrlRequest, DeleteObjectsRequest, MoveObjectRequest, UpdateObjectMetadataRequest } from "@aionix/client-types/objectstore";
 
 /** The `objectstore` service. */
 export class ObjectstoreService {
@@ -79,6 +79,56 @@ export class ObjectstoreBucketResource {
    */
   read(trn: string, options?: CallOptions): Promise<ObjectstoreBucketReadResponse> {
     return this.#engine.call<ObjectstoreBucketReadResponse>(OPERATIONS.objectstore_bucket_read, { path: `/buckets/${encodePathParam(trn)}`, primaryResourceTrn: trn }, options);
+  }
+
+  /**
+   * Apply retention to existing objects
+   *
+   * Apply the current retention policy to existing objects
+   *
+   * Replay: not declared; an attempt with an unknown result is not retried.
+   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_PreconditionFailed`, `Internal_Conflict`.
+   *
+   * @param trn Objectstore TRN in the route path
+   * @param body The request body.
+   * @param options Call options.
+   * @throws {AionixCallError} when the call fails, summarized over its attempts.
+   */
+  retentionApply(trn: string, body: BucketRetentionSelection, options?: CallOptions): Promise<ObjectstoreBucketRetentionApplyResponse> {
+    return this.#engine.call<ObjectstoreBucketRetentionApplyResponse>(OPERATIONS.objectstore_bucket_retention_apply, { path: `/buckets/${encodePathParam(trn)}/retention/apply`, body, primaryResourceTrn: trn }, options);
+  }
+
+  /**
+   * Preview retention for existing objects
+   *
+   * Preview the effects of applying retention to existing objects
+   *
+   * Replay: not declared; an attempt with an unknown result is not retried.
+   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_PreconditionFailed`, `Internal_Conflict`.
+   *
+   * @param trn Objectstore TRN in the route path
+   * @param body The request body.
+   * @param options Call options.
+   * @throws {AionixCallError} when the call fails, summarized over its attempts.
+   */
+  retentionPreview(trn: string, body: BucketRetentionSelection, options?: CallOptions): Promise<ObjectstoreBucketRetentionPreviewResponse> {
+    return this.#engine.call<ObjectstoreBucketRetentionPreviewResponse>(OPERATIONS.objectstore_bucket_retention_preview, { path: `/buckets/${encodePathParam(trn)}/retention/preview`, body, primaryResourceTrn: trn }, options);
+  }
+
+  /**
+   * Read bucket retention progress
+   *
+   * Read the latest bucket retention recalculation
+   *
+   * Replay: not declared; an attempt with an unknown result is not retried.
+   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `ObjectStore_BucketNotFound`.
+   *
+   * @param trn Objectstore TRN in the route path
+   * @param options Call options.
+   * @throws {AionixCallError} when the call fails, summarized over its attempts.
+   */
+  retentionStatusRead(trn: string, options?: CallOptions): Promise<ObjectstoreBucketRetentionStatusReadResponse> {
+    return this.#engine.call<ObjectstoreBucketRetentionStatusReadResponse>(OPERATIONS.objectstore_bucket_retention_status_read, { path: `/buckets/${encodePathParam(trn)}/retention/status`, primaryResourceTrn: trn }, options);
   }
 }
 

@@ -3,6 +3,23 @@
 import type { SdkOperation } from '@aionix/client-core';
 
 export const OPERATIONS = {
+  providerhub_provider_builtin_list: {
+    operationId: "providerhub.provider.builtin_list",
+    publicAccess: true,
+    domain: "providerhub",
+    sdkMethod: ["providerhub", "provider", "builtinList"],
+    method: "GET",
+    pathTemplate: "/builtin-providers",
+    requestBodyEncoding: "none",
+    responseBodyEncoding: "standard_envelope",
+    successStatus: 200,
+    safeReplay: true,
+    rejections: [],
+    idempotencyKey: "none",
+    replayWindowSeconds: null,
+    admitsExecutionName: false,
+    errorCodes: ["Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState"],
+  },
   providerhub_provider_chip_resolve: {
     operationId: "providerhub.provider.chip_resolve",
     domain: "providerhub",

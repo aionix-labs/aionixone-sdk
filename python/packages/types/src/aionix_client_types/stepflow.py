@@ -8,7 +8,7 @@ if TYPE_CHECKING:
     from aionix_client_core import JsonValue
     from .authn import ExactResourceOccurrence
     from .authz import RuntimeServiceAccountTrn
-    from .core import CappedCount, DurableInvocationPayloadRef, ExecutionName, ExpectedOccurrence, IdempotencyKey, OperationCall, OperationId, OperationReference, ProviderChip, RequestId, ServiceError, Timestamp, ViewPage, ViewPageRequest
+    from .core import CappedCount, DurableInvocationPayloadRef, ExecutionName, ExpectedOccurrence, IdempotencyKey, OperationCall, OperationId, OperationReference, OperationUsing, ProviderChip, RequestId, ServiceError, Timestamp, ViewPage, ViewPageRequest
     from .declarative import ResourceMetadata, VersionTrn, WorkflowSpec
     from .governance import StatisticsRetention, StatisticsWindow
     from .operation import StepflowExecutionMode, StepflowTaskCompletion
@@ -407,10 +407,10 @@ ExecutionGraphNodeKindStepAttempt = TypedDict("ExecutionGraphNodeKindStepAttempt
 })
 
 ExecutionGraphNodeKindTaskInvocation = TypedDict("ExecutionGraphNodeKindTaskInvocation", {
-    "connectionRef": NotRequired["str"],
     "operationId": Required["OperationId"],
     "resourceRef": NotRequired["str"],
     "type": Required["Literal[\"taskInvocation\"]"],
+    "using": NotRequired["OperationUsing | None"],
 })
 
 ExecutionGraphNodeKindParallelBranch = TypedDict("ExecutionGraphNodeKindParallelBranch", {
@@ -1615,7 +1615,6 @@ StartWorkflowResponse = TypedDict("StartWorkflowResponse", {
 StepTask = TypedDict("StepTask", {
     "catch": NotRequired["None | list[CatchPolicy]"],
     "completion": NotRequired["StepflowTaskCompletion | None"],
-    "connectionRef": NotRequired["None | str"],
     "description": NotRequired["None | str"],
     "end": NotRequired["None | bool"],
     "next": NotRequired["None | str"],
@@ -1627,6 +1626,7 @@ StepTask = TypedDict("StepTask", {
     "set": NotRequired["JsonValue"],
     "timeoutSeconds": NotRequired["int | str"],
     "type": Required["Literal[\"task\"]"],
+    "using": NotRequired["TaskUsing | None"],
 })
 
 StepSet = TypedDict("StepSet", {
@@ -2170,6 +2170,12 @@ TaskAttemptSucceededPayload = TypedDict("TaskAttemptSucceededPayload", {
     "sourceVersionTrn": NotRequired["VersionTrn | None"],
 })
 
+TaskFileStorage = TypedDict("TaskFileStorage", {
+    "bucketRef": Required["str"],
+    "fileName": NotRequired["None | str"],
+    "prefix": NotRequired["None | str"],
+})
+
 TaskInvocationCancelledPayload = TypedDict("TaskInvocationCancelledPayload", {
     "cancellationEventId": Required["EventId"],
     "lastTaskAttemptNo": NotRequired["None | int"],
@@ -2182,17 +2188,24 @@ TaskInvocationFailedPayload = TypedDict("TaskInvocationFailedPayload", {
 
 TaskInvocationScheduledPayload = TypedDict("TaskInvocationScheduledPayload", {
     "completion": NotRequired["StepflowTaskCompletion | None"],
-    "connectionRef": NotRequired["str"],
     "input": Required["ExecutionHistoryValueSource"],
     "operationId": Required["OperationId"],
     "resourceRef": NotRequired["str"],
     "stepAttemptId": Required["StepAttemptId"],
     "timeoutMs": NotRequired["None | int"],
+    "using": NotRequired["OperationUsing | None"],
 })
 
 TaskParentInvocation = TypedDict("TaskParentInvocation", {
     "invokingStepAttemptId": Required["StepAttemptId"],
     "parentRunTrn": Required["str"],
+})
+
+TaskUsing = TypedDict("TaskUsing", {
+    "connectionRef": NotRequired["None | str"],
+    "credentialRef": NotRequired["None | str"],
+    "fileStorage": NotRequired["TaskFileStorage | None"],
+    "oauth2AuthorizationRef": NotRequired["None | str"],
 })
 
 type TimerCancelledPayload = dict[str, JsonValue]

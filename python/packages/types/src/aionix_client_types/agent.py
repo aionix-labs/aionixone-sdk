@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Literal, Never, NotRequired, Required, TypedDi
 
 if TYPE_CHECKING:
     from aionix_client_core import JsonValue
-    from .core import AgentStreamEvent, ApprovalDecision, BoundedTextPreview, ContentRef, DigestRef, DurableInvocationHandle, DurableInvocationStatusSnapshot, ExpectedOccurrence, HttpParameterBindings, LanguageModelProviderTarget, LanguageModelResponseFormat, LanguageModelTarget, LanguageModelUsage, OperationId, OperationReference, ProviderChip, RequestUserInputEvent, RequestUserInputQuestion, RequestUserInputResponse, ServiceError, SubmissionId, ThreadId, Timestamp, Timezone, ToolApprovalRequestedEvent, ToolOutput, ToolResultState, UserAttachmentSummary, UserInput, WaitId
-    from .declarative import AgentProfileSpec, MaterialRefs, McpEndpointSpec, ResourceMetadata, VersionTrn
+    from .core import AgentStreamEvent, ApprovalDecision, BoundedTextPreview, ContentRef, DigestRef, DurableInvocationHandle, DurableInvocationStatusSnapshot, ExpectedOccurrence, HttpParameterBindings, LanguageModelProviderTarget, LanguageModelResponseFormat, LanguageModelTarget, LanguageModelUsage, OperationId, OperationReference, OperationUsing, ProviderChip, RequestUserInputEvent, RequestUserInputQuestion, RequestUserInputResponse, ServiceError, SubmissionId, ThreadId, Timestamp, Timezone, ToolApprovalRequestedEvent, ToolOutput, ToolResultState, UserAttachmentSummary, UserInput, WaitId
+    from .declarative import AgentProfileSpec, McpEndpointSpec, ResourceMetadata, VersionTrn
     from .governance import StatisticsRetention, StatisticsWindow
 
 
@@ -44,8 +44,9 @@ AgentFailedTurnSummary = TypedDict("AgentFailedTurnSummary", {
 })
 
 AgentLanguageModelSpec = TypedDict("AgentLanguageModelSpec", {
-    "materialRefs": NotRequired["MaterialRefs"],
+    "credentialRef": NotRequired["None | str"],
     "maxOutputTokens": NotRequired["None | int"],
+    "oauth2AuthorizationRef": NotRequired["None | str"],
     "providerOptions": NotRequired["dict[str, JsonValue]"],
     "requestBinding": NotRequired["HttpParameterBindings"],
     "target": Required["LanguageModelProviderTarget"],
@@ -67,7 +68,8 @@ AgentNewThreadWorkspaceRequirements = TypedDict("AgentNewThreadWorkspaceRequirem
 })
 
 AgentProfileAccessContent = TypedDict("AgentProfileAccessContent", {
-    "materialRefs": NotRequired["MaterialRefs"],
+    "credentialRef": NotRequired["None | str"],
+    "oauth2AuthorizationRef": NotRequired["None | str"],
     "tools": NotRequired["list[OperationReference]"],
 })
 
@@ -523,14 +525,6 @@ ResolveThreadInteractionResponse = TypedDict("ResolveThreadInteractionResponse",
     "submissionId": Required["SubmissionId"],
 })
 
-RollbackThreadRequest = TypedDict("RollbackThreadRequest", {
-    "numTurns": Required["int"],
-})
-
-RollbackThreadResponse = TypedDict("RollbackThreadResponse", {
-    "submissionId": Required["SubmissionId"],
-})
-
 type ShutdownThreadRequest = dict[str, JsonValue]
 
 ShutdownThreadResponse = TypedDict("ShutdownThreadResponse", {
@@ -644,7 +638,6 @@ ThreadItemReasoning = TypedDict("ThreadItemReasoning", {
 
 ThreadItemToolCall = TypedDict("ThreadItemToolCall", {
     "argument_preview": NotRequired["BoundedTextPreview | None"],
-    "connectionRef": NotRequired["str"],
     "created_at": NotRequired["Timestamp | None"],
     "item_id": Required["str"],
     "kind": Required["Literal[\"tool_call\"]"],
@@ -652,10 +645,10 @@ ThreadItemToolCall = TypedDict("ThreadItemToolCall", {
     "resourceRef": NotRequired["str"],
     "tool_call_id": Required["str"],
     "tool_name": Required["str"],
+    "using": NotRequired["OperationUsing | None"],
 })
 
 ThreadItemToolResult = TypedDict("ThreadItemToolResult", {
-    "connectionRef": NotRequired["str"],
     "created_at": NotRequired["Timestamp | None"],
     "error": NotRequired["ServiceError | None"],
     "item_id": Required["str"],
@@ -666,6 +659,7 @@ ThreadItemToolResult = TypedDict("ThreadItemToolResult", {
     "state": Required["ToolResultState"],
     "tool_call_id": Required["str"],
     "tool_name": Required["str"],
+    "using": NotRequired["OperationUsing | None"],
 })
 
 ThreadItemCompaction = TypedDict("ThreadItemCompaction", {
@@ -680,7 +674,6 @@ ThreadItemCompaction = TypedDict("ThreadItemCompaction", {
 
 ThreadItemApprovalWait = TypedDict("ThreadItemApprovalWait", {
     "approval_id": Required["str"],
-    "connectionRef": NotRequired["str"],
     "created_at": NotRequired["Timestamp | None"],
     "kind": Required["Literal[\"approval_wait\"]"],
     "operationId": NotRequired["OperationId"],
@@ -688,6 +681,7 @@ ThreadItemApprovalWait = TypedDict("ThreadItemApprovalWait", {
     "resourceRef": NotRequired["str"],
     "tool_call_id": Required["str"],
     "tool_name": Required["str"],
+    "using": NotRequired["OperationUsing | None"],
 })
 
 ThreadItemApprovalResolved = TypedDict("ThreadItemApprovalResolved", {
@@ -772,12 +766,7 @@ ThreadNotificationControlRejected = TypedDict("ThreadNotificationControlRejected
     "type": Required["Literal[\"control_rejected\"]"],
 })
 
-ThreadNotificationThreadRolledBack = TypedDict("ThreadNotificationThreadRolledBack", {
-    "num_turns": Required["int"],
-    "type": Required["Literal[\"thread_rolled_back\"]"],
-})
-
-type ThreadNotification = ThreadNotificationContextUpdated | ThreadNotificationThreadStatusChanged | ThreadNotificationThreadTokenUsageUpdated | ThreadNotificationResponseEvent | ThreadNotificationResponseDiscarded | ThreadNotificationTurnStarted | ThreadNotificationTurnCompleted | ThreadNotificationItemAdded | ThreadNotificationItemUpdated | ThreadNotificationControlRejected | ThreadNotificationThreadRolledBack
+type ThreadNotification = ThreadNotificationContextUpdated | ThreadNotificationThreadStatusChanged | ThreadNotificationThreadTokenUsageUpdated | ThreadNotificationResponseEvent | ThreadNotificationResponseDiscarded | ThreadNotificationTurnStarted | ThreadNotificationTurnCompleted | ThreadNotificationItemAdded | ThreadNotificationItemUpdated | ThreadNotificationControlRejected
 
 type ThreadNotificationDurability = Literal["persisted_backed", "live_projection_backed"]
 

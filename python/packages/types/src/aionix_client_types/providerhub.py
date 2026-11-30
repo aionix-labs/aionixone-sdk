@@ -5,9 +5,27 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Literal, Never, NotRequired, Required, TypedDict
 
 if TYPE_CHECKING:
-    from .core import ExpectedOccurrence, ProviderChip, Timestamp
+    from .core import ExpectedOccurrence, ProviderChip, TagSelector, Timestamp
     from .declarative import ResourceMetadata
 
+
+BuiltinProviderListCategory = TypedDict("BuiltinProviderListCategory", {
+    "key": Required["str"],
+    "label": Required["str"],
+    "selector": Required["TagSelector"],
+})
+
+BuiltinProviderListItem = TypedDict("BuiltinProviderListItem", {
+    "annotations": NotRequired["dict[str, str]"],
+    "description": NotRequired["None | str"],
+    "provider": Required["ProviderChip"],
+    "tags": NotRequired["dict[str, str]"],
+})
+
+BuiltinProviderListResponse = TypedDict("BuiltinProviderListResponse", {
+    "categories": Required["list[BuiltinProviderListCategory]"],
+    "items": Required["list[BuiltinProviderListItem]"],
+})
 
 ProviderIconCrop = TypedDict("ProviderIconCrop", {
     "size": Required["int"],
@@ -35,7 +53,7 @@ ProviderIconReadResponse = TypedDict("ProviderIconReadResponse", {
     "contentSha256": Required["str"],
     "contentSize": Required["int"],
     "contentType": Required["str"],
-    "version": Required["int"],
+    "version": NotRequired["None | int"],
 })
 
 ProviderListItem = TypedDict("ProviderListItem", {
