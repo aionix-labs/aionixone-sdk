@@ -1,4 +1,4 @@
-# `@aionix/client-agent`
+# `@aionixone/client-agent`
 
 Generated agent service SDK package.
 
@@ -16,8 +16,8 @@ import {
   initializeRequest,
   sessionRequestId,
   threadAttachRequest,
-} from "@aionix/client-agent/session";
-import type { schema_types } from "@aionix/client-agent";
+} from "@aionixone/client-agent/session";
+import type { schema_types } from "@aionixone/client-agent";
 
 const context: schema_types.AgentSessionRequestContext = {
   tenant: "test0001",
@@ -39,5 +39,5 @@ const attach = threadAttachRequest(
 Use raw generated schema types directly when you need schema-only imports:
 
 ```ts
-import type { AgentSessionServerEnvelope } from "@aionix/client-types/agent";
+import type { AgentSessionServerEnvelope } from "@aionixone/client-types/agent";
 ```

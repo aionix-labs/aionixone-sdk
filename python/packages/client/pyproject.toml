@@ -5,30 +5,30 @@ requires = ["setuptools==83.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "aionix-client"
-version = "0.3.0b2"
+name = "aionixone-client"
+version = "0.3.0b3"
 description = "AionixOne generated Python SDK package"
 requires-python = ">=3.14,<3.15"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 dependencies = [
-    "aionix-client-core==0.3.0b2",
-    "aionix-client-agent==0.3.0b2",
-    "aionix-client-aionixfn==0.3.0b2",
-    "aionix-client-aionixhub==0.3.0b2",
-    "aionix-client-credvault==0.3.0b2",
-    "aionix-client-iam==0.3.0b2",
-    "aionix-client-igniter==0.3.0b2",
-    "aionix-client-license==0.3.0b2",
-    "aionix-client-objectstore==0.3.0b2",
-    "aionix-client-observability==0.3.0b2",
-    "aionix-client-openact==0.3.0b2",
-    "aionix-client-paramstore==0.3.0b2",
-    "aionix-client-platform-identity==0.3.0b2",
-    "aionix-client-platform-ops==0.3.0b2",
-    "aionix-client-providerhub==0.3.0b2",
-    "aionix-client-stepflow==0.3.0b2",
-    "aionix-client-worker==0.3.0b2",
+    "aionixone-client-core==0.3.0b3",
+    "aionixone-client-agent==0.3.0b3",
+    "aionixone-client-aionixfn==0.3.0b3",
+    "aionixone-client-aionixhub==0.3.0b3",
+    "aionixone-client-credvault==0.3.0b3",
+    "aionixone-client-iam==0.3.0b3",
+    "aionixone-client-igniter==0.3.0b3",
+    "aionixone-client-license==0.3.0b3",
+    "aionixone-client-objectstore==0.3.0b3",
+    "aionixone-client-observability==0.3.0b3",
+    "aionixone-client-openact==0.3.0b3",
+    "aionixone-client-paramstore==0.3.0b3",
+    "aionixone-client-platform-identity==0.3.0b3",
+    "aionixone-client-platform-ops==0.3.0b3",
+    "aionixone-client-providerhub==0.3.0b3",
+    "aionixone-client-stepflow==0.3.0b3",
+    "aionixone-client-worker==0.3.0b3",
 ]
 
 [tool.setuptools]

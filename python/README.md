@@ -7,7 +7,7 @@ typed source. From the SDK root, run:
 python3 scripts/python.py --python python3.14 --output /absolute/empty/directory
 ```
 
-The output includes one sdist and wheel per package. Installing `aionix-client`
+The output includes one sdist and wheel per package. Installing `aionixone-client`
 from this local package directory resolves the complete, exact-version SDK
 dependency closure. The runtime uses Python's standard library.
 

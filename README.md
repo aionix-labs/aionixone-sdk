@@ -4,6 +4,21 @@ TypeScript and Python clients for the public AionixOne product API. The SDK
 contains client code and public protocol types. Product servers, Cloud account
 and billing APIs, private contracts and repository history are not included.
 
+## Install a published beta
+
+For a beta available on npm or PyPI, install the aggregate client in your project.
+The Python client requires CPython 3.14.
+
+```sh
+npm install @aionixone/client@beta
+python3.14 -m pip install --pre aionixone-client
+```
+
+Import `AionixOne` from `@aionixone/client` in TypeScript or
+`from aionixone_client import AionixOne` in Python. When upgrading from
+beta.2, update service package imports as well and refresh the project's lock
+file. Functions using the platform SDK need the official Layer for the new names.
+
 ## Source ownership
 
 `typescript/packages` and `python/packages` are generated delivery sources.
@@ -57,7 +72,7 @@ No private root catalog, Rust compiler, Cargo or xtask is needed by either build
 
 Install the complete set of TypeScript tarballs into an empty application with
 `npm install --offline --ignore-scripts /absolute/typescript-artifacts/*.tgz`. For Python, create a 3.14 virtual
-environment and run `uv pip install --no-index --find-links /absolute/python-artifacts aionix-client`.
+environment and run `uv pip install --no-index --find-links /absolute/python-artifacts aionixone-client`.
 The examples show a read-only parameter listing; use your own product endpoint,
 tenant and API credential. Do not commit credentials.
 

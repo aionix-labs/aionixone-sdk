@@ -57,8 +57,8 @@ def main() -> None:
         if project["name"] in projects:
             raise ValueError(f"duplicate SDK package: {project['name']}")
         projects[project["name"]] = (directory, project)
-    version = projects["aionix-client"][1]["version"]
-    pending, visited = ["aionix-client"], set()
+    version = projects["aionixone-client"][1]["version"]
+    pending, visited = ["aionixone-client"], set()
     while pending:
         name = pending.pop()
         if name in visited:

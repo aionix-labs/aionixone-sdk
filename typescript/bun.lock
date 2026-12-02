@@ -6,217 +6,217 @@
       "name": "@aionix/sdk-workspace",
     },
     "packages/agent": {
-      "name": "@aionix/client-agent",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-agent",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/aionixfn": {
-      "name": "@aionix/client-aionixfn",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-aionixfn",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/aionixhub": {
-      "name": "@aionix/client-aionixhub",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-aionixhub",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/client": {
-      "name": "@aionix/client",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-agent": "workspace:*",
-        "@aionix/client-aionixfn": "workspace:*",
-        "@aionix/client-aionixhub": "workspace:*",
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-credvault": "workspace:*",
-        "@aionix/client-iam": "workspace:*",
-        "@aionix/client-igniter": "workspace:*",
-        "@aionix/client-license": "workspace:*",
-        "@aionix/client-objectstore": "workspace:*",
-        "@aionix/client-observability": "workspace:*",
-        "@aionix/client-openact": "workspace:*",
-        "@aionix/client-paramstore": "workspace:*",
-        "@aionix/client-platform-identity": "workspace:*",
-        "@aionix/client-platform-ops": "workspace:*",
-        "@aionix/client-providerhub": "workspace:*",
-        "@aionix/client-stepflow": "workspace:*",
-        "@aionix/client-types": "workspace:*",
-        "@aionix/client-worker": "workspace:*",
+        "@aionixone/client-agent": "workspace:*",
+        "@aionixone/client-aionixfn": "workspace:*",
+        "@aionixone/client-aionixhub": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-credvault": "workspace:*",
+        "@aionixone/client-iam": "workspace:*",
+        "@aionixone/client-igniter": "workspace:*",
+        "@aionixone/client-license": "workspace:*",
+        "@aionixone/client-objectstore": "workspace:*",
+        "@aionixone/client-observability": "workspace:*",
+        "@aionixone/client-openact": "workspace:*",
+        "@aionixone/client-paramstore": "workspace:*",
+        "@aionixone/client-platform-identity": "workspace:*",
+        "@aionixone/client-platform-ops": "workspace:*",
+        "@aionixone/client-providerhub": "workspace:*",
+        "@aionixone/client-stepflow": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
+        "@aionixone/client-worker": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/core": {
-      "name": "@aionix/client-core",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-core",
+      "version": "0.3.0-beta.3",
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/credvault": {
-      "name": "@aionix/client-credvault",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-credvault",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/iam": {
-      "name": "@aionix/client-iam",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-iam",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/igniter": {
-      "name": "@aionix/client-igniter",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-igniter",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/license": {
-      "name": "@aionix/client-license",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-license",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/objectstore": {
-      "name": "@aionix/client-objectstore",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-objectstore",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/observability": {
-      "name": "@aionix/client-observability",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-observability",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/openact": {
-      "name": "@aionix/client-openact",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-openact",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/paramstore": {
-      "name": "@aionix/client-paramstore",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-paramstore",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/platform-identity": {
-      "name": "@aionix/client-platform-identity",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-platform-identity",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/platform-ops": {
-      "name": "@aionix/client-platform-ops",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-platform-ops",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/providerhub": {
-      "name": "@aionix/client-providerhub",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-providerhub",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/stepflow": {
-      "name": "@aionix/client-stepflow",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-stepflow",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/types": {
-      "name": "@aionix/client-types",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-types",
+      "version": "0.3.0-beta.3",
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/worker": {
-      "name": "@aionix/client-worker",
-      "version": "0.3.0-beta.2",
+      "name": "@aionixone/client-worker",
+      "version": "0.3.0-beta.3",
       "dependencies": {
-        "@aionix/client-core": "workspace:*",
-        "@aionix/client-types": "workspace:*",
+        "@aionixone/client-core": "workspace:*",
+        "@aionixone/client-types": "workspace:*",
       },
       "devDependencies": {
         "typescript": "catalog:",
@@ -227,43 +227,43 @@
     "typescript": "6.0.3",
   },
   "packages": {
-    "@aionix/client": ["@aionix/client@workspace:packages/client"],
+    "@aionixone/client": ["@aionixone/client@workspace:packages/client"],
 
-    "@aionix/client-agent": ["@aionix/client-agent@workspace:packages/agent"],
+    "@aionixone/client-agent": ["@aionixone/client-agent@workspace:packages/agent"],
 
-    "@aionix/client-aionixfn": ["@aionix/client-aionixfn@workspace:packages/aionixfn"],
+    "@aionixone/client-aionixfn": ["@aionixone/client-aionixfn@workspace:packages/aionixfn"],
 
-    "@aionix/client-aionixhub": ["@aionix/client-aionixhub@workspace:packages/aionixhub"],
+    "@aionixone/client-aionixhub": ["@aionixone/client-aionixhub@workspace:packages/aionixhub"],
 
-    "@aionix/client-core": ["@aionix/client-core@workspace:packages/core"],
+    "@aionixone/client-core": ["@aionixone/client-core@workspace:packages/core"],
 
-    "@aionix/client-credvault": ["@aionix/client-credvault@workspace:packages/credvault"],
+    "@aionixone/client-credvault": ["@aionixone/client-credvault@workspace:packages/credvault"],
 
-    "@aionix/client-iam": ["@aionix/client-iam@workspace:packages/iam"],
+    "@aionixone/client-iam": ["@aionixone/client-iam@workspace:packages/iam"],
 
-    "@aionix/client-igniter": ["@aionix/client-igniter@workspace:packages/igniter"],
+    "@aionixone/client-igniter": ["@aionixone/client-igniter@workspace:packages/igniter"],
 
-    "@aionix/client-license": ["@aionix/client-license@workspace:packages/license"],
+    "@aionixone/client-license": ["@aionixone/client-license@workspace:packages/license"],
 
-    "@aionix/client-objectstore": ["@aionix/client-objectstore@workspace:packages/objectstore"],
+    "@aionixone/client-objectstore": ["@aionixone/client-objectstore@workspace:packages/objectstore"],
 
-    "@aionix/client-observability": ["@aionix/client-observability@workspace:packages/observability"],
+    "@aionixone/client-observability": ["@aionixone/client-observability@workspace:packages/observability"],
 
-    "@aionix/client-openact": ["@aionix/client-openact@workspace:packages/openact"],
+    "@aionixone/client-openact": ["@aionixone/client-openact@workspace:packages/openact"],
 
-    "@aionix/client-paramstore": ["@aionix/client-paramstore@workspace:packages/paramstore"],
+    "@aionixone/client-paramstore": ["@aionixone/client-paramstore@workspace:packages/paramstore"],
 
-    "@aionix/client-platform-identity": ["@aionix/client-platform-identity@workspace:packages/platform-identity"],
+    "@aionixone/client-platform-identity": ["@aionixone/client-platform-identity@workspace:packages/platform-identity"],
 
-    "@aionix/client-platform-ops": ["@aionix/client-platform-ops@workspace:packages/platform-ops"],
+    "@aionixone/client-platform-ops": ["@aionixone/client-platform-ops@workspace:packages/platform-ops"],
 
-    "@aionix/client-providerhub": ["@aionix/client-providerhub@workspace:packages/providerhub"],
+    "@aionixone/client-providerhub": ["@aionixone/client-providerhub@workspace:packages/providerhub"],
 
-    "@aionix/client-stepflow": ["@aionix/client-stepflow@workspace:packages/stepflow"],
+    "@aionixone/client-stepflow": ["@aionixone/client-stepflow@workspace:packages/stepflow"],
 
-    "@aionix/client-types": ["@aionix/client-types@workspace:packages/types"],
+    "@aionixone/client-types": ["@aionixone/client-types@workspace:packages/types"],
 
-    "@aionix/client-worker": ["@aionix/client-worker@workspace:packages/worker"],
+    "@aionixone/client-worker": ["@aionixone/client-worker@workspace:packages/worker"],
 
     "typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
   }

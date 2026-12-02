@@ -24,7 +24,7 @@ for (const entry of await readdir(path.join(root, 'packages'), { withFileTypes: 
   if (packages.has(metadata.name)) throw new Error(`Duplicate SDK package: ${metadata.name}`);
   packages.set(metadata.name, { ...metadata, directory });
 }
-const version = packages.get('@aionix/client')?.version;
+const version = packages.get('@aionixone/client')?.version;
 if (!version || [...packages.values()].some(pkg => pkg.version !== version)) {
   throw new Error('SDK packages must have one release version');
 }
@@ -46,7 +46,7 @@ function visit(name: string): void {
   visited.add(name);
   ordered.push(pkg);
 }
-visit('@aionix/client');
+visit('@aionixone/client');
 if (visited.size !== packages.size) throw new Error('SDK workspace contains packages outside the client dependency closure');
 
 const [command, ...args] = process.argv.slice(2);

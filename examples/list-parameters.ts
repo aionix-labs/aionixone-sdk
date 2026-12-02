@@ -1,4 +1,4 @@
-import { AionixOne } from '@aionix/client';
+import { AionixOne } from '@aionixone/client';
 
 function required(name: string): string {
   const value = process.env[name];

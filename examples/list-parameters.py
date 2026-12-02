@@ -1,6 +1,6 @@
 import os
 
-from aionix_client import AionixOne
+from aionixone_client import AionixOne
 
 client = AionixOne(
     gateway_url=os.environ["AIONIX_GATEWAY_URL"],
