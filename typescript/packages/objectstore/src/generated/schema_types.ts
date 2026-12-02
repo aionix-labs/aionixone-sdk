@@ -50,6 +50,7 @@ export type { ObjectSummary } from "@aionix/client-types/objectstore";
 export type { ObjectWriteCondition } from "@aionix/client-types/objectstore";
 export type { PutObjectMetadata } from "@aionix/client-types/objectstore";
 export type { PutObjectResponse } from "@aionix/client-types/objectstore";
+export type { ReadBucketResponse } from "@aionix/client-types/objectstore";
 export type { SignedUrlBatchResult } from "@aionix/client-types/objectstore";
 export type { SignedUrlDescriptor } from "@aionix/client-types/objectstore";
 export type { UpdateObjectMetadataRequest } from "@aionix/client-types/objectstore";

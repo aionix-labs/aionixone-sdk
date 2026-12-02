@@ -693,6 +693,30 @@ class IamIdentityProviderResource:
         """Not part of the public API."""
         self._engine = engine
 
+    def callback_endpoint_read(
+        self,
+        *,
+        timeout: float | None = None,
+    ) -> _types_iam.IdentityProviderCallbackEndpointResponse:
+        """Read the sign-in callback URL to register with identity providers
+
+        Replay: has no effect; retried after an attempt with an unknown result.
+        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Conflict`.
+
+        Args:
+            timeout: The time budget of the whole call in seconds, retries and waits included.
+
+        Raises:
+            AionixCallError: When a call fails, summarized over its attempts.
+        """
+        return _typing.cast("_types_iam.IdentityProviderCallbackEndpointResponse", self._engine.call(
+            _catalog.IAM_IDENTITY_PROVIDER_CALLBACK_ENDPOINT_READ,
+            path={},
+            query={},
+            body=None,
+            timeout=timeout,
+        ))
+
     def list(
         self,
         *,

@@ -2,7 +2,7 @@
 
 import type { BinaryResponse } from '@aionix/client-core';
 import type { CollectionSort, ObjectChecksum, OffsetPage, PathPrefix, ProviderFilter, SearchTerm, TagSelector } from "@aionix/client-types/core";
-import type { BucketResponse, BucketRetentionPreview, BucketRetentionProgress, BucketRetentionStatus, CompleteMultipartUploadResponse, CopyObjectResponse, CreateBatchDownloadSignedUrlsResponse, CreateDownloadSignedUrlResponse, CreateMultipartUploadResponse, CreateUploadSignedUrlResponse, DeleteObjectsResponse, GetObjectResponse, HeadObjectResponse, MoveObjectResponse, MultipartPartRecord, MultipartPartSort, MultipartUploadRecord, MultipartUploadStatus, ObjectDeleteCondition, ObjectListEntry, ObjectSort, ObjectWriteCondition, PutObjectResponse, UpdateObjectMetadataResponse, UploadMultipartPartResponse } from "@aionix/client-types/objectstore";
+import type { BucketResponse, BucketRetentionPreview, BucketRetentionProgress, BucketRetentionStatus, CompleteMultipartUploadResponse, CopyObjectResponse, CreateBatchDownloadSignedUrlsResponse, CreateDownloadSignedUrlResponse, CreateMultipartUploadResponse, CreateUploadSignedUrlResponse, DeleteObjectsResponse, GetObjectResponse, HeadObjectResponse, MoveObjectResponse, MultipartPartRecord, MultipartPartSort, MultipartUploadRecord, MultipartUploadStatus, ObjectDeleteCondition, ObjectListEntry, ObjectSort, ObjectWriteCondition, PutObjectResponse, ReadBucketResponse, UpdateObjectMetadataResponse, UploadMultipartPartResponse } from "@aionix/client-types/objectstore";
 
 /** The result of `objectstore.bucket.list`. */
 export type ObjectstoreBucketListResponse = OffsetPage<BucketResponse>;
@@ -36,7 +36,7 @@ export interface ObjectstoreBucketListQuery {
 }
 
 /** The result of `objectstore.bucket.read`. */
-export type ObjectstoreBucketReadResponse = BucketResponse;
+export type ObjectstoreBucketReadResponse = ReadBucketResponse;
 
 /** The result of `objectstore.bucket.retention_apply`. */
 export type ObjectstoreBucketRetentionApplyResponse = BucketRetentionProgress;

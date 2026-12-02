@@ -334,7 +334,7 @@ McpEndpointAccessRequirementsRequest = TypedDict("McpEndpointAccessRequirementsR
 McpEndpointResponse = TypedDict("McpEndpointResponse", {
     "apiVersion": Required["Literal[\"v1\"]"],
     "createdAt": Required["Timestamp"],
-    "endpointPath": Required["str"],
+    "endpointUrl": Required["str"],
     "metadata": Required["ResourceMetadata"],
     "occurrence": Required["ExpectedOccurrence"],
     "provider": NotRequired["ProviderChip | None"],

@@ -119,7 +119,7 @@ class ObjectstoreBucketResource:
         /,
         *,
         timeout: float | None = None,
-    ) -> _types_objectstore.BucketResponse:
+    ) -> _types_objectstore.ReadBucketResponse:
         """Read a bucket
 
         Read objectstore bucket
@@ -136,7 +136,7 @@ class ObjectstoreBucketResource:
         Raises:
             AionixCallError: When a call fails, summarized over its attempts.
         """
-        return _typing.cast("_types_objectstore.BucketResponse", self._engine.call(
+        return _typing.cast("_types_objectstore.ReadBucketResponse", self._engine.call(
             _catalog.OBJECTSTORE_BUCKET_READ,
             path={"trn": trn},
             query={},

@@ -602,9 +602,12 @@ ListAionixHubDeploymentEventsResponse = TypedDict("ListAionixHubDeploymentEvents
 
 type LocalResourceKey = str
 
+type PackageLicense = str
+
 PackageManifest = TypedDict("PackageManifest", {
     "annotations": NotRequired["dict[str, str]"],
     "description": NotRequired["None | str"],
+    "license": NotRequired["PackageLicense | None"],
     "manifestVersion": Required["PackageManifestVersion"],
     "mappings": NotRequired["dict[str, JsonValue]"],
     "name": Required["PackageName"],

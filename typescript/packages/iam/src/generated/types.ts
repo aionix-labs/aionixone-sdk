@@ -3,7 +3,7 @@
 import type { LogoutResponse, OidcAuthorizationStartResponse, PasswordPolicyView, UserStatus } from "@aionix/client-types/authn";
 import type { SystemRoleCatalog, SystemRoleDefinition } from "@aionix/client-types/authz";
 import type { AionixService, CollectionSort, OffsetPage, OperationId, PathPrefix, ProviderFilter, SearchTerm, TagSelector } from "@aionix/client-types/core";
-import type { AuthResourceObservation, AuthenticateUserResponse, BeginPasswordResetResponse, CheckAccessResponse, CreatePendingUserResponse, DisableExternalUserBindingResponse, ExplainAuthorizationResponse, GenerateAccessResponse, GetIamStatusResponse, IamAccessGrantPage, IamAccessPolicyTargetCatalogPage, IamCurrentUserContext, IamManagedUserResponse, IamPrincipalReferencePage, IamResourceSummaryPage, IamServiceAccountAccessKeyMetadata, IamTenantMutationResponse, IamUserDirectoryPage, IamUserMutationResponse, IdentityProviderSecretMutationResponse, IssueServiceAccountAccessKeyResponse, ListExternalUserBindingsResponse, ListIamOidcLoginProvidersResponse, ReissueActivationResponse, RevokeServiceAccountAccessKeyResponse, RevokeServiceAccountCredentialsResponse, RevokeUserCredentialsResponse } from "@aionix/client-types/iam";
+import type { AuthResourceObservation, AuthenticateUserResponse, BeginPasswordResetResponse, CheckAccessResponse, CreatePendingUserResponse, DisableExternalUserBindingResponse, ExplainAuthorizationResponse, GenerateAccessResponse, GetIamStatusResponse, IamAccessGrantPage, IamAccessPolicyTargetCatalogPage, IamCurrentUserContext, IamManagedUserResponse, IamPrincipalReferencePage, IamResourceSummaryPage, IamServiceAccountAccessKeyMetadata, IamTenantMutationResponse, IamUserDirectoryPage, IamUserMutationResponse, IdentityProviderCallbackEndpointResponse, IdentityProviderSecretMutationResponse, IssueServiceAccountAccessKeyResponse, ListExternalUserBindingsResponse, ListIamOidcLoginProvidersResponse, ReissueActivationResponse, RevokeServiceAccountAccessKeyResponse, RevokeServiceAccountCredentialsResponse, RevokeUserCredentialsResponse } from "@aionix/client-types/iam";
 
 /** The result of `iam.access-group.access_grant_list`. */
 export type IamAccessGroupAccessGrantListResponse = IamAccessGrantPage;
@@ -171,6 +171,9 @@ export interface IamAuthorizationAccessPolicyTargetListQuery {
    */
   readonly operation?: OperationId | null;
 }
+
+/** The result of `iam.identity-provider.callback_endpoint_read`. */
+export type IamIdentityProviderCallbackEndpointReadResponse = IdentityProviderCallbackEndpointResponse;
 
 /** The result of `iam.identity-provider.list`. */
 export type IamIdentityProviderListResponse = IamResourceSummaryPage;

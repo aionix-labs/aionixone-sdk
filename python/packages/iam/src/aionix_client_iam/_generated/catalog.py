@@ -283,6 +283,24 @@ IAM_AUTHORIZATION_ACCESS_POLICY_TARGET_LIST = OperationFacts(
     error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_Conflict"),
 )
 
+IAM_IDENTITY_PROVIDER_CALLBACK_ENDPOINT_READ = OperationFacts(
+    operation_id="iam.identity-provider.callback_endpoint_read",
+    sdk_method=("iam", "identity_provider", "callback_endpoint_read"),
+    method="GET",
+    service_base_path="/api/iam",
+    path_template="/identity-providers/callback-endpoint",
+    request_body_encoding="none",
+    response_body_encoding="standard_envelope",
+    success_http_status=200,
+    safe_replay=True,
+    rejections=(),
+    idempotency_key="none",
+    admits_execution_name=False,
+    replay_window_seconds=None,
+    parameters=(),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_Conflict"),
+)
+
 IAM_IDENTITY_PROVIDER_LIST = OperationFacts(
     operation_id="iam.identity-provider.list",
     sdk_method=("iam", "identity_provider", "list"),
@@ -1123,6 +1141,7 @@ OPERATIONS = (
     IAM_AUTHENTICATION_PASSWORD_POLICY_READ,
     IAM_AUTHENTICATION_PASSWORD_RESET_COMPLETE,
     IAM_AUTHORIZATION_ACCESS_POLICY_TARGET_LIST,
+    IAM_IDENTITY_PROVIDER_CALLBACK_ENDPOINT_READ,
     IAM_IDENTITY_PROVIDER_LIST,
     IAM_IDENTITY_PROVIDER_READ,
     IAM_IDENTITY_PROVIDER_SECRET_REPLACE,

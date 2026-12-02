@@ -131,6 +131,7 @@ AuthResourceObservationActive = TypedDict("AuthResourceObservationActive", {
     "resource": Required["AuthResourceDocument"],
     "status": Required["Literal[\"active\"]"],
     "trn": Required["AuthResourceTrn"],
+    "updatedAt": Required["Timestamp"],
 })
 
 AuthResourceObservationTombstoned = TypedDict("AuthResourceObservationTombstoned", {
@@ -139,6 +140,7 @@ AuthResourceObservationTombstoned = TypedDict("AuthResourceObservationTombstoned
     "resolvedDigest": Required["DigestRef"],
     "status": Required["Literal[\"tombstoned\"]"],
     "trn": Required["AuthResourceTrn"],
+    "updatedAt": Required["Timestamp"],
 })
 
 type AuthResourceObservation = AuthResourceObservationActive | AuthResourceObservationTombstoned
@@ -607,6 +609,10 @@ IamUserView = TypedDict("IamUserView", {
     "tenantId": Required["TenantId"],
     "userId": Required["UserId"],
     "userTrn": Required["ResourceTrn"],
+})
+
+IdentityProviderCallbackEndpointResponse = TypedDict("IdentityProviderCallbackEndpointResponse", {
+    "callbackUrl": Required["str"],
 })
 
 IdentityProviderSecretMutationResponse = TypedDict("IdentityProviderSecretMutationResponse", {

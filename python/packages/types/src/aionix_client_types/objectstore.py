@@ -342,6 +342,20 @@ PutObjectResponse = TypedDict("PutObjectResponse", {
     "object": Required["ObjectRecord"],
 })
 
+ReadBucketResponse = TypedDict("ReadBucketResponse", {
+    "apiVersion": Required["Literal[\"v1\"]"],
+    "createdAt": Required["Timestamp"],
+    "lastUploadAt": NotRequired["Timestamp | None"],
+    "metadata": Required["ResourceMetadata"],
+    "occurrence": Required["ExpectedOccurrence"],
+    "provider": NotRequired["ProviderChip | None"],
+    "resourceType": Required["Literal[\"bucket\"]"],
+    "service": Required["Literal[\"objectstore\"]"],
+    "spec": Required["BucketSpec"],
+    "trn": Required["str"],
+    "updatedAt": Required["Timestamp"],
+})
+
 SignedUrlBatchResult = TypedDict("SignedUrlBatchResult", {
     "error": NotRequired["ServiceError | None"],
     "key": Required["str"],

@@ -1547,6 +1547,17 @@
         "family": "service",
         "namespace": "iam"
       },
+      "operation_id": "iam.identity-provider.callback_endpoint_read",
+      "method": "GET",
+      "path_template": "/identity-providers/callback-endpoint",
+      "request_type_id": "contracts.core.Unit",
+      "response_type_id": "contracts.iam.IdentityProviderCallbackEndpointResponse"
+    },
+    {
+      "domain": {
+        "family": "service",
+        "namespace": "iam"
+      },
       "operation_id": "iam.identity-provider.list",
       "method": "GET",
       "path_template": "/identity-providers",
@@ -2255,7 +2266,7 @@
       "method": "GET",
       "path_template": "/buckets/{trn}",
       "request_type_id": "contracts.core.Unit",
-      "response_type_id": "contracts.objectstore.BucketResponse"
+      "response_type_id": "contracts.objectstore.ReadBucketResponse"
     },
     {
       "domain": {
@@ -4397,6 +4408,7 @@
     "contracts.iam.IamUserDirectoryPage",
     "contracts.iam.IamUserMutationRequest",
     "contracts.iam.IamUserMutationResponse",
+    "contracts.iam.IdentityProviderCallbackEndpointResponse",
     "contracts.iam.IdentityProviderSecretMutationResponse",
     "contracts.iam.IssueServiceAccountAccessKeyRequest",
     "contracts.iam.IssueServiceAccountAccessKeyResponse",
@@ -4431,7 +4443,6 @@
     "contracts.igniter.TriggerValidateResponse",
     "contracts.igniter.TriggerVariant",
     "contracts.igniter.WebhookSourceResponse",
-    "contracts.objectstore.BucketResponse",
     "contracts.objectstore.BucketRetentionPreview",
     "contracts.objectstore.BucketRetentionProgress",
     "contracts.objectstore.BucketRetentionSelection",
@@ -4461,6 +4472,7 @@
     "contracts.objectstore.ObjectSort",
     "contracts.objectstore.ObjectWriteCondition",
     "contracts.objectstore.PutObjectResponse",
+    "contracts.objectstore.ReadBucketResponse",
     "contracts.objectstore.UpdateObjectMetadataRequest",
     "contracts.objectstore.UpdateObjectMetadataResponse",
     "contracts.objectstore.UploadMultipartPartResponse",

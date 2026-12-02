@@ -70,6 +70,7 @@ export type { AionixHubStagedObject } from "@aionix/client-types/aionixhub";
 export type { AionixHubUnchangedResource } from "@aionix/client-types/aionixhub";
 export type { ListAionixHubDeploymentEventsResponse } from "@aionix/client-types/aionixhub";
 export type { LocalResourceKey } from "@aionix/client-types/aionixhub";
+export type { PackageLicense } from "@aionix/client-types/aionixhub";
 export type { PackageManifest } from "@aionix/client-types/aionixhub";
 export type { PackageManifestVersion } from "@aionix/client-types/aionixhub";
 export type { PackageName } from "@aionix/client-types/aionixhub";

@@ -53,6 +53,7 @@ export type ObjectSummary = { objectTrn: string; bucketTrn: string; key: string;
 export type ObjectWriteCondition = { kind: "any"; } | { kind: "ifAbsent"; } | { kind: "ifMatch"; value: string; } | { kind: "ifNoneMatch"; value: string; };
 export type PutObjectMetadata = { contentType?: null | string; cacheControl?: null | string; xRobotsTag?: null | string; };
 export type PutObjectResponse = { object: ObjectRecord; };
+export type ReadBucketResponse = { apiVersion: "v1"; service: "objectstore"; resourceType: "bucket"; metadata: ResourceMetadata; spec: BucketSpec; trn: string; occurrence: ExpectedOccurrence; provider?: ProviderChip | null; createdAt: Timestamp; updatedAt: Timestamp; lastUploadAt?: Timestamp | null; };
 export type SignedUrlBatchResult = { key: string; signedUrl?: SignedUrlDescriptor | null; error?: ServiceError | null; };
 export type SignedUrlDescriptor = { url: string; token: string; expiresAt: Timestamp; };
 export type UpdateObjectMetadataRequest = { contentType?: NullableStringFieldPatch; cacheControl?: NullableStringFieldPatch; xRobotsTag?: NullableStringFieldPatch; userMetadata?: NullableUserMetadataFieldPatch; };

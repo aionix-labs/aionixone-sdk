@@ -68,9 +68,11 @@ ProviderSpec = TypedDict("ProviderSpec", {
 })
 
 ProviderUpsertResponse = TypedDict("ProviderUpsertResponse", {
+    "createdAt": Required["Timestamp"],
     "occurrence": Required["ExpectedOccurrence"],
     "provider": Required["ProviderChip"],
     "resource": Required["ProviderhubProviderResource"],
+    "updatedAt": Required["Timestamp"],
 })
 
 ProviderhubProviderResource = TypedDict("ProviderhubProviderResource", {

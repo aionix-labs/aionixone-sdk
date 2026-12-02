@@ -73,6 +73,7 @@ export type { IamUserDirectoryPage } from "@aionix/client-types/iam";
 export type { IamUserMutationRequest } from "@aionix/client-types/iam";
 export type { IamUserMutationResponse } from "@aionix/client-types/iam";
 export type { IamUserView } from "@aionix/client-types/iam";
+export type { IdentityProviderCallbackEndpointResponse } from "@aionix/client-types/iam";
 export type { IdentityProviderSecretMutationResponse } from "@aionix/client-types/iam";
 export type { IssueServiceAccountAccessKeyRequest } from "@aionix/client-types/iam";
 export type { IssueServiceAccountAccessKeyResponse } from "@aionix/client-types/iam";
