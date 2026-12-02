@@ -16,7 +16,7 @@ import zipfile
 def verify_artifacts(directory: Path, project: dict, output: Path) -> None:
     name = project['name'].replace('-', '_')
     stem = f"{name}-{project['version']}"
-    texts = {name: (directory.parents[2] / name).read_bytes() for name in ("LICENSE", "NOTICE")}
+    texts = {name: (directory.parents[1] / name).read_bytes() for name in ("LICENSE", "NOTICE")}
     with tarfile.open(output / f"{stem}.tar.gz") as archive:
         sdist = {entry.name: archive.extractfile(entry).read() for entry in archive.getmembers() if entry.isfile()}
     wheels = list(output.glob(f"{stem}-*.whl"))
@@ -29,6 +29,8 @@ def verify_artifacts(directory: Path, project: dict, output: Path) -> None:
         headers = BytesParser().parsebytes(files[metadata], headersonly=True)
         if (headers['Name'] != project['name'] or headers['Version'] != project['version']
                 or headers['License-Expression'] != project['license']
+                or headers.get_all('Requires-Dist')
+                or sorted(headers['Requires-Python'].split(',')) != sorted(project['requires-python'].split(','))
                 or set(headers.get_all('License-File', [])) != set(texts)
                 or any(value.startswith('Private ::') for value in headers.get_all('Classifier', []))):
             raise ValueError(f"published SDK metadata differs: {metadata}")
@@ -36,52 +38,38 @@ def verify_artifacts(directory: Path, project: dict, output: Path) -> None:
             if not expected or files.get(f"{prefix}/{name}") != expected:
                 raise ValueError(f"published SDK {name} differs: {project['name']}")
 
+    sources = {path.relative_to(directory / "src").as_posix(): path.read_bytes()
+               for path in (directory / "src").rglob("*")
+               if path.is_file() and (path.suffix in {".py", ".pyi"} or path.name == "py.typed")}
+    for path, expected in sources.items():
+        if wheel.get(path) != expected or sdist.get(f"{stem}/src/{path}") != expected:
+            raise ValueError(f"Python SDK file differs in distribution: {path}")
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--python", default="python3.14")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1] / "python/packages"
+    root = Path(__file__).resolve().parents[1] / "python/client"
     output = args.output.resolve()
     if output == root or root in output.parents:
         parser.error("output must be outside the SDK packages")
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
         parser.error("output must be empty")
-    projects = {}
-    for directory in sorted(root.iterdir()):
-        if directory.is_symlink() or not directory.is_dir():
-            raise ValueError(f"expected a physical SDK package: {directory}")
-        project = tomllib.loads((directory / "pyproject.toml").read_text())["project"]
-        if project["name"] in projects:
-            raise ValueError(f"duplicate SDK package: {project['name']}")
-        projects[project["name"]] = (directory, project)
-    version = projects["aionixone-client"][1]["version"]
-    pending, visited = ["aionixone-client"], set()
-    while pending:
-        name = pending.pop()
-        if name in visited:
-            continue
-        _, project = projects[name]
-        if project["version"] != version:
-            raise ValueError("SDK packages must have one release version")
-        visited.add(name)
-        for dependency in project["dependencies"]:
-            target, requirement = dependency.split("==")
-            if target not in projects or requirement != version:
-                raise ValueError(f"dependency outside SDK release: {dependency}")
-            pending.append(target)
-    if visited != projects.keys():
-        raise ValueError("SDK contains packages outside the client dependency closure")
+    project = tomllib.loads((root / "pyproject.toml").read_text())["project"]
+    if project["name"] != "aionixone-client" or project["dependencies"]:
+        raise ValueError("expected a self-contained aionixone-client distribution")
     with tempfile.TemporaryDirectory(prefix="aionix-sdk-build-") as temporary:
-        for directory, project in projects.values():
-            copy = Path(temporary) / directory.name
-            shutil.copytree(directory, copy, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.egg-info", "build", "dist"))
-            # uv builds the wheel from its freshly built sdist by default.
-            subprocess.run(["uv", "build", "--python", args.python, "--out-dir", str(output), str(copy)], check=True)
-            verify_artifacts(directory, project, output)
-    print(f"Built {len(projects)} SDK sdists and wheels ({version})")
+        copy = Path(temporary) / "client"
+        shutil.copytree(root, copy, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.egg-info", "build", "dist"))
+        artifacts = Path(temporary) / "dist"
+        subprocess.run(["uv", "build", "--python", args.python, "--out-dir", str(artifacts), str(copy)], check=True)
+        verify_artifacts(root, project, artifacts)
+        for path in (next(artifacts.glob("*.whl")), next(artifacts.glob("*.tar.gz"))):
+            shutil.copyfile(path, output / path.name)
+    print(f"Built {project['name']} wheel and sdist ({project['version']})")
 
 
 if __name__ == "__main__":

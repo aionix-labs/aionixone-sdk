@@ -1,7 +1,7 @@
 node_modules/
 typescript/packages/*/dist/
-python/packages/*/dist/
-python/packages/*/build/
+python/client/dist/
+python/client/build/
 *.egg-info/
 __pycache__/
 *.py[cod]

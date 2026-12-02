@@ -21,7 +21,7 @@ file. Functions using the platform SDK need the official Layer for the new names
 
 ## Source ownership
 
-`typescript/packages` and `python/packages` are generated delivery sources.
+`typescript/packages` and `python/client` are generated delivery sources.
 Operation selection and reachable types come from the product's public contract
 projection, including the declared public authoring and session protocol types.
 Fix generated behavior at its contract or generator source; do not maintain a
@@ -58,14 +58,14 @@ The build order is derived from package dependencies. Bun packs the workspace
 dependencies as exact package versions. The output contains `.tgz` archives;
 these commands never publish to a registry.
 
-Python packages require CPython 3.14. Install `uv`, then from this directory:
+The Python SDK requires CPython 3.14. Install `uv`, then from this directory:
 
 ```sh
 python3 scripts/python.py --python python3.14 --output /absolute/empty/python-artifacts
 ```
 
-The build creates source distributions and builds wheels from them in temporary
-directories. Each package declares its build backend and exact SDK dependencies.
+The build produces one source distribution and builds one wheel from it. The wheel
+contains the client, shared types, runtime and all service modules.
 No private root catalog, Rust compiler, Cargo or xtask is needed by either build.
 
 ## Install a local release
