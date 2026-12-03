@@ -521,14 +521,16 @@
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "pattern": "^(?:(?:[^/.]|\\.[^/.]|\\.\\.[^/])[^/]*/)+$"
         },
         "fileName": {
           "description": "The file name the stored file carries, taking precedence over any\nname the remote system gives.",
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "pattern": "^(?:[^/]*[^\\s/.][^/]*|\\.{3,}|[.\\s]*\\s[.\\s]*\\.[.\\s]*|[.\\s]*\\.[.\\s]*\\s[.\\s]*)$"
         }
       },
       "additionalProperties": false,
