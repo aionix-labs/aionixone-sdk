@@ -599,116 +599,116 @@ ThreadDetail = TypedDict("ThreadDetail", {
 type ThreadExecutionAvailability = Literal["available", "profile_missing", "profile_authority_unavailable"]
 
 ThreadInteractionRequestApproval = TypedDict("ThreadInteractionRequestApproval", {
-    "created_at": NotRequired["Timestamp | None"],
+    "createdAt": NotRequired["Timestamp | None"],
     "kind": Required["Literal[\"approval\"]"],
     "request": Required["ToolApprovalRequestedEvent"],
 })
 
 ThreadInteractionRequestUserInput = TypedDict("ThreadInteractionRequestUserInput", {
-    "created_at": NotRequired["Timestamp | None"],
+    "createdAt": NotRequired["Timestamp | None"],
     "kind": Required["Literal[\"user_input\"]"],
     "request": Required["RequestUserInputEvent"],
-    "wait_id": Required["WaitId"],
+    "waitId": Required["WaitId"],
 })
 
 type ThreadInteractionRequest = ThreadInteractionRequestApproval | ThreadInteractionRequestUserInput
 
 ThreadItemUserMessage = TypedDict("ThreadItemUserMessage", {
     "attachments": NotRequired["list[UserAttachmentSummary]"],
-    "created_at": NotRequired["Timestamp | None"],
+    "createdAt": NotRequired["Timestamp | None"],
     "kind": Required["Literal[\"user_message\"]"],
     "text": Required["ThreadTextContent"],
 })
 
 ThreadItemAssistantMessage = TypedDict("ThreadItemAssistantMessage", {
-    "created_at": NotRequired["Timestamp | None"],
-    "item_id": Required["str"],
+    "createdAt": NotRequired["Timestamp | None"],
+    "itemId": Required["str"],
     "kind": Required["Literal[\"assistant_message\"]"],
-    "live_seq": NotRequired["None | int"],
+    "liveSeq": NotRequired["None | int"],
     "text": Required["ThreadTextContent"],
 })
 
 ThreadItemReasoning = TypedDict("ThreadItemReasoning", {
-    "created_at": NotRequired["Timestamp | None"],
-    "item_id": Required["str"],
+    "createdAt": NotRequired["Timestamp | None"],
+    "itemId": Required["str"],
     "kind": Required["Literal[\"reasoning\"]"],
-    "live_seq": NotRequired["None | int"],
+    "liveSeq": NotRequired["None | int"],
     "text": Required["ThreadTextContent"],
 })
 
 ThreadItemToolCall = TypedDict("ThreadItemToolCall", {
-    "argument_preview": NotRequired["BoundedTextPreview | None"],
-    "created_at": NotRequired["Timestamp | None"],
-    "item_id": Required["str"],
+    "argumentPreview": NotRequired["BoundedTextPreview | None"],
+    "createdAt": NotRequired["Timestamp | None"],
+    "itemId": Required["str"],
     "kind": Required["Literal[\"tool_call\"]"],
     "operationId": NotRequired["OperationId"],
     "resourceRef": NotRequired["str"],
-    "tool_call_id": Required["str"],
-    "tool_name": Required["str"],
+    "toolCallId": Required["str"],
+    "toolName": Required["str"],
     "using": NotRequired["OperationUsing | None"],
 })
 
 ThreadItemToolResult = TypedDict("ThreadItemToolResult", {
-    "created_at": NotRequired["Timestamp | None"],
+    "createdAt": NotRequired["Timestamp | None"],
     "error": NotRequired["ServiceError | None"],
-    "item_id": Required["str"],
+    "itemId": Required["str"],
     "kind": Required["Literal[\"tool_result\"]"],
     "operationId": NotRequired["OperationId"],
     "output": NotRequired["ToolOutput | None"],
     "resourceRef": NotRequired["str"],
     "state": Required["ToolResultState"],
-    "tool_call_id": Required["str"],
-    "tool_name": Required["str"],
+    "toolCallId": Required["str"],
+    "toolName": Required["str"],
     "using": NotRequired["OperationUsing | None"],
 })
 
 ThreadItemCompaction = TypedDict("ThreadItemCompaction", {
-    "created_at": NotRequired["Timestamp | None"],
-    "input_tokens_after": NotRequired["None | int"],
-    "input_tokens_before": NotRequired["None | int"],
-    "item_id": Required["str"],
+    "createdAt": NotRequired["Timestamp | None"],
+    "inputTokensAfter": NotRequired["None | int"],
+    "inputTokensBefore": NotRequired["None | int"],
+    "itemId": Required["str"],
     "kind": Required["Literal[\"compaction\"]"],
     "state": Required["ThreadCompactionState"],
     "text": NotRequired["ThreadTextContent | None"],
 })
 
 ThreadItemApprovalWait = TypedDict("ThreadItemApprovalWait", {
-    "approval_id": Required["str"],
-    "created_at": NotRequired["Timestamp | None"],
+    "approvalId": Required["str"],
+    "createdAt": NotRequired["Timestamp | None"],
     "kind": Required["Literal[\"approval_wait\"]"],
     "operationId": NotRequired["OperationId"],
     "reason": NotRequired["None | str"],
     "resourceRef": NotRequired["str"],
-    "tool_call_id": Required["str"],
-    "tool_name": Required["str"],
+    "toolCallId": Required["str"],
+    "toolName": Required["str"],
     "using": NotRequired["OperationUsing | None"],
 })
 
 ThreadItemApprovalResolved = TypedDict("ThreadItemApprovalResolved", {
-    "approval_id": Required["str"],
-    "created_at": NotRequired["Timestamp | None"],
+    "approvalId": Required["str"],
+    "createdAt": NotRequired["Timestamp | None"],
     "decision": Required["str"],
     "kind": Required["Literal[\"approval_resolved\"]"],
 })
 
 ThreadItemUserInputWait = TypedDict("ThreadItemUserInputWait", {
-    "created_at": NotRequired["Timestamp | None"],
+    "createdAt": NotRequired["Timestamp | None"],
     "kind": Required["Literal[\"user_input_wait\"]"],
     "questions": Required["list[RequestUserInputQuestion]"],
-    "tool_call_id": NotRequired["None | str"],
+    "toolCallId": NotRequired["None | str"],
 })
 
 ThreadItemUserInputAnswered = TypedDict("ThreadItemUserInputAnswered", {
-    "created_at": NotRequired["Timestamp | None"],
-    "item_id": Required["str"],
+    "createdAt": NotRequired["Timestamp | None"],
+    "itemId": Required["str"],
     "kind": Required["Literal[\"user_input_answered\"]"],
     "response": Required["RequestUserInputResponse"],
-    "turn_trn": Required["str"],
+    "turnTrn": Required["str"],
 })
 
 ThreadItemTerminalState = TypedDict("ThreadItemTerminalState", {
-    "created_at": NotRequired["Timestamp | None"],
-    "error_code": NotRequired["None | str"],
+    "createdAt": NotRequired["Timestamp | None"],
+    "errorCode": NotRequired["None | str"],
     "kind": Required["Literal[\"terminal_state\"]"],
     "state": Required["ThreadTerminalState"],
     "text": NotRequired["ThreadTextContent | None"],
@@ -727,7 +727,7 @@ ThreadNotificationThreadStatusChanged = TypedDict("ThreadNotificationThreadStatu
 })
 
 ThreadNotificationThreadTokenUsageUpdated = TypedDict("ThreadNotificationThreadTokenUsageUpdated", {
-    "token_usage": Required["LanguageModelUsage"],
+    "tokenUsage": Required["LanguageModelUsage"],
     "type": Required["Literal[\"thread_token_usage_updated\"]"],
 })
 
@@ -741,7 +741,7 @@ ThreadNotificationResponseDiscarded = TypedDict("ThreadNotificationResponseDisca
 })
 
 ThreadNotificationTurnStarted = TypedDict("ThreadNotificationTurnStarted", {
-    "turn_trn": Required["str"],
+    "turnTrn": Required["str"],
     "type": Required["Literal[\"turn_started\"]"],
 })
 
@@ -762,7 +762,7 @@ ThreadNotificationItemUpdated = TypedDict("ThreadNotificationItemUpdated", {
 
 ThreadNotificationControlRejected = TypedDict("ThreadNotificationControlRejected", {
     "op": Required["str"],
-    "reason_preview": Required["BoundedTextPreview"],
+    "reasonPreview": Required["BoundedTextPreview"],
     "type": Required["Literal[\"control_rejected\"]"],
 })
 

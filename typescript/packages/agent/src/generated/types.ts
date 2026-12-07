@@ -19,7 +19,7 @@ export interface AgentMcpEndpointListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the MCP endpoint's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -62,7 +62,7 @@ export interface AgentProfileListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the profile's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -92,13 +92,9 @@ export type AgentProfileStatisticsListResponse = OffsetPage<AgentProfileStatisti
 /** The query of `agent.profile.statistics_list`, by wire names. */
 export interface AgentProfileStatisticsListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the profile name.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */
@@ -186,7 +182,7 @@ export interface AgentPromptListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the prompt's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -257,7 +253,7 @@ export interface AgentSkillListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the skill's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -349,13 +345,9 @@ export type AgentThreadListResponse = OffsetPage<ThreadSummary>;
 /** The query of `agent.thread.list`, by wire names. */
 export interface AgentThreadListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the thread ID and title.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */
@@ -472,13 +464,9 @@ export type AgentThreadUsageListResponse = OffsetPage<ThreadTurnUsageSummary>;
 /** The query of `agent.thread.usage_list`, by wire names. */
 export interface AgentThreadUsageListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the turn ID.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */

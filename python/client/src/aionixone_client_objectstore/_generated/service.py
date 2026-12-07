@@ -61,7 +61,7 @@ class ObjectstoreBucketResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the bucket's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -96,7 +96,7 @@ class ObjectstoreBucketResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the bucket's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -408,7 +408,6 @@ class ObjectstoreObjectResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_objectstore.ObjectSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -427,8 +426,7 @@ class ObjectstoreObjectResource:
 
         Args:
             trn: Objectstore bucket TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the object key.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -443,7 +441,7 @@ class ObjectstoreObjectResource:
         return _typing.cast("_types_core.OffsetPage[_types_objectstore.ObjectListEntry]", self._engine.call(
             _catalog.OBJECTSTORE_OBJECT_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset, "prefix": prefix, "delimiter": delimiter},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset, "prefix": prefix, "delimiter": delimiter},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -455,7 +453,6 @@ class ObjectstoreObjectResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_objectstore.ObjectSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -469,8 +466,7 @@ class ObjectstoreObjectResource:
 
         Args:
             trn: Objectstore bucket TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the object key.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -483,7 +479,7 @@ class ObjectstoreObjectResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(trn, search=search, tag=tag, sort=sort, limit=limit, offset=offset, prefix=prefix, delimiter=delimiter, timeout=timeout)
+            _page = self.list(trn, search=search, sort=sort, limit=limit, offset=offset, prefix=prefix, delimiter=delimiter, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -667,7 +663,6 @@ class ObjectstoreObjectResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -686,8 +681,7 @@ class ObjectstoreObjectResource:
 
         Args:
             trn: Objectstore bucket TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the upload ID and object key.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -701,7 +695,7 @@ class ObjectstoreObjectResource:
         return _typing.cast("_types_core.OffsetPage[_types_objectstore.MultipartUploadRecord]", self._engine.call(
             _catalog.OBJECTSTORE_OBJECT_MULTIPART_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset, "prefix": prefix, "status": status},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset, "prefix": prefix, "status": status},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -713,7 +707,6 @@ class ObjectstoreObjectResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -727,8 +720,7 @@ class ObjectstoreObjectResource:
 
         Args:
             trn: Objectstore bucket TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the upload ID and object key.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -740,7 +732,7 @@ class ObjectstoreObjectResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.multipart_list(trn, search=search, tag=tag, sort=sort, limit=limit, offset=offset, prefix=prefix, status=status, timeout=timeout)
+            _page = self.multipart_list(trn, search=search, sort=sort, limit=limit, offset=offset, prefix=prefix, status=status, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -791,7 +783,6 @@ class ObjectstoreObjectResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_objectstore.MultipartPartSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -809,8 +800,7 @@ class ObjectstoreObjectResource:
         Args:
             trn: Objectstore object TRN in the route path
             upload_id: Objectstore multipart upload id
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the part number.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -822,7 +812,7 @@ class ObjectstoreObjectResource:
         return _typing.cast("_types_core.OffsetPage[_types_objectstore.MultipartPartRecord]", self._engine.call(
             _catalog.OBJECTSTORE_OBJECT_MULTIPART_PART_LIST,
             path={"trn": trn, "upload_id": upload_id},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -835,7 +825,6 @@ class ObjectstoreObjectResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_objectstore.MultipartPartSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -848,8 +837,7 @@ class ObjectstoreObjectResource:
         Args:
             trn: Objectstore object TRN in the route path
             upload_id: Objectstore multipart upload id
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the part number.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -859,7 +847,7 @@ class ObjectstoreObjectResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.multipart_part_list(trn, upload_id, search=search, tag=tag, sort=sort, limit=limit, offset=offset, timeout=timeout)
+            _page = self.multipart_part_list(trn, upload_id, search=search, sort=sort, limit=limit, offset=offset, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return

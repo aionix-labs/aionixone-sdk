@@ -17,7 +17,7 @@ export interface OpenactActionListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the action's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -92,7 +92,7 @@ export interface OpenactConnectionListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the connection's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -150,13 +150,9 @@ export type OpenactExecutionListResponse = OffsetPage<ExecutionSummary>;
 /** The query of `openact.execution.list`, by wire names. */
 export interface OpenactExecutionListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the execution ID.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */
@@ -204,7 +200,7 @@ export interface OpenactMcpSourceListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the MCP source's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -240,13 +236,9 @@ export type OpenactMcpToolListResponse = OffsetPage<McpToolListItem>;
 /** The query of `openact.mcp-tool.list`, by wire names. */
 export interface OpenactMcpToolListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the tool TRN and description.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */

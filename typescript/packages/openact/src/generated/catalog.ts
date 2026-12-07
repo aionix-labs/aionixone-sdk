@@ -438,3 +438,13 @@ export const OPERATIONS = {
 } as const satisfies Readonly<Record<string, SdkOperation>>;
 
 export const SDK_OPERATIONS: readonly SdkOperation[] = Object.values(OPERATIONS);
+
+/** What applying or deleting each resource of this service requires. AionixHub calls these operations; a client never does. */
+export const DECLARATIVE_TARGET_OPERATIONS = {
+  openact_action_delete: { operationId: "openact.action.delete" },
+  openact_action_upsert: { operationId: "openact.action.upsert" },
+  openact_connection_delete: { operationId: "openact.connection.delete" },
+  openact_connection_upsert: { operationId: "openact.connection.upsert" },
+  openact_mcp_source_delete: { operationId: "openact.mcp-source.delete" },
+  openact_mcp_source_upsert: { operationId: "openact.mcp-source.upsert" },
+} as const satisfies Record<string, Pick<SdkOperation, 'operationId' | 'commercialRequirement'>>;

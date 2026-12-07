@@ -6,7 +6,6 @@ from __future__ import annotations
 import typing as _typing
 
 if _typing.TYPE_CHECKING:
-    import builtins as _builtins
     from collections.abc import Iterator
 
     from aionixone_client_core.engine import CallEngine
@@ -320,8 +319,6 @@ class PlatformIdentityGroupResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -332,8 +329,6 @@ class PlatformIdentityGroupResource:
         Declared errors: `Internal_ValidationFailed`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ServiceUnavailable`, `Internal_Conflict`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of the whole call in seconds, retries and waits included.
@@ -344,7 +339,7 @@ class PlatformIdentityGroupResource:
         return _typing.cast("_types_core.ForwardCursorPage[_types_platform_identity.PlatformEntityView[_types_platform_identity.PlatformGroupSpec]]", self._engine.call(
             _catalog.PLATFORM_IDENTITY_GROUP_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor},
+            query={"limit": limit, "cursor": cursor},
             body=None,
             timeout=timeout,
         ))
@@ -352,8 +347,6 @@ class PlatformIdentityGroupResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -363,8 +356,6 @@ class PlatformIdentityGroupResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of each page's call in seconds, retries and waits included.
@@ -373,7 +364,7 @@ class PlatformIdentityGroupResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, timeout=timeout)
+            _page = self.list(limit=limit, cursor=cursor, timeout=timeout)
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -483,8 +474,6 @@ class PlatformIdentityIdentityProviderResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -497,8 +486,6 @@ class PlatformIdentityIdentityProviderResource:
         Declared errors: `Internal_ValidationFailed`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ServiceUnavailable`, `Internal_Conflict`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of the whole call in seconds, retries and waits included.
@@ -509,7 +496,7 @@ class PlatformIdentityIdentityProviderResource:
         return _typing.cast("_types_core.ForwardCursorPage[_types_platform_identity.PlatformEntityView[_types_authn.OidcProviderSpec]]", self._engine.call(
             _catalog.PLATFORM_IDENTITY_IDENTITY_PROVIDER_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor},
+            query={"limit": limit, "cursor": cursor},
             body=None,
             timeout=timeout,
         ))
@@ -517,8 +504,6 @@ class PlatformIdentityIdentityProviderResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -528,8 +513,6 @@ class PlatformIdentityIdentityProviderResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of each page's call in seconds, retries and waits included.
@@ -538,7 +521,7 @@ class PlatformIdentityIdentityProviderResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, timeout=timeout)
+            _page = self.list(limit=limit, cursor=cursor, timeout=timeout)
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -775,8 +758,6 @@ class PlatformIdentityRoleBindingResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -787,8 +768,6 @@ class PlatformIdentityRoleBindingResource:
         Declared errors: `Internal_ValidationFailed`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ServiceUnavailable`, `Internal_Conflict`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of the whole call in seconds, retries and waits included.
@@ -799,7 +778,7 @@ class PlatformIdentityRoleBindingResource:
         return _typing.cast("_types_core.ForwardCursorPage[_types_platform_identity.PlatformEntityView[_types_platform_identity.PlatformRoleBindingSpec]]", self._engine.call(
             _catalog.PLATFORM_IDENTITY_ROLE_BINDING_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor},
+            query={"limit": limit, "cursor": cursor},
             body=None,
             timeout=timeout,
         ))
@@ -807,8 +786,6 @@ class PlatformIdentityRoleBindingResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -818,8 +795,6 @@ class PlatformIdentityRoleBindingResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of each page's call in seconds, retries and waits included.
@@ -828,7 +803,7 @@ class PlatformIdentityRoleBindingResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, timeout=timeout)
+            _page = self.list(limit=limit, cursor=cursor, timeout=timeout)
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -876,8 +851,6 @@ class PlatformIdentityTenantDirectoryResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -890,8 +863,6 @@ class PlatformIdentityTenantDirectoryResource:
         Declared errors: `Internal_ValidationFailed`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ServiceUnavailable`, `Internal_Conflict`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of the whole call in seconds, retries and waits included.
@@ -902,7 +873,7 @@ class PlatformIdentityTenantDirectoryResource:
         return _typing.cast("_types_core.ForwardCursorPage[_types_core.IamTenantSummary]", self._engine.call(
             _catalog.PLATFORM_IDENTITY_TENANT_DIRECTORY_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor},
+            query={"limit": limit, "cursor": cursor},
             body=None,
             timeout=timeout,
         ))
@@ -910,8 +881,6 @@ class PlatformIdentityTenantDirectoryResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -921,8 +890,6 @@ class PlatformIdentityTenantDirectoryResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of each page's call in seconds, retries and waits included.
@@ -931,7 +898,7 @@ class PlatformIdentityTenantDirectoryResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, timeout=timeout)
+            _page = self.list(limit=limit, cursor=cursor, timeout=timeout)
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -1191,8 +1158,6 @@ class PlatformIdentityUserResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         username_prefix: _types_core.PathPrefix | None = None,
@@ -1205,8 +1170,6 @@ class PlatformIdentityUserResource:
         Declared errors: `Internal_ValidationFailed`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ServiceUnavailable`, `Internal_Conflict`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             username_prefix: Only Users whose id starts with this prefix, bytewise.
@@ -1219,7 +1182,7 @@ class PlatformIdentityUserResource:
         return _typing.cast("_types_core.ForwardCursorPage[_types_platform_identity.PlatformUserView]", self._engine.call(
             _catalog.PLATFORM_IDENTITY_USER_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor, "usernamePrefix": username_prefix, "status": status},
+            query={"limit": limit, "cursor": cursor, "usernamePrefix": username_prefix, "status": status},
             body=None,
             timeout=timeout,
         ))
@@ -1227,8 +1190,6 @@ class PlatformIdentityUserResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         username_prefix: _types_core.PathPrefix | None = None,
@@ -1240,8 +1201,6 @@ class PlatformIdentityUserResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             username_prefix: Only Users whose id starts with this prefix, bytewise.
@@ -1252,7 +1211,7 @@ class PlatformIdentityUserResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, username_prefix=username_prefix, status=status, timeout=timeout)
+            _page = self.list(limit=limit, cursor=cursor, username_prefix=username_prefix, status=status, timeout=timeout)
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:

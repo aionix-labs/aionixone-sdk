@@ -14,7 +14,7 @@ export interface CredvaultCredentialListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the credential's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -110,7 +110,7 @@ export interface CredvaultOauth2AuthorizationListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the authorization's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -173,7 +173,7 @@ export interface CredvaultOauth2ClientListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the OAuth2 client's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**

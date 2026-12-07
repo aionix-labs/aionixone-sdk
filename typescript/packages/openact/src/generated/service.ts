@@ -584,7 +584,7 @@ export class OpenactMcpToolResource {
   /**
    * List OpenAct MCP tools
    *
-   * List materialized OpenAct MCP tools, optionally filtered by provider, source, or materialization state.
+   * List materialized OpenAct MCP tools.
    *
    * Replay: has no effect; retried after an attempt with an unknown result.
    * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`.

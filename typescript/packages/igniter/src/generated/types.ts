@@ -13,13 +13,9 @@ export type IgniterDeliveryListResponse = OffsetPage<DeliveryView>;
 /** The query of `igniter.delivery.list`, by wire names. */
 export interface IgniterDeliveryListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the delivery ID.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */
@@ -97,7 +93,7 @@ export interface IgniterTriggerListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the trigger's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -148,7 +144,7 @@ export interface IgniterWebhookSourceListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the webhook source's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**

@@ -98,7 +98,7 @@ class AionixfnFunctionResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the function's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -135,7 +135,7 @@ class AionixfnFunctionResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the function's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -159,7 +159,6 @@ class AionixfnFunctionResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         execution_id: str | None = None,
@@ -181,8 +180,7 @@ class AionixfnFunctionResource:
 
         Args:
             trn: AionixFn Function TRN whose output will be read
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against each log line.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             execution_id: Only this call: the invocation ID of a durable call, or the execution name of a direct one.
@@ -199,7 +197,7 @@ class AionixfnFunctionResource:
         return _typing.cast("_types_core.ForwardCursorPage[_types_observability.FunctionLogEntry]", self._engine.call(
             _catalog.AIONIXFN_FUNCTION_LOG_QUERY,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor, "executionId": execution_id, "attempt": attempt, "stream": stream, "since": since, "until": until, "order": order},
+            query={"search": search, "limit": limit, "cursor": cursor, "executionId": execution_id, "attempt": attempt, "stream": stream, "since": since, "until": until, "order": order},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -211,7 +209,6 @@ class AionixfnFunctionResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         execution_id: str | None = None,
@@ -228,8 +225,7 @@ class AionixfnFunctionResource:
 
         Args:
             trn: AionixFn Function TRN whose output will be read
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against each log line.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             execution_id: Only this call: the invocation ID of a durable call, or the execution name of a direct one.
@@ -244,7 +240,7 @@ class AionixfnFunctionResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.log_query(trn, search=search, tag=tag, limit=limit, cursor=cursor, execution_id=execution_id, attempt=attempt, stream=stream, since=since, until=until, order=order, timeout=timeout)
+            _page = self.log_query(trn, search=search, limit=limit, cursor=cursor, execution_id=execution_id, attempt=attempt, stream=stream, since=since, until=until, order=order, timeout=timeout)
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -696,7 +692,6 @@ class AionixfnInvocationResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -717,8 +712,7 @@ class AionixfnInvocationResource:
 
         Args:
             trn: AionixFn Function TRN whose invocations will be listed
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the invocation ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -734,7 +728,7 @@ class AionixfnInvocationResource:
         return _typing.cast("_types_aionixfn.ListInvocationsResponse", self._engine.call(
             _catalog.AIONIXFN_INVOCATION_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset, "status": status, "versionId": version_id, "since": since, "until": until},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset, "status": status, "versionId": version_id, "since": since, "until": until},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -746,7 +740,6 @@ class AionixfnInvocationResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -762,8 +755,7 @@ class AionixfnInvocationResource:
 
         Args:
             trn: AionixFn Function TRN whose invocations will be listed
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the invocation ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -777,7 +769,7 @@ class AionixfnInvocationResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(trn, search=search, tag=tag, sort=sort, limit=limit, offset=offset, status=status, version_id=version_id, since=since, until=until, timeout=timeout)
+            _page = self.list(trn, search=search, sort=sort, limit=limit, offset=offset, status=status, version_id=version_id, since=since, until=until, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -848,7 +840,7 @@ class AionixfnLayerResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the layer's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -885,7 +877,7 @@ class AionixfnLayerResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the layer's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.

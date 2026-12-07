@@ -49,7 +49,7 @@ export const OPERATIONS = {
     idempotencyKey: "none",
     replayWindowSeconds: null,
     admitsExecutionName: false,
-    errorCodes: ["Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_SerializationError", "CredVault_CredentialNotFound", "CredVault_VersionNotFound", "CredVault_CredentialExpired", "CredVault_DecryptionFailed"],
+    errorCodes: ["Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_SerializationError", "CredVault_CredentialNotFound", "CredVault_CredentialMaterialMissing", "CredVault_VersionNotFound", "CredVault_CredentialExpired", "CredVault_DecryptionFailed"],
   },
   credvault_credential_version_delete: {
     operationId: "credvault.credential.version_delete",
@@ -374,3 +374,13 @@ export const OPERATIONS = {
 } as const satisfies Readonly<Record<string, SdkOperation>>;
 
 export const SDK_OPERATIONS: readonly SdkOperation[] = Object.values(OPERATIONS);
+
+/** What applying or deleting each resource of this service requires. AionixHub calls these operations; a client never does. */
+export const DECLARATIVE_TARGET_OPERATIONS = {
+  credvault_credential_apply: { operationId: "credvault.credential.apply" },
+  credvault_credential_delete: { operationId: "credvault.credential.delete" },
+  credvault_oauth2_authorization_delete: { operationId: "credvault.oauth2-authorization.delete" },
+  credvault_oauth2_authorization_upsert: { operationId: "credvault.oauth2-authorization.upsert" },
+  credvault_oauth2_client_delete: { operationId: "credvault.oauth2-client.delete" },
+  credvault_oauth2_client_upsert: { operationId: "credvault.oauth2-client.upsert" },
+} as const satisfies Record<string, Pick<SdkOperation, 'operationId' | 'commercialRequirement'>>;

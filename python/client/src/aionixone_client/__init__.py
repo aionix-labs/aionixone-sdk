@@ -19,7 +19,7 @@ from aionixone_client_core import (
 
 from ._generated.facade import AionixOne as AionixOne
 
-__version__ = "0.3.0b5"
+__version__ = "0.3.0b6"
 
 __all__ = (
     "AionixCallError",

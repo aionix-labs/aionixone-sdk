@@ -2,7 +2,7 @@
 
 import type { LogoutResponse, OidcAuthorizationStartResponse, OidcProviderSpec, PasswordPolicyView, UserStatus } from "@aionixone/client-types/authn";
 import type { SystemRoleCatalog, SystemRoleDefinition } from "@aionixone/client-types/authz";
-import type { ForwardCursorPage, IamTenantSummary, PathPrefix, SearchTerm, TagSelector } from "@aionixone/client-types/core";
+import type { ForwardCursorPage, IamTenantSummary, PathPrefix } from "@aionixone/client-types/core";
 import type { AuthenticatePlatformUserResponse, CurrentPlatformUserResponse, PlatformEntityDeletion, PlatformEntityView, PlatformGroupSpec, PlatformLoginProviders, PlatformPasswordResetResponse, PlatformRevokeCredentialsResponse, PlatformRoleBindingSpec, PlatformUserDetail, PlatformUserInvitation, PlatformUserMutationResponse, PlatformUserView } from "@aionixone/client-types/platform_identity";
 
 /** The result of `platform-identity.auth.oidc_code_exchange`. */
@@ -38,14 +38,6 @@ export type PlatformIdentityGroupListResponse = ForwardCursorPage<PlatformEntity
 /** The query of `platform-identity.group.list`, by wire names. */
 export interface PlatformIdentityGroupListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
-  /**
    * Page size, between one and the shared maximum.
    */
   readonly limit?: number | null;
@@ -69,14 +61,6 @@ export type PlatformIdentityIdentityProviderListResponse = ForwardCursorPage<Pla
 
 /** The query of `platform-identity.identity-provider.list`, by wire names. */
 export interface PlatformIdentityIdentityProviderListQuery {
-  /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Page size, between one and the shared maximum.
    */
@@ -108,14 +92,6 @@ export type PlatformIdentityRoleBindingListResponse = ForwardCursorPage<Platform
 /** The query of `platform-identity.role-binding.list`, by wire names. */
 export interface PlatformIdentityRoleBindingListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
-  /**
    * Page size, between one and the shared maximum.
    */
   readonly limit?: number | null;
@@ -139,14 +115,6 @@ export type PlatformIdentityTenantDirectoryListResponse = ForwardCursorPage<IamT
 
 /** The query of `platform-identity.tenant-directory.list`, by wire names. */
 export interface PlatformIdentityTenantDirectoryListQuery {
-  /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Page size, between one and the shared maximum.
    */
@@ -186,14 +154,6 @@ export type PlatformIdentityUserListResponse = ForwardCursorPage<PlatformUserVie
 
 /** The query of `platform-identity.user.list`, by wire names. */
 export interface PlatformIdentityUserListQuery {
-  /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Page size, between one and the shared maximum.
    */

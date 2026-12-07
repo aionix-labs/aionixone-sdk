@@ -184,8 +184,6 @@ PLATFORM_IDENTITY_GROUP_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),
@@ -267,8 +265,6 @@ PLATFORM_IDENTITY_IDENTITY_PROVIDER_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),
@@ -390,8 +386,6 @@ PLATFORM_IDENTITY_ROLE_BINDING_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),
@@ -471,8 +465,6 @@ PLATFORM_IDENTITY_TENANT_DIRECTORY_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),
@@ -650,8 +642,6 @@ PLATFORM_IDENTITY_USER_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="usernamePrefix", required=False, type_id="contracts.core.PathPrefix"),

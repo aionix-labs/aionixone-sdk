@@ -19,7 +19,7 @@ export interface AionixfnFunctionListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the function's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -50,13 +50,9 @@ export type AionixfnFunctionLogQueryResponse = ForwardCursorPage<FunctionLogEntr
 /** The query of `aionixfn.function.log_query`, by wire names. */
 export interface AionixfnFunctionLogQueryQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against each log line.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Page size, between one and the shared maximum.
    */
@@ -162,13 +158,9 @@ export type AionixfnInvocationListResponse = ListInvocationsResponse;
 /** The query of `aionixfn.invocation.list`, by wire names. */
 export interface AionixfnInvocationListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the invocation ID.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */
@@ -212,7 +204,7 @@ export interface AionixfnLayerListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the layer's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**

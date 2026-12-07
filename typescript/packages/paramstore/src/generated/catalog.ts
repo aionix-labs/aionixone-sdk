@@ -134,3 +134,9 @@ export const OPERATIONS = {
 } as const satisfies Readonly<Record<string, SdkOperation>>;
 
 export const SDK_OPERATIONS: readonly SdkOperation[] = Object.values(OPERATIONS);
+
+/** What applying or deleting each resource of this service requires. AionixHub calls these operations; a client never does. */
+export const DECLARATIVE_TARGET_OPERATIONS = {
+  paramstore_param_delete: { operationId: "paramstore.param.delete" },
+  paramstore_param_upsert: { operationId: "paramstore.param.upsert" },
+} as const satisfies Record<string, Pick<SdkOperation, 'operationId' | 'commercialRequirement'>>;

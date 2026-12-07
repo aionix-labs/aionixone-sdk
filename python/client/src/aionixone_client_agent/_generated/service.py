@@ -103,7 +103,7 @@ class AgentMcpEndpointResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the MCP endpoint's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -138,7 +138,7 @@ class AgentMcpEndpointResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the MCP endpoint's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -323,7 +323,7 @@ class AgentProfileResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the profile's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -358,7 +358,7 @@ class AgentProfileResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the profile's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -411,7 +411,6 @@ class AgentProfileResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_agent.AgentProfileStatisticsSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -427,8 +426,7 @@ class AgentProfileResource:
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Agent_ProfileNotFound`, `Agent_StatisticsWindowRejected`, `Agent_QueryDeadlineExceeded`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the profile name.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -443,7 +441,7 @@ class AgentProfileResource:
         return _typing.cast("_types_core.OffsetPage[_types_agent.AgentProfileStatisticsRow]", self._engine.call(
             _catalog.AGENT_PROFILE_STATISTICS_LIST,
             path={},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset, "window": window, "end": end},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset, "window": window, "end": end},
             body=None,
             timeout=timeout,
         ))
@@ -452,7 +450,6 @@ class AgentProfileResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_agent.AgentProfileStatisticsSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -465,8 +462,7 @@ class AgentProfileResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the profile name.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -479,7 +475,7 @@ class AgentProfileResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.statistics_list(search=search, tag=tag, sort=sort, limit=limit, offset=offset, window=window, end=end, timeout=timeout)
+            _page = self.statistics_list(search=search, sort=sort, limit=limit, offset=offset, window=window, end=end, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -776,7 +772,7 @@ class AgentPromptResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the prompt's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -811,7 +807,7 @@ class AgentPromptResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the prompt's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1150,7 +1146,7 @@ class AgentSkillResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the skill's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1185,7 +1181,7 @@ class AgentSkillResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the skill's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1646,7 +1642,6 @@ class AgentThreadResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_agent.ThreadSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -1663,8 +1658,7 @@ class AgentThreadResource:
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Agent_ProfileNotFound`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the thread ID and title.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1679,7 +1673,7 @@ class AgentThreadResource:
         return _typing.cast("_types_core.OffsetPage[_types_agent.ThreadSummary]", self._engine.call(
             _catalog.AGENT_THREAD_LIST,
             path={},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset, "profileTrn": profile_trn, "archived": archived, "status": status},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset, "profileTrn": profile_trn, "archived": archived, "status": status},
             body=None,
             timeout=timeout,
         ))
@@ -1688,7 +1682,6 @@ class AgentThreadResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_agent.ThreadSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -1702,8 +1695,7 @@ class AgentThreadResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the thread ID and title.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1716,7 +1708,7 @@ class AgentThreadResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, sort=sort, limit=limit, offset=offset, profile_trn=profile_trn, archived=archived, status=status, timeout=timeout)
+            _page = self.list(search=search, sort=sort, limit=limit, offset=offset, profile_trn=profile_trn, archived=archived, status=status, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -2159,7 +2151,6 @@ class AgentThreadResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_agent.ThreadUsageSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -2176,8 +2167,7 @@ class AgentThreadResource:
 
         Args:
             trn: Thread TRN whose bounded Turn usage facts should be listed
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the turn ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -2189,7 +2179,7 @@ class AgentThreadResource:
         return _typing.cast("_types_core.OffsetPage[_types_agent.ThreadTurnUsageSummary]", self._engine.call(
             _catalog.AGENT_THREAD_USAGE_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -2201,7 +2191,6 @@ class AgentThreadResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_agent.ThreadUsageSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -2213,8 +2202,7 @@ class AgentThreadResource:
 
         Args:
             trn: Thread TRN whose bounded Turn usage facts should be listed
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the turn ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -2224,7 +2212,7 @@ class AgentThreadResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.usage_list(trn, search=search, tag=tag, sort=sort, limit=limit, offset=offset, timeout=timeout)
+            _page = self.usage_list(trn, search=search, sort=sort, limit=limit, offset=offset, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return

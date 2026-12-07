@@ -880,3 +880,17 @@ export const OPERATIONS = {
 } as const satisfies Readonly<Record<string, SdkOperation>>;
 
 export const SDK_OPERATIONS: readonly SdkOperation[] = Object.values(OPERATIONS);
+
+/** What applying or deleting each resource of this service requires. AionixHub calls these operations; a client never does. */
+export const DECLARATIVE_TARGET_OPERATIONS = {
+  iam_access_group_target_apply: { operationId: "iam.access-group.target_apply", commercialRequirement: { moduleId: "commercial.iam", featureId: "use" } },
+  iam_access_group_target_delete: { operationId: "iam.access-group.target_delete", commercialRequirement: { moduleId: "commercial.iam", featureId: "use" } },
+  iam_access_policy_target_apply: { operationId: "iam.access-policy.target_apply", commercialRequirement: { moduleId: "commercial.iam", featureId: "use" } },
+  iam_access_policy_target_delete: { operationId: "iam.access-policy.target_delete", commercialRequirement: { moduleId: "commercial.iam", featureId: "use" } },
+  iam_identity_provider_target_apply: { operationId: "iam.identity-provider.target_apply", commercialRequirement: { moduleId: "commercial.iam", featureId: "use" } },
+  iam_identity_provider_target_delete: { operationId: "iam.identity-provider.target_delete" },
+  iam_role_binding_target_apply: { operationId: "iam.role-binding.target_apply", commercialRequirement: { moduleId: "commercial.iam", featureId: "use" } },
+  iam_role_binding_target_delete: { operationId: "iam.role-binding.target_delete" },
+  iam_service_account_target_apply: { operationId: "iam.service-account.target_apply", commercialRequirement: { moduleId: "commercial.iam", featureId: "use" } },
+  iam_service_account_target_delete: { operationId: "iam.service-account.target_delete" },
+} as const satisfies Record<string, Pick<SdkOperation, 'operationId' | 'commercialRequirement'>>;

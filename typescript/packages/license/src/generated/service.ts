@@ -77,8 +77,8 @@ export class LicenseEntitlementResource {
    *
    * Renew this deployment's online lease now
    *
-   * Replay: not idempotent; an attempt answered with `License_ActivationInProgress`, `License_NotInstalled` did not run.
-   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `License_ActivationInProgress`, `License_NotInstalled`, `License_VendorUnreachable`, `License_SubscriptionInactive`, `License_Revoked`, `License_InvalidLease`.
+   * Replay: not idempotent; an attempt answered with `License_ActivationInProgress`, `License_NotInstalled`, `License_OfflineLeaseNotRenewed` did not run.
+   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `License_ActivationInProgress`, `License_NotInstalled`, `License_OfflineLeaseNotRenewed`, `License_VendorUnreachable`, `License_SubscriptionInactive`, `License_Revoked`, `License_InvalidLease`.
    *
    * @param body The request body.
    * @param options Call options.

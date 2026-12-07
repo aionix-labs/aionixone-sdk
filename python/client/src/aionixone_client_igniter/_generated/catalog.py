@@ -39,7 +39,6 @@ IGNITER_DELIVERY_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="sort", required=False, type_id="contracts.igniter.DeliverySort"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="offset", required=False, type_id="contracts.core.UInt32"),

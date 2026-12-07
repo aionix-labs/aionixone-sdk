@@ -76,8 +76,6 @@ PLATFORM_OPS_AUDIT_EXPORT_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),

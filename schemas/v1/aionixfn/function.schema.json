@@ -239,7 +239,8 @@
             }
           ]
         }
-      }
+      },
+      "additionalProperties": false
     },
     "contracts.core.ExecutionProfileName": {
       "type": "string"

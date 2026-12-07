@@ -61,11 +61,11 @@ export const OPERATIONS = {
     responseBodyEncoding: "standard_envelope",
     successStatus: 200,
     safeReplay: false,
-    rejections: ["License_ActivationInProgress", "License_NotInstalled"],
+    rejections: ["License_ActivationInProgress", "License_NotInstalled", "License_OfflineLeaseNotRenewed"],
     idempotencyKey: "none",
     replayWindowSeconds: null,
     admitsExecutionName: false,
-    errorCodes: ["Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ServiceUnavailable", "Internal_SystemError", "License_ActivationInProgress", "License_NotInstalled", "License_VendorUnreachable", "License_SubscriptionInactive", "License_Revoked", "License_InvalidLease"],
+    errorCodes: ["Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ServiceUnavailable", "Internal_SystemError", "License_ActivationInProgress", "License_NotInstalled", "License_OfflineLeaseNotRenewed", "License_VendorUnreachable", "License_SubscriptionInactive", "License_Revoked", "License_InvalidLease"],
   },
   license_history_retention_read: {
     operationId: "license.history-retention.read",

@@ -278,3 +278,11 @@ export const OPERATIONS = {
 } as const satisfies Readonly<Record<string, SdkOperation>>;
 
 export const SDK_OPERATIONS: readonly SdkOperation[] = Object.values(OPERATIONS);
+
+/** What applying or deleting each resource of this service requires. AionixHub calls these operations; a client never does. */
+export const DECLARATIVE_TARGET_OPERATIONS = {
+  igniter_trigger_delete: { operationId: "igniter.trigger.delete" },
+  igniter_trigger_upsert: { operationId: "igniter.trigger.upsert" },
+  igniter_webhook_source_target_apply: { operationId: "igniter.webhook-source.target_apply" },
+  igniter_webhook_source_target_delete: { operationId: "igniter.webhook-source.target_delete" },
+} as const satisfies Record<string, Pick<SdkOperation, 'operationId' | 'commercialRequirement'>>;

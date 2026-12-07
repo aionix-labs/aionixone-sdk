@@ -19,7 +19,7 @@ AccessOrigin = TypedDict("AccessOrigin", {
 })
 
 AccessRequirement = TypedDict("AccessRequirement", {
-    "operation": Required["OperationId"],
+    "operationId": Required["OperationId"],
     "origin": Required["AccessOrigin"],
     "target": Required["AccessRequirementTarget"],
     "via": Required["AccessRequirementVia"],
@@ -53,7 +53,7 @@ AccessRequirementViaDirect = TypedDict("AccessRequirementViaDirect", {
 
 AccessRequirementViaSecondary = TypedDict("AccessRequirementViaSecondary", {
     "kind": Required["Literal[\"secondary\"]"],
-    "operation": Required["OperationId"],
+    "operationId": Required["OperationId"],
     "sameAsPrimary": Required["bool"],
 })
 
@@ -190,9 +190,6 @@ type DigestRef = str
 
 DurableInvocationCancelRequest = TypedDict("DurableInvocationCancelRequest", {
     "expectedOccurrence": Required["ExpectedOccurrence"],
-    "reason": NotRequired["None | str"],
-    "requestedAt": Required["Timestamp"],
-    "requestedBy": Required["str"],
 })
 
 DurableInvocationCancelResponse = TypedDict("DurableInvocationCancelResponse", {
@@ -306,6 +303,7 @@ type IntegratedLanguageModelProviderId = Literal["openai.responses", "anthropic.
 
 JsonSchemaViolation = TypedDict("JsonSchemaViolation", {
     "instancePath": Required["str"],
+    "properties": NotRequired["list[str]"],
     "schemaPath": Required["str"],
 })
 

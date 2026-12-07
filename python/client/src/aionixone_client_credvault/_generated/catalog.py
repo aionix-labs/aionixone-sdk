@@ -67,7 +67,7 @@ CREDVAULT_CREDENTIAL_REVEAL = OperationFacts(
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
     ),
-    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_SerializationError", "CredVault_CredentialNotFound", "CredVault_VersionNotFound", "CredVault_CredentialExpired", "CredVault_DecryptionFailed"),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_SerializationError", "CredVault_CredentialNotFound", "CredVault_CredentialMaterialMissing", "CredVault_VersionNotFound", "CredVault_CredentialExpired", "CredVault_DecryptionFailed"),
 )
 
 CREDVAULT_CREDENTIAL_VERSION_DELETE = OperationFacts(

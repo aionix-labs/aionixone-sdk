@@ -14,7 +14,7 @@ export interface ObjectstoreBucketListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the bucket's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -96,13 +96,9 @@ export type ObjectstoreObjectListResponse = OffsetPage<ObjectListEntry>;
 /** The query of `objectstore.object.list`, by wire names. */
 export interface ObjectstoreObjectListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the object key.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */
@@ -147,13 +143,9 @@ export type ObjectstoreObjectMultipartListResponse = OffsetPage<MultipartUploadR
 /** The query of `objectstore.object.multipart_list`, by wire names. */
 export interface ObjectstoreObjectMultipartListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the upload ID and object key.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */
@@ -185,13 +177,9 @@ export type ObjectstoreObjectMultipartPartListResponse = OffsetPage<MultipartPar
 /** The query of `objectstore.object.multipart_part_list`, by wire names. */
 export interface ObjectstoreObjectMultipartPartListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the part number.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */

@@ -31,6 +31,9 @@ def error_details(error: AionixCallError | ServiceError, code: Literal["AionixFn
 def error_details(error: AionixCallError | ServiceError, code: Literal["AionixFn_InputSchemaViolation"]) -> _types_core.JsonSchemaViolation | None: ...
 
 @overload
+def error_details(error: AionixCallError | ServiceError, code: Literal["AionixFn_ProcessExited"]) -> _types_aionixfn.FunctionProcessExitDetails | None: ...
+
+@overload
 def error_details(error: AionixCallError | ServiceError, code: Literal["AionixFn_Timeout"]) -> _types_aionixfn.FunctionTimeoutDetails | None: ...
 
 @overload

@@ -1,0 +1,69 @@
+name: Publish packages
+run-name: Publish ${{ github.event.release.tag_name || inputs.tag }}
+
+# The private repository attaches each accepted batch to its tag's Release and
+# then publishes the Release. This workflow sends that batch, unchanged, to npm
+# and PyPI through trusted publishing, so no registry token is stored here. A
+# rerun sends only what the registries do not have yet.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag whose attached batch to publish, such as v0.3.0-beta.6
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment: registries
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Download the batch attached to the Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/batch"
+      - name: Compare the batch with this tag and with the registries
+        id: stage
+        run: |
+          python scripts/publish.py --batch "$RUNNER_TEMP/batch" --source SOURCE.json --tag "$TAG" \
+            --pending "$RUNNER_TEMP/pending"
+          if [ -n "$(ls "$RUNNER_TEMP/pending/python")" ]; then echo python=true >> "$GITHUB_OUTPUT"; fi
+      - name: Publish to npm
+        run: |
+          # Trusted publishing needs npm 11.5.1 or later.
+          npm install --global npm@11.6.2
+          dist_tag=latest
+          case "$TAG" in *-*) dist_tag=beta ;; esac
+          while read -r tarball; do
+            npm publish "$RUNNER_TEMP/pending/npm/$tarball" --access public --provenance --tag "$dist_tag"
+          done < "$RUNNER_TEMP/pending/npm-order.txt"
+      - name: Publish to PyPI
+        if: steps.stage.outputs.python == 'true'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: ${{ runner.temp }}/pending/python

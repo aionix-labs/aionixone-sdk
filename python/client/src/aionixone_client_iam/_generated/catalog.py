@@ -19,8 +19,6 @@ IAM_ACCESS_GROUP_ACCESS_GRANT_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),
@@ -88,8 +86,6 @@ IAM_ACCESS_GROUP_REFERENCE_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),
@@ -273,7 +269,6 @@ IAM_AUTHORIZATION_ACCESS_POLICY_TARGET_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="service", required=False, type_id="contracts.core.AionixService"),
@@ -485,8 +480,6 @@ IAM_SERVICE_ACCOUNT_ACCESS_GRANT_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),
@@ -530,7 +523,6 @@ IAM_SERVICE_ACCOUNT_ACCESS_KEY_LIST = OperationFacts(
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="sort", required=False, type_id="contracts.core.CollectionSort"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="offset", required=False, type_id="contracts.core.UInt32"),
@@ -640,8 +632,6 @@ IAM_SERVICE_ACCOUNT_REFERENCE_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),
@@ -754,8 +744,6 @@ IAM_USER_ACCESS_GRANT_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),
@@ -855,8 +843,6 @@ IAM_USER_CURRENT_ACCESS_GRANT_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),
@@ -998,7 +984,6 @@ IAM_USER_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="usernamePrefix", required=False, type_id="contracts.core.PathPrefix"),
@@ -1099,8 +1084,6 @@ IAM_USER_REMOVAL_BLOCKER_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),

@@ -17,7 +17,7 @@ export interface ParamstoreParamListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the parameter's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**

@@ -7,7 +7,7 @@
     },
     "packages/agent": {
       "name": "@aionixone/client-agent",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -18,7 +18,7 @@
     },
     "packages/aionixfn": {
       "name": "@aionixone/client-aionixfn",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -29,7 +29,7 @@
     },
     "packages/aionixhub": {
       "name": "@aionixone/client-aionixhub",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -40,7 +40,7 @@
     },
     "packages/client": {
       "name": "@aionixone/client",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-agent": "workspace:*",
         "@aionixone/client-aionixfn": "workspace:*",
@@ -67,14 +67,14 @@
     },
     "packages/core": {
       "name": "@aionixone/client-core",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/credvault": {
       "name": "@aionixone/client-credvault",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -85,7 +85,7 @@
     },
     "packages/iam": {
       "name": "@aionixone/client-iam",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -96,7 +96,7 @@
     },
     "packages/igniter": {
       "name": "@aionixone/client-igniter",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -107,7 +107,7 @@
     },
     "packages/license": {
       "name": "@aionixone/client-license",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -118,7 +118,7 @@
     },
     "packages/objectstore": {
       "name": "@aionixone/client-objectstore",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -129,7 +129,7 @@
     },
     "packages/observability": {
       "name": "@aionixone/client-observability",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -140,7 +140,7 @@
     },
     "packages/openact": {
       "name": "@aionixone/client-openact",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -151,7 +151,7 @@
     },
     "packages/paramstore": {
       "name": "@aionixone/client-paramstore",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -162,7 +162,7 @@
     },
     "packages/platform-identity": {
       "name": "@aionixone/client-platform-identity",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -173,7 +173,7 @@
     },
     "packages/platform-ops": {
       "name": "@aionixone/client-platform-ops",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -184,7 +184,7 @@
     },
     "packages/providerhub": {
       "name": "@aionixone/client-providerhub",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -195,7 +195,7 @@
     },
     "packages/stepflow": {
       "name": "@aionixone/client-stepflow",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",
@@ -206,14 +206,14 @@
     },
     "packages/types": {
       "name": "@aionixone/client-types",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "devDependencies": {
         "typescript": "catalog:",
       },
     },
     "packages/worker": {
       "name": "@aionixone/client-worker",
-      "version": "0.3.0-beta.5",
+      "version": "0.3.0-beta.6",
       "dependencies": {
         "@aionixone/client-core": "workspace:*",
         "@aionixone/client-types": "workspace:*",

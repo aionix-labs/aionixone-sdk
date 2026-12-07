@@ -6,7 +6,6 @@ from __future__ import annotations
 import typing as _typing
 
 if _typing.TYPE_CHECKING:
-    import builtins as _builtins
     from collections.abc import Iterator
 
     from aionixone_client_core.engine import CallEngine
@@ -217,8 +216,6 @@ class PlatformOpsAuditExportResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -231,8 +228,6 @@ class PlatformOpsAuditExportResource:
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Product_CapabilityUnavailable`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of the whole call in seconds, retries and waits included.
@@ -243,7 +238,7 @@ class PlatformOpsAuditExportResource:
         return _typing.cast("_types_core.ForwardCursorPage[_types_audit.AuditExportJobResponse]", self._engine.call(
             _catalog.PLATFORM_OPS_AUDIT_EXPORT_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor},
+            query={"limit": limit, "cursor": cursor},
             body=None,
             timeout=timeout,
         ))
@@ -251,8 +246,6 @@ class PlatformOpsAuditExportResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -262,8 +255,6 @@ class PlatformOpsAuditExportResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of each page's call in seconds, retries and waits included.
@@ -272,7 +263,7 @@ class PlatformOpsAuditExportResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, timeout=timeout)
+            _page = self.list(limit=limit, cursor=cursor, timeout=timeout)
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:

@@ -16,6 +16,7 @@ export type ExecutionCancellationSource = "cancel_request" | "executor";
 export type ExecutionCancelledDetails = { cancellationSource: ExecutionCancellationSource; };
 export type ExecutionProfileUnsupportedDetails = { runtime?: RuntimeId | null; profile?: ExecutionProfileName | null; resourceClass?: WorkerResourceClass | null; };
 export type FunctionFailureDetails = { languageErrorType: string; stack?: null | string; };
+export type FunctionProcessExitDetails = { exitCode?: null | number; signal?: null | number; };
 export type FunctionResponse = { apiVersion: "v1"; service: "aionixfn"; resourceType: "function"; metadata: ResourceMetadata; spec: FunctionSpec; trn: string; occurrence: ExpectedOccurrence; status: FunctionStatus; provider?: ProviderChip | null; createdAt: Timestamp; updatedAt: Timestamp; };
 export type FunctionStatus = { currentVersionTrn?: VersionTrn | null; currentSourceDigest?: DigestRef | null; versionCount?: bigint; };
 export type FunctionTimeoutDetails = { timeoutSeconds: bigint; };

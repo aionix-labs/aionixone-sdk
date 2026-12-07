@@ -187,7 +187,6 @@ AGENT_PROFILE_STATISTICS_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="sort", required=False, type_id="contracts.agent.AgentProfileStatisticsSort"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="offset", required=False, type_id="contracts.core.UInt32"),
@@ -795,7 +794,6 @@ AGENT_THREAD_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="sort", required=False, type_id="contracts.agent.ThreadSort"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="offset", required=False, type_id="contracts.core.UInt32"),
@@ -1073,7 +1071,6 @@ AGENT_THREAD_USAGE_LIST = OperationFacts(
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="sort", required=False, type_id="contracts.agent.ThreadUsageSort"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="offset", required=False, type_id="contracts.core.UInt32"),

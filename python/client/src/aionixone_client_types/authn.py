@@ -55,13 +55,13 @@ CompletePasswordResetRequest = TypedDict("CompletePasswordResetRequest", {
 
 CredentialIssuanceAuthorizationHeader = TypedDict("CredentialIssuanceAuthorizationHeader", {
     "credential": Required["AccessCredential"],
-    "expires_at": Required["Timestamp"],
+    "expiresAt": Required["Timestamp"],
     "presentation": Required["Literal[\"authorization_header\"]"],
 })
 
 CredentialIssuanceBrowserCookie = TypedDict("CredentialIssuanceBrowserCookie", {
-    "csrf_secret": Required["CsrfSecret"],
-    "expires_at": Required["Timestamp"],
+    "csrfSecret": Required["CsrfSecret"],
+    "expiresAt": Required["Timestamp"],
     "presentation": Required["Literal[\"browser_cookie\"]"],
 })
 

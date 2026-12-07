@@ -116,6 +116,7 @@
           ]
         },
         "serviceAccountRef": {
+          "description": "The service account the workflow's steps call the platform as, such\nas a `task` step calling a function or an action. A workflow with a\n`task` step at any depth needs one: applying it without one is refused\nwith `Stepflow_RuntimeIdentityRequired`. Its permissions come from the\naccount's role bindings and policies, not from here.",
           "anyOf": [
             {
               "$ref": "#/$defs/contracts.authz.RuntimeServiceAccountTrn"

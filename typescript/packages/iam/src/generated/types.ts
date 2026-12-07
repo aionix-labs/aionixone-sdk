@@ -11,14 +11,6 @@ export type IamAccessGroupAccessGrantListResponse = IamAccessGrantPage;
 /** The query of `iam.access-group.access_grant_list`, by wire names. */
 export interface IamAccessGroupAccessGrantListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
-  /**
    * Page size, between one and the shared maximum.
    */
   readonly limit?: number | null;
@@ -38,7 +30,7 @@ export interface IamAccessGroupListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the resource's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -68,14 +60,6 @@ export type IamAccessGroupReferenceListResponse = IamPrincipalReferencePage;
 /** The query of `iam.access-group.reference_list`, by wire names. */
 export interface IamAccessGroupReferenceListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
-  /**
    * Page size, between one and the shared maximum.
    */
   readonly limit?: number | null;
@@ -95,7 +79,7 @@ export interface IamAccessPolicyListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the resource's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -143,13 +127,9 @@ export type IamAuthorizationAccessPolicyTargetListResponse = IamAccessPolicyTarg
 /** The query of `iam.authorization.access_policy_target_list`, by wire names. */
 export interface IamAuthorizationAccessPolicyTargetListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the operation ID.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Page size, between one and the shared maximum.
    */
@@ -185,7 +165,7 @@ export interface IamIdentityProviderListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the resource's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -225,7 +205,7 @@ export interface IamRoleBindingListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the resource's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -261,14 +241,6 @@ export type IamServiceAccountAccessGrantListResponse = IamAccessGrantPage;
 /** The query of `iam.service-account.access_grant_list`, by wire names. */
 export interface IamServiceAccountAccessGrantListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
-  /**
    * Page size, between one and the shared maximum.
    */
   readonly limit?: number | null;
@@ -287,13 +259,9 @@ export type IamServiceAccountAccessKeyListResponse = OffsetPage<IamServiceAccoun
 /** The query of `iam.service-account.access_key_list`, by wire names. */
 export interface IamServiceAccountAccessKeyListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the access key name.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */
@@ -324,7 +292,7 @@ export interface IamServiceAccountListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the resource's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -353,14 +321,6 @@ export type IamServiceAccountReferenceListResponse = IamPrincipalReferencePage;
 
 /** The query of `iam.service-account.reference_list`, by wire names. */
 export interface IamServiceAccountReferenceListQuery {
-  /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Page size, between one and the shared maximum.
    */
@@ -392,14 +352,6 @@ export type IamUserAccessGrantListResponse = IamAccessGrantPage;
 /** The query of `iam.user.access_grant_list`, by wire names. */
 export interface IamUserAccessGrantListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
-  /**
    * Page size, between one and the shared maximum.
    */
   readonly limit?: number | null;
@@ -426,14 +378,6 @@ export type IamUserCurrentAccessGrantListResponse = IamAccessGrantPage;
 
 /** The query of `iam.user.current_access_grant_list`, by wire names. */
 export interface IamUserCurrentAccessGrantListQuery {
-  /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Page size, between one and the shared maximum.
    */
@@ -468,13 +412,9 @@ export type IamUserListResponse = IamUserDirectoryPage;
 /** The query of `iam.user.list`, by wire names. */
 export interface IamUserListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the user ID.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Page size, between one and the shared maximum.
    */
@@ -510,14 +450,6 @@ export type IamUserRemovalBlockerListResponse = IamPrincipalReferencePage;
 
 /** The query of `iam.user.removal_blocker_list`, by wire names. */
 export interface IamUserRemovalBlockerListQuery {
-  /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Page size, between one and the shared maximum.
    */

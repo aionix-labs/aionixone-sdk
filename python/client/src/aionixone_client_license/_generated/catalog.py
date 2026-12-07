@@ -67,12 +67,12 @@ LICENSE_ENTITLEMENT_RENEW = OperationFacts(
     response_body_encoding="standard_envelope",
     success_http_status=200,
     safe_replay=False,
-    rejections=("License_ActivationInProgress", "License_NotInstalled"),
+    rejections=("License_ActivationInProgress", "License_NotInstalled", "License_OfflineLeaseNotRenewed"),
     idempotency_key="none",
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(),
-    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ServiceUnavailable", "Internal_SystemError", "License_ActivationInProgress", "License_NotInstalled", "License_VendorUnreachable", "License_SubscriptionInactive", "License_Revoked", "License_InvalidLease"),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ServiceUnavailable", "Internal_SystemError", "License_ActivationInProgress", "License_NotInstalled", "License_OfflineLeaseNotRenewed", "License_VendorUnreachable", "License_SubscriptionInactive", "License_Revoked", "License_InvalidLease"),
 )
 
 LICENSE_HISTORY_RETENTION_READ = OperationFacts(

@@ -101,7 +101,7 @@ class OpenactActionResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the action's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -138,7 +138,7 @@ class OpenactActionResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the action's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -487,7 +487,7 @@ class OpenactConnectionResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the connection's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -524,7 +524,7 @@ class OpenactConnectionResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the connection's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -752,7 +752,6 @@ class OpenactExecutionResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -771,8 +770,7 @@ class OpenactExecutionResource:
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the execution ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -789,7 +787,7 @@ class OpenactExecutionResource:
         return _typing.cast("_types_core.OffsetPage[_types_openact.ExecutionSummary]", self._engine.call(
             _catalog.OPENACT_EXECUTION_LIST,
             path={},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset, "targetTrn": target_trn, "workloadKind": workload_kind, "status": status, "since": since, "until": until},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset, "targetTrn": target_trn, "workloadKind": workload_kind, "status": status, "since": since, "until": until},
             body=None,
             timeout=timeout,
         ))
@@ -798,7 +796,6 @@ class OpenactExecutionResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -814,8 +811,7 @@ class OpenactExecutionResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the execution ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -830,7 +826,7 @@ class OpenactExecutionResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, sort=sort, limit=limit, offset=offset, target_trn=target_trn, workload_kind=workload_kind, status=status, since=since, until=until, timeout=timeout)
+            _page = self.list(search=search, sort=sort, limit=limit, offset=offset, target_trn=target_trn, workload_kind=workload_kind, status=status, since=since, until=until, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -898,7 +894,7 @@ class OpenactMcpSourceResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the MCP source's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -933,7 +929,7 @@ class OpenactMcpSourceResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the MCP source's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1064,7 +1060,6 @@ class OpenactMcpToolResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -1074,14 +1069,13 @@ class OpenactMcpToolResource:
     ) -> _types_core.OffsetPage[_types_openact.McpToolListItem]:
         """List OpenAct MCP tools
 
-        List materialized OpenAct MCP tools, optionally filtered by provider, source, or materialization state.
+        List materialized OpenAct MCP tools.
 
         Replay: has no effect; retried after an attempt with an unknown result.
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the tool TRN and description.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1095,7 +1089,7 @@ class OpenactMcpToolResource:
         return _typing.cast("_types_core.OffsetPage[_types_openact.McpToolListItem]", self._engine.call(
             _catalog.OPENACT_MCP_TOOL_LIST,
             path={},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset, "sourceTrn": source_trn, "materializationState": materialization_state},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset, "sourceTrn": source_trn, "materializationState": materialization_state},
             body=None,
             timeout=timeout,
         ))
@@ -1104,7 +1098,6 @@ class OpenactMcpToolResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -1117,8 +1110,7 @@ class OpenactMcpToolResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the tool TRN and description.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1130,7 +1122,7 @@ class OpenactMcpToolResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, sort=sort, limit=limit, offset=offset, source_trn=source_trn, materialization_state=materialization_state, timeout=timeout)
+            _page = self.list(search=search, sort=sort, limit=limit, offset=offset, source_trn=source_trn, materialization_state=materialization_state, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return

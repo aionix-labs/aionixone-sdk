@@ -102,7 +102,7 @@ export class WorkerFleetResource {
   /**
    * Read the authoritative Worker fleet
    *
-   * Read the authoritative current Worker fleet projection
+   * Read the Workers currently registered with the instance
    *
    * Replay: has no effect; retried after an attempt with an unknown result.
    * Declared errors: `Internal_ValidationFailed`, `Worker_CanonicalSchemaUnsupported`, `Worker_PoolDigestMismatch`, `Internal_PermissionDenied`, `Worker_PoolBindingNotGranted`, `Internal_NotFound`, `Internal_Conflict`, `Worker_PoolDigestCollision`, `Worker_Fenced`, `Internal_ServiceUnavailable`, `Internal_DatabaseError`, `Internal_InvalidState`, `Internal_SerializationError`.

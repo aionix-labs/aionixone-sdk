@@ -390,7 +390,6 @@ class StepflowExecutionResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         sort: _types_stepflow.ExecutionSort | None = None,
@@ -411,8 +410,7 @@ class StepflowExecutionResource:
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Stepflow_DefinitionNotFound`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the execution ID.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             sort: Ordering; omitted means the collection's default order. A cursor
@@ -432,7 +430,7 @@ class StepflowExecutionResource:
         return _typing.cast("_types_core.CountedCursorPage[_types_stepflow.ExecutionSummary]", self._engine.call(
             _catalog.STEPFLOW_EXECUTION_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor, "sort": sort, "workflowTrn": workflow_trn, "executionId": execution_id, "status": status, "startTimeAfter": start_time_after, "startTimeBefore": start_time_before, "endTimeAfter": end_time_after, "endTimeBefore": end_time_before},
+            query={"search": search, "limit": limit, "cursor": cursor, "sort": sort, "workflowTrn": workflow_trn, "executionId": execution_id, "status": status, "startTimeAfter": start_time_after, "startTimeBefore": start_time_before, "endTimeAfter": end_time_after, "endTimeBefore": end_time_before},
             body=None,
             timeout=timeout,
         ))
@@ -441,7 +439,6 @@ class StepflowExecutionResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         sort: _types_stepflow.ExecutionSort | None = None,
@@ -459,8 +456,7 @@ class StepflowExecutionResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the execution ID.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             sort: Ordering; omitted means the collection's default order. A cursor
@@ -478,7 +474,7 @@ class StepflowExecutionResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, sort=sort, workflow_trn=workflow_trn, execution_id=execution_id, status=status, start_time_after=start_time_after, start_time_before=start_time_before, end_time_after=end_time_after, end_time_before=end_time_before, timeout=timeout)
+            _page = self.list(search=search, limit=limit, cursor=cursor, sort=sort, workflow_trn=workflow_trn, execution_id=execution_id, status=status, start_time_after=start_time_after, start_time_before=start_time_before, end_time_after=end_time_after, end_time_before=end_time_before, timeout=timeout)
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -793,7 +789,7 @@ class StepflowWorkflowResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the workflow's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -828,7 +824,7 @@ class StepflowWorkflowResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the workflow's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -920,7 +916,7 @@ class StepflowWorkflowResource:
 
         Start a new execution for one Stepflow workflow TRN using the provided frozen input payload.
 
-        Replay: the idempotency key replays the accepted execution for 604800 seconds. An attempt answered with `Stepflow_DefinitionNotFound` was not admitted.
+        Replay: the idempotency key replays the accepted execution for 604800 seconds. An attempt answered with `Stepflow_DefinitionNotFound`, `Stepflow_ExecutionModeMismatch`, `Stepflow_InputSchemaViolation`, `Stepflow_RuntimeIdentityRequired` was not admitted.
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Stepflow_DefinitionNotFound`, `Stepflow_VersionNotFound`, `Stepflow_ExecutionModeMismatch`, `Stepflow_InputSchemaViolation`, `Stepflow_RuntimeIdentityRequired`, `Stepflow_InvalidDefinition`, `Execution_PayloadLimitExceeded`, `Internal_IdempotencyKeyReused`, `Internal_Conflict`, `Stepflow_AdmissionOutcomeUnknown`.
 
         Args:
@@ -950,7 +946,6 @@ class StepflowWorkflowResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_stepflow.WorkflowStatisticsSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -966,8 +961,7 @@ class StepflowWorkflowResource:
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Stepflow_StatisticsWindowRejected`, `Stepflow_QueryDeadlineExceeded`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the workflow name.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -982,7 +976,7 @@ class StepflowWorkflowResource:
         return _typing.cast("_types_core.OffsetPage[_types_stepflow.WorkflowStatisticsRow]", self._engine.call(
             _catalog.STEPFLOW_WORKFLOW_STATISTICS_LIST,
             path={},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset, "window": window, "end": end},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset, "window": window, "end": end},
             body=None,
             timeout=timeout,
         ))
@@ -991,7 +985,6 @@ class StepflowWorkflowResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_stepflow.WorkflowStatisticsSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -1004,8 +997,7 @@ class StepflowWorkflowResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the workflow name.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1018,7 +1010,7 @@ class StepflowWorkflowResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.statistics_list(search=search, tag=tag, sort=sort, limit=limit, offset=offset, window=window, end=end, timeout=timeout)
+            _page = self.statistics_list(search=search, sort=sort, limit=limit, offset=offset, window=window, end=end, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -1068,7 +1060,7 @@ class StepflowWorkflowResource:
     ) -> _types_core.OffsetPage[_types_declarative.VersionSummary]:
         """List workflow versions
 
-        List immutable DB-native workflow versions
+        List the immutable versions of a workflow
 
         List the immutable versions of one Workflow.
 
@@ -1134,7 +1126,7 @@ class StepflowWorkflowResource:
     ) -> _types_stepflow.WorkflowVersionResponse:
         """Read workflow version
 
-        Get an immutable DB-native workflow version
+        Read one immutable version of a workflow
 
         Read the version a `:v<n>` qualifier names; the Workflow's `currentVersionTrn` names the current one.
 

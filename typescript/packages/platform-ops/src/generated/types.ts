@@ -2,7 +2,7 @@
 
 import type { BinaryResponse } from '@aionixone/client-core';
 import type { AuditEventDetail, AuditEventPayload, AuditEventSummary, AuditExportArtifact, AuditExportJobResponse, AuditIntegrityBounds, AuditIntegrityVerifyResponse } from "@aionixone/client-types/audit";
-import type { BasicErrorSummaryResponse, ErrorSummaryResponse, ForwardCursorPage, MetricSummaryResponse, ObservabilityControlHealthResponse, ObservabilityPurgeResult, SearchTerm, TagSelector, TopErrorCodesResponse } from "@aionixone/client-types/core";
+import type { BasicErrorSummaryResponse, ErrorSummaryResponse, ForwardCursorPage, MetricSummaryResponse, ObservabilityControlHealthResponse, ObservabilityPurgeResult, TopErrorCodesResponse } from "@aionixone/client-types/core";
 import type { EventTimelineQueryResponse, LogQueryResponse, TraceQueryResponse, TraceSpanQueryResponse } from "@aionixone/client-types/observability";
 import type { ProductCapabilitiesResponse } from "@aionixone/client-types/product";
 
@@ -20,14 +20,6 @@ export type PlatformOpsAuditExportListResponse = ForwardCursorPage<AuditExportJo
 
 /** The query of `platform-ops.audit-export.list`, by wire names. */
 export interface PlatformOpsAuditExportListQuery {
-  /**
-   * Case-insensitive literal substring matched against name and description.
-   */
-  readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Page size, between one and the shared maximum.
    */

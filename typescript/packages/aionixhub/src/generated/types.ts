@@ -17,7 +17,7 @@ export interface AionixhubPackageListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the package's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -88,13 +88,9 @@ export type AionixhubPackagePlanListResponse = OffsetPage<AionixHubPlanListItem>
 /** The query of `aionixhub.package.plan_list`, by wire names. */
 export interface AionixhubPackagePlanListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the plan ID.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */
@@ -124,13 +120,9 @@ export type AionixhubReleaseListResponse = OffsetPage<AionixHubReleaseListItem>;
 /** The query of `aionixhub.release.list`, by wire names. */
 export interface AionixhubReleaseListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the release version.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */
@@ -175,13 +167,9 @@ export type AionixhubResourceOperationEventListResponse = OffsetPage<AionixHubOp
 /** The query of `aionixhub.resource.operation_event_list`, by wire names. */
 export interface AionixhubResourceOperationEventListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the event ID.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */
@@ -202,13 +190,9 @@ export type AionixhubResourceOperationListResponse = OffsetPage<AionixHubOperati
 /** The query of `aionixhub.resource.operation_list`, by wire names. */
 export interface AionixhubResourceOperationListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the operation ID.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */

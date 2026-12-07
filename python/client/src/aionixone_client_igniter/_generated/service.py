@@ -76,7 +76,6 @@ class IgniterDeliveryResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_igniter.DeliverySort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -97,8 +96,7 @@ class IgniterDeliveryResource:
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Igniter_TriggerNotFound`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the delivery ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -118,7 +116,7 @@ class IgniterDeliveryResource:
         return _typing.cast("_types_core.OffsetPage[_types_igniter.DeliveryView]", self._engine.call(
             _catalog.IGNITER_DELIVERY_LIST,
             path={},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset, "triggerTrn": trigger_trn, "source": source, "status": status, "operationId": operation_id, "resourceRef": resource_ref, "admittedAfter": admitted_after, "admittedBefore": admitted_before},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset, "triggerTrn": trigger_trn, "source": source, "status": status, "operationId": operation_id, "resourceRef": resource_ref, "admittedAfter": admitted_after, "admittedBefore": admitted_before},
             body=None,
             timeout=timeout,
         ))
@@ -127,7 +125,6 @@ class IgniterDeliveryResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_igniter.DeliverySort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -145,8 +142,7 @@ class IgniterDeliveryResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the delivery ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -164,7 +160,7 @@ class IgniterDeliveryResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, sort=sort, limit=limit, offset=offset, trigger_trn=trigger_trn, source=source, status=status, operation_id=operation_id, resource_ref=resource_ref, admitted_after=admitted_after, admitted_before=admitted_before, timeout=timeout)
+            _page = self.list(search=search, sort=sort, limit=limit, offset=offset, trigger_trn=trigger_trn, source=source, status=status, operation_id=operation_id, resource_ref=resource_ref, admitted_after=admitted_after, admitted_before=admitted_before, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -467,7 +463,7 @@ class IgniterTriggerResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the trigger's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -506,7 +502,7 @@ class IgniterTriggerResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the trigger's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -680,7 +676,7 @@ class IgniterWebhookSourceResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the webhook source's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -715,7 +711,7 @@ class IgniterWebhookSourceResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the webhook source's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.

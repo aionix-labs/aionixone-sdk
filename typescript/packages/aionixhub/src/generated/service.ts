@@ -30,11 +30,11 @@ export class AionixhubPackageResource {
   }
 
   /**
-   * Create AionixHub package intent
+   * Create AionixHub package
    *
    * Create package
    *
-   * Create the declarative package intent that later drives deployment planning, release creation, and operations
+   * Save a package manifest so that deployments can be planned from it
    *
    * Replay: not declared; an attempt with an unknown result is not retried.
    * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `AionixHub_InvalidDescriptor`, `AionixHub_PackageAlreadyExists`, `Internal_Conflict`.
@@ -51,9 +51,9 @@ export class AionixhubPackageResource {
   /**
    * List AionixHub packages
    *
-   * Read AionixHub resources
+   * List the packages in the tenant
    *
-   * List package intent resources with optional search and pagination
+   * List the saved packages, with optional search and pagination
    *
    * Replay: has no effect; retried after an attempt with an unknown result.
    * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`.
@@ -137,7 +137,7 @@ export class AionixhubPackageResource {
   /**
    * Read AionixHub package operation
    *
-   * Read AionixHub resources
+   * Read one operation of a package
    *
    * Read one operation execution record by package TRN and operation_id
    *
@@ -286,9 +286,9 @@ export class AionixhubPackageResource {
   /**
    * Read AionixHub package
    *
-   * Read AionixHub resources
+   * Read one package and its manifest
    *
-   * Read the current package intent resource
+   * Read one saved package and its manifest
    *
    * Replay: has no effect; retried after an attempt with an unknown result.
    * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `AionixHub_PackageNotFound`.
@@ -302,11 +302,11 @@ export class AionixhubPackageResource {
   }
 
   /**
-   * Update AionixHub package intent
+   * Update AionixHub package
    *
    * Update package
    *
-   * Update the declarative package intent that later drives deployment planning, release creation, and operations
+   * Replace a saved package manifest; the next planned deployment uses it
    *
    * Replay: not idempotent; an attempt answered with `AionixHub_InvalidDescriptor`, `AionixHub_PackageNotFound` did not run.
    * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `AionixHub_InvalidDescriptor`, `AionixHub_PackageNotFound`, `Internal_Conflict`.
@@ -333,7 +333,7 @@ export class AionixhubReleaseResource {
   /**
    * List AionixHub releases
    *
-   * Read AionixHub resources
+   * List the immutable releases of a package
    *
    * List immutable releases for one AionixHub package with pagination
    *
@@ -371,7 +371,7 @@ export class AionixhubReleaseResource {
   /**
    * Read AionixHub release
    *
-   * Read AionixHub resources
+   * Read one immutable release of a package
    *
    * Read one immutable release snapshot by package TRN and release version
    *
@@ -557,7 +557,7 @@ export class AionixhubResourceResource {
   /**
    * List AionixHub resource operations
    *
-   * Read AionixHub resources
+   * List the operations of one resource deployed on its own
    *
    * List operation execution records for one standalone AionixHub-managed resource
    *
@@ -595,7 +595,7 @@ export class AionixhubResourceResource {
   /**
    * Read AionixHub resource operation
    *
-   * Read AionixHub resources
+   * Read one operation of a resource deployed on its own
    *
    * Read one standalone resource operation execution record
    *
@@ -630,7 +630,7 @@ export class AionixhubResourceResource {
   /**
    * Read a resource's package management
    *
-   * Read AionixHub resources
+   * Read the package that manages one resource
    *
    * Read the package that manages one resource, whether it has confirmed creating it, and the declaration that last wrote it
    *

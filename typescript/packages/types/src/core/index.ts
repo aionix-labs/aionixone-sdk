@@ -6,10 +6,10 @@ import type { BasicObservabilityCapability, MetricScope, MetricSummaryDataStatus
 import type { PoolKey } from "../worker/index.js";
 
 export type AccessOrigin = { field: string; step?: null | string; path?: null | string; };
-export type AccessRequirement = { operation: OperationId; target: AccessRequirementTarget; origin: AccessOrigin; via: AccessRequirementVia; };
+export type AccessRequirement = { operationId: OperationId; target: AccessRequirementTarget; origin: AccessOrigin; via: AccessRequirementVia; };
 export type AccessRequirementSet = { suggestedSubject: ResourceTrn; suggestedPolicy: ResourceTrn; requirements: Array<AccessRequirement>; };
 export type AccessRequirementTarget = { trn: ResourceTrn; kind: "exact"; } | { expression?: null | string; kind: "dynamic"; } | { kind: "operationScoped"; };
-export type AccessRequirementVia = { kind: "direct"; } | { operation: OperationId; sameAsPrimary: boolean; kind: "secondary"; };
+export type AccessRequirementVia = { kind: "direct"; } | { operationId: OperationId; sameAsPrimary: boolean; kind: "secondary"; };
 export type AgentRuntimeEvent = { type: "created"; } | { type: "models_etag"; payload: string; };
 export type AgentStreamEvent = { type: "model"; payload: LanguageModelStreamPart; } | { type: "runtime"; payload: AgentRuntimeEvent; };
 export type AiFileData = { data: string; type: "data"; } | { url: string; type: "url"; } | { reference: ProviderReference; type: "reference"; } | { text: string; type: "text"; };
@@ -32,7 +32,7 @@ export type ContentRef = { uri: string; digest: string; byteLength: bigint; medi
 export type CountedCursorPage<T> = { items: Array<T>; nextCursor?: null | string; hasMore: boolean; totalCount: CappedCount; };
 export type DeploymentId = string;
 export type DigestRef = string;
-export type DurableInvocationCancelRequest = { expectedOccurrence: ExpectedOccurrence; requestedBy: string; reason?: null | string; requestedAt: Timestamp; };
+export type DurableInvocationCancelRequest = { expectedOccurrence: ExpectedOccurrence; };
 export type DurableInvocationCancelResponse = { execution: ExactResourceOccurrence; status: DurableInvocationStatus; cancelRequested: boolean; alreadyTerminal: boolean; updatedAt: Timestamp; };
 export type DurableInvocationCreateResponse = { handle: DurableInvocationHandle; snapshot?: DurableInvocationStatusSnapshot | null; };
 export type DurableInvocationHandle = { execution: ExactResourceOccurrence; targetTrn: string; operation: string; createdAt: Timestamp; };
@@ -60,7 +60,7 @@ export type IamTenantSummary = { tenantId: TenantId; displayName: IamTenantDispl
 export type IdempotencyKey = string;
 export type ImageAttachmentLimits = { maxSourceBytes: number; maxDimensionPx: number; maxNormalizedBytes: number; };
 export type IntegratedLanguageModelProviderId = "openai.responses" | "anthropic.messages" | "google.generative-ai" | "deepseek.chat" | "groq.chat" | "mistral.chat" | "xai.responses";
-export type JsonSchemaViolation = { instancePath: string; schemaPath: string; };
+export type JsonSchemaViolation = { instancePath: string; schemaPath: string; properties?: Array<string>; };
 export type LanguageModelCapabilities = { toolCall: boolean; reasoning?: boolean | null; structuredOutput?: boolean | null; temperature?: boolean | null; inputModalities: Array<string>; outputModalities: Array<string>; reasoningOptions?: Array<unknown> | null; };
 export type LanguageModelCatalog = { source: LanguageModelCatalogSource; customSettingsSchema: unknown; providers: Array<LanguageModelProviderDescriptor>; };
 export type LanguageModelCatalogSource = { url: string; digest: string; };

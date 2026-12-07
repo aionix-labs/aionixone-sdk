@@ -23,7 +23,7 @@
       "$ref": "#/$defs/contracts.declarative.ResourceMetadata"
     },
     "spec": {
-      "$ref": "#/$defs/contracts.providerhub.ProviderSpec"
+      "$ref": "#/$defs/contracts.declarative.ProviderAuthoringSpec"
     }
   },
   "required": [
@@ -93,16 +93,87 @@
       "type": "string",
       "x-aionix-reference": true
     },
-    "contracts.providerhub.ProviderSpec": {
-      "description": "ProviderHub provider declaration spec.",
+    "contracts.declarative.ProviderAuthoringSpec": {
+      "title": "ProviderhubProviderAuthoringSpec",
+      "description": "User-authored Provider: the managed label plus the icon's package source.\nThis is an ingress-only projection; [`ProviderSpec`] is what ProviderHub\nreceives and stores.",
       "type": "object",
       "properties": {
         "label": {
           "type": "string"
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/contracts.providerhub.ProviderIconSourceSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
+      "additionalProperties": false,
       "required": [
         "label"
+      ]
+    },
+    "contracts.providerhub.ProviderIconSourceSpec": {
+      "description": "Where an authored Provider takes its icon from: one image file in the\npackage. Preparation reads the file and delivers it as the icon\nattachment; the managed Provider never records the path.",
+      "type": "object",
+      "properties": {
+        "location": {
+          "description": "Package path of an SVG, PNG, JPEG or WebP file.",
+          "$ref": "#/$defs/contracts.declarative.PackagePath"
+        },
+        "crop": {
+          "description": "Optional square crop in source pixels of a raster source; an SVG\nsource takes none.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/contracts.providerhub.ProviderIconCrop"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "location"
+      ]
+    },
+    "contracts.declarative.PackagePath": {
+      "description": "Path relative to the package root using '/' separators; surrounding whitespace, '.', '..', empty segments, absolute paths and drive prefixes are rejected.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^[^/\\\\]+(/[^/\\\\]+)*$"
+    },
+    "contracts.providerhub.ProviderIconCrop": {
+      "description": "Optional square selected in EXIF-oriented source pixels.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "size"
       ]
     }
   }

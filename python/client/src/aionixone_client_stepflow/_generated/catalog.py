@@ -223,7 +223,6 @@ STEPFLOW_EXECUTION_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="sort", required=False, type_id="contracts.stepflow.ExecutionSort"),
@@ -473,7 +472,7 @@ STEPFLOW_WORKFLOW_START = OperationFacts(
     response_body_encoding="standard_envelope",
     success_http_status=202,
     safe_replay=True,
-    rejections=("Stepflow_DefinitionNotFound",),
+    rejections=("Stepflow_DefinitionNotFound", "Stepflow_ExecutionModeMismatch", "Stepflow_InputSchemaViolation", "Stepflow_RuntimeIdentityRequired"),
     idempotency_key="per_call",
     admits_execution_name=True,
     replay_window_seconds=604800,
@@ -499,7 +498,6 @@ STEPFLOW_WORKFLOW_STATISTICS_LIST = OperationFacts(
     replay_window_seconds=None,
     parameters=(
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="sort", required=False, type_id="contracts.stepflow.WorkflowStatisticsSort"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="offset", required=False, type_id="contracts.core.UInt32"),

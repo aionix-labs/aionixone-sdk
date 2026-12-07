@@ -6,7 +6,6 @@ from __future__ import annotations
 import typing as _typing
 
 if _typing.TYPE_CHECKING:
-    import builtins as _builtins
     from collections.abc import Iterator
 
     from aionixone_client_core.engine import CallEngine
@@ -56,8 +55,6 @@ class WorkerActivityResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         occurrence_id: _types_worker.OccurrenceId | None = None,
@@ -71,8 +68,6 @@ class WorkerActivityResource:
         Declared errors: `Internal_ValidationFailed`, `Worker_CanonicalSchemaUnsupported`, `Worker_PoolDigestMismatch`, `Internal_PermissionDenied`, `Worker_PoolBindingNotGranted`, `Internal_NotFound`, `Internal_Conflict`, `Worker_PoolDigestCollision`, `Worker_Fenced`, `Internal_ServiceUnavailable`, `Internal_DatabaseError`, `Internal_InvalidState`, `Internal_SerializationError`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             occurrence_id: Only activities of this occurrence.
@@ -86,7 +81,7 @@ class WorkerActivityResource:
         return _typing.cast("_types_worker.ObservedPage[_types_worker.ActivityView]", self._engine.call(
             _catalog.WORKER_ACTIVITY_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor, "occurrenceId": occurrence_id, "slotId": slot_id, "state": state},
+            query={"limit": limit, "cursor": cursor, "occurrenceId": occurrence_id, "slotId": slot_id, "state": state},
             body=None,
             timeout=timeout,
         ))
@@ -94,8 +89,6 @@ class WorkerActivityResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         occurrence_id: _types_worker.OccurrenceId | None = None,
@@ -108,8 +101,6 @@ class WorkerActivityResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             occurrence_id: Only activities of this occurrence.
@@ -121,7 +112,7 @@ class WorkerActivityResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, occurrence_id=occurrence_id, slot_id=slot_id, state=state, timeout=timeout)["page"]
+            _page = self.list(limit=limit, cursor=cursor, occurrence_id=occurrence_id, slot_id=slot_id, state=state, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -173,7 +164,7 @@ class WorkerFleetResource:
     ) -> _types_worker.WorkerFleetSnapshot:
         """Read the authoritative Worker fleet
 
-        Read the authoritative current Worker fleet projection
+        Read the Workers currently registered with the instance
 
         Replay: has no effect; retried after an attempt with an unknown result.
         Declared errors: `Internal_ValidationFailed`, `Worker_CanonicalSchemaUnsupported`, `Worker_PoolDigestMismatch`, `Internal_PermissionDenied`, `Worker_PoolBindingNotGranted`, `Internal_NotFound`, `Internal_Conflict`, `Worker_PoolDigestCollision`, `Worker_Fenced`, `Internal_ServiceUnavailable`, `Internal_DatabaseError`, `Internal_InvalidState`, `Internal_SerializationError`.
@@ -233,8 +224,6 @@ class WorkerIncidentResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         start_at: str | None = None,
@@ -252,8 +241,6 @@ class WorkerIncidentResource:
         Declared errors: `Internal_ValidationFailed`, `Worker_CanonicalSchemaUnsupported`, `Worker_PoolDigestMismatch`, `Internal_PermissionDenied`, `Worker_PoolBindingNotGranted`, `Internal_NotFound`, `Internal_Conflict`, `Worker_PoolDigestCollision`, `Worker_Fenced`, `Internal_ServiceUnavailable`, `Internal_DatabaseError`, `Internal_InvalidState`, `Internal_SerializationError`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             start_at: Only incidents at or after this instant.
@@ -269,7 +256,7 @@ class WorkerIncidentResource:
         return _typing.cast("_types_worker.WorkerFleetIncidentPage", self._engine.call(
             _catalog.WORKER_INCIDENT_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor, "startAt": start_at, "endAt": end_at, "componentId": component_id, "nodeId": node_id, "kind": kind},
+            query={"limit": limit, "cursor": cursor, "startAt": start_at, "endAt": end_at, "componentId": component_id, "nodeId": node_id, "kind": kind},
             body=None,
             timeout=timeout,
         ))
@@ -277,8 +264,6 @@ class WorkerIncidentResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         start_at: str | None = None,
@@ -293,8 +278,6 @@ class WorkerIncidentResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             start_at: Only incidents at or after this instant.
@@ -308,7 +291,7 @@ class WorkerIncidentResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, start_at=start_at, end_at=end_at, component_id=component_id, node_id=node_id, kind=kind, timeout=timeout)["page"]
+            _page = self.list(limit=limit, cursor=cursor, start_at=start_at, end_at=end_at, component_id=component_id, node_id=node_id, kind=kind, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -420,8 +403,6 @@ class WorkerOccurrenceResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         pool_key: _types_worker.PoolKey | None = None,
@@ -437,8 +418,6 @@ class WorkerOccurrenceResource:
         Declared errors: `Internal_ValidationFailed`, `Worker_CanonicalSchemaUnsupported`, `Worker_PoolDigestMismatch`, `Internal_PermissionDenied`, `Worker_PoolBindingNotGranted`, `Internal_NotFound`, `Internal_Conflict`, `Worker_PoolDigestCollision`, `Worker_Fenced`, `Internal_ServiceUnavailable`, `Internal_DatabaseError`, `Internal_InvalidState`, `Internal_SerializationError`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             pool_key: Only occurrences of this Pool.
@@ -454,7 +433,7 @@ class WorkerOccurrenceResource:
         return _typing.cast("_types_worker.ObservedPage[_types_worker.OccurrenceView]", self._engine.call(
             _catalog.WORKER_OCCURRENCE_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor, "poolKey": pool_key, "poolVersion": pool_version, "state": state, "ownerComponentId": owner_component_id, "staleOnly": stale_only},
+            query={"limit": limit, "cursor": cursor, "poolKey": pool_key, "poolVersion": pool_version, "state": state, "ownerComponentId": owner_component_id, "staleOnly": stale_only},
             body=None,
             timeout=timeout,
         ))
@@ -462,8 +441,6 @@ class WorkerOccurrenceResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         pool_key: _types_worker.PoolKey | None = None,
@@ -478,8 +455,6 @@ class WorkerOccurrenceResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             pool_key: Only occurrences of this Pool.
@@ -493,7 +468,7 @@ class WorkerOccurrenceResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, pool_key=pool_key, pool_version=pool_version, state=state, owner_component_id=owner_component_id, stale_only=stale_only, timeout=timeout)["page"]
+            _page = self.list(limit=limit, cursor=cursor, pool_key=pool_key, pool_version=pool_version, state=state, owner_component_id=owner_component_id, stale_only=stale_only, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -610,8 +585,6 @@ class WorkerPoolVersionResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         pool_key: _types_worker.PoolKey | None = None,
@@ -625,8 +598,6 @@ class WorkerPoolVersionResource:
         Declared errors: `Internal_ValidationFailed`, `Worker_CanonicalSchemaUnsupported`, `Worker_PoolDigestMismatch`, `Internal_PermissionDenied`, `Worker_PoolBindingNotGranted`, `Internal_NotFound`, `Internal_Conflict`, `Worker_PoolDigestCollision`, `Worker_Fenced`, `Internal_ServiceUnavailable`, `Internal_DatabaseError`, `Internal_InvalidState`, `Internal_SerializationError`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             pool_key: Only versions of this Pool.
@@ -638,7 +609,7 @@ class WorkerPoolVersionResource:
         return _typing.cast("_types_worker.ObservedPage[_types_worker.PoolVersionView]", self._engine.call(
             _catalog.WORKER_POOL_VERSION_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor, "poolKey": pool_key},
+            query={"limit": limit, "cursor": cursor, "poolKey": pool_key},
             body=None,
             timeout=timeout,
         ))
@@ -646,8 +617,6 @@ class WorkerPoolVersionResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         pool_key: _types_worker.PoolKey | None = None,
@@ -658,8 +627,6 @@ class WorkerPoolVersionResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             pool_key: Only versions of this Pool.
@@ -669,7 +636,7 @@ class WorkerPoolVersionResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, pool_key=pool_key, timeout=timeout)["page"]
+            _page = self.list(limit=limit, cursor=cursor, pool_key=pool_key, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -779,8 +746,6 @@ class WorkerSlotResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         occurrence_id: _types_worker.OccurrenceId | None = None,
@@ -794,8 +759,6 @@ class WorkerSlotResource:
         Declared errors: `Internal_ValidationFailed`, `Worker_CanonicalSchemaUnsupported`, `Worker_PoolDigestMismatch`, `Internal_PermissionDenied`, `Worker_PoolBindingNotGranted`, `Internal_NotFound`, `Internal_Conflict`, `Worker_PoolDigestCollision`, `Worker_Fenced`, `Internal_ServiceUnavailable`, `Internal_DatabaseError`, `Internal_InvalidState`, `Internal_SerializationError`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             occurrence_id: Only slots of this occurrence.
@@ -809,7 +772,7 @@ class WorkerSlotResource:
         return _typing.cast("_types_worker.ObservedPage[_types_worker.SlotView]", self._engine.call(
             _catalog.WORKER_SLOT_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor, "occurrenceId": occurrence_id, "poolKey": pool_key, "state": state},
+            query={"limit": limit, "cursor": cursor, "occurrenceId": occurrence_id, "poolKey": pool_key, "state": state},
             body=None,
             timeout=timeout,
         ))
@@ -817,8 +780,6 @@ class WorkerSlotResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         occurrence_id: _types_worker.OccurrenceId | None = None,
@@ -831,8 +792,6 @@ class WorkerSlotResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             occurrence_id: Only slots of this occurrence.
@@ -844,7 +803,7 @@ class WorkerSlotResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, occurrence_id=occurrence_id, pool_key=pool_key, state=state, timeout=timeout)["page"]
+            _page = self.list(limit=limit, cursor=cursor, occurrence_id=occurrence_id, pool_key=pool_key, state=state, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -892,8 +851,6 @@ class WorkerStaleResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         pool_key: _types_worker.PoolKey | None = None,
@@ -909,8 +866,6 @@ class WorkerStaleResource:
         Declared errors: `Internal_ValidationFailed`, `Worker_CanonicalSchemaUnsupported`, `Worker_PoolDigestMismatch`, `Internal_PermissionDenied`, `Worker_PoolBindingNotGranted`, `Internal_NotFound`, `Internal_Conflict`, `Worker_PoolDigestCollision`, `Worker_Fenced`, `Internal_ServiceUnavailable`, `Internal_DatabaseError`, `Internal_InvalidState`, `Internal_SerializationError`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             pool_key: Only occurrences of this Pool.
@@ -926,7 +881,7 @@ class WorkerStaleResource:
         return _typing.cast("_types_worker.ObservedPage[_types_worker.StaleOccurrenceView]", self._engine.call(
             _catalog.WORKER_STALE_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor, "poolKey": pool_key, "poolVersion": pool_version, "state": state, "ownerComponentId": owner_component_id, "staleOnly": stale_only},
+            query={"limit": limit, "cursor": cursor, "poolKey": pool_key, "poolVersion": pool_version, "state": state, "ownerComponentId": owner_component_id, "staleOnly": stale_only},
             body=None,
             timeout=timeout,
         ))
@@ -934,8 +889,6 @@ class WorkerStaleResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         pool_key: _types_worker.PoolKey | None = None,
@@ -950,8 +903,6 @@ class WorkerStaleResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             pool_key: Only occurrences of this Pool.
@@ -965,7 +916,7 @@ class WorkerStaleResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, pool_key=pool_key, pool_version=pool_version, state=state, owner_component_id=owner_component_id, stale_only=stale_only, timeout=timeout)["page"]
+            _page = self.list(limit=limit, cursor=cursor, pool_key=pool_key, pool_version=pool_version, state=state, owner_component_id=owner_component_id, stale_only=stale_only, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -1011,8 +962,6 @@ class WorkerTransitionResource:
     def list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         entity_kind: _types_worker.WorkerEntityKind | None = None,
@@ -1028,8 +977,6 @@ class WorkerTransitionResource:
         Declared errors: `Internal_ValidationFailed`, `Worker_CanonicalSchemaUnsupported`, `Worker_PoolDigestMismatch`, `Internal_PermissionDenied`, `Worker_PoolBindingNotGranted`, `Internal_NotFound`, `Internal_Conflict`, `Worker_PoolDigestCollision`, `Worker_Fenced`, `Internal_ServiceUnavailable`, `Internal_DatabaseError`, `Internal_InvalidState`, `Internal_SerializationError`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             entity_kind: Only transitions of this entity kind.
@@ -1043,7 +990,7 @@ class WorkerTransitionResource:
         return _typing.cast("_types_worker.ObservedPage[_types_worker.TransitionView]", self._engine.call(
             _catalog.WORKER_TRANSITION_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor, "entityKind": entity_kind, "entityId": entity_id, "operationId": operation_id},
+            query={"limit": limit, "cursor": cursor, "entityKind": entity_kind, "entityId": entity_id, "operationId": operation_id},
             body=None,
             timeout=timeout,
         ))
@@ -1051,8 +998,6 @@ class WorkerTransitionResource:
     def list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         entity_kind: _types_worker.WorkerEntityKind | None = None,
@@ -1065,8 +1010,6 @@ class WorkerTransitionResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             entity_kind: Only transitions of this entity kind.
@@ -1078,7 +1021,7 @@ class WorkerTransitionResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, entity_kind=entity_kind, entity_id=entity_id, operation_id=operation_id, timeout=timeout)["page"]
+            _page = self.list(limit=limit, cursor=cursor, entity_kind=entity_kind, entity_id=entity_id, operation_id=operation_id, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:

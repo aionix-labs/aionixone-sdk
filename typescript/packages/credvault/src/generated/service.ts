@@ -89,7 +89,7 @@ export class CredvaultCredentialResource {
    * Reveal the resolved secret material of the current credential version, or of the version a `:v<n>` qualifier names; this is a sensitive read path
    *
    * Replay: not idempotent; an attempt with an unknown result is not retried.
-   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_SerializationError`, `CredVault_CredentialNotFound`, `CredVault_VersionNotFound`, `CredVault_CredentialExpired`, `CredVault_DecryptionFailed`.
+   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_SerializationError`, `CredVault_CredentialNotFound`, `CredVault_CredentialMaterialMissing`, `CredVault_VersionNotFound`, `CredVault_CredentialExpired`, `CredVault_DecryptionFailed`.
    *
    * @param trn CredVault TRN in the route path, for example trn:credvault:tenant:test0001:credential/smoke/api-key
    * @param options Call options.

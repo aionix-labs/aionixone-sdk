@@ -49,11 +49,11 @@ class AionixhubPackageResource:
         *,
         timeout: float | None = None,
     ) -> _types_aionixhub.AionixHubPackageWriteResponse:
-        """Create AionixHub package intent
+        """Create AionixHub package
 
         Create package
 
-        Create the declarative package intent that later drives deployment planning, release creation, and operations
+        Save a package manifest so that deployments can be planned from it
 
         Replay: not declared; an attempt with an unknown result is not retried.
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `AionixHub_InvalidDescriptor`, `AionixHub_PackageAlreadyExists`, `Internal_Conflict`.
@@ -87,16 +87,16 @@ class AionixhubPackageResource:
     ) -> _types_core.OffsetPage[_types_aionixhub.AionixHubPackageResponse]:
         """List AionixHub packages
 
-        Read AionixHub resources
+        List the packages in the tenant
 
-        List package intent resources with optional search and pagination
+        List the saved packages, with optional search and pagination
 
         Replay: has no effect; retried after an attempt with an unknown result.
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`.
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the package's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -129,7 +129,7 @@ class AionixhubPackageResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the package's tags; every selector must match.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -260,7 +260,7 @@ class AionixhubPackageResource:
     ) -> _types_aionixhub.AionixHubDeploymentExecutionResponse:
         """Read AionixHub package operation
 
-        Read AionixHub resources
+        Read one operation of a package
 
         Read one operation execution record by package TRN and operation_id
 
@@ -435,7 +435,6 @@ class AionixhubPackageResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -452,8 +451,7 @@ class AionixhubPackageResource:
 
         Args:
             trn: AionixHub package TRN whose deployments will be listed
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the plan ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -465,7 +463,7 @@ class AionixhubPackageResource:
         return _typing.cast("_types_core.OffsetPage[_types_aionixhub.AionixHubPlanListItem]", self._engine.call(
             _catalog.AIONIXHUB_PACKAGE_PLAN_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -477,7 +475,6 @@ class AionixhubPackageResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -489,8 +486,7 @@ class AionixhubPackageResource:
 
         Args:
             trn: AionixHub package TRN whose deployments will be listed
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the plan ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -500,7 +496,7 @@ class AionixhubPackageResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.plan_list(trn, search=search, tag=tag, sort=sort, limit=limit, offset=offset, timeout=timeout)
+            _page = self.plan_list(trn, search=search, sort=sort, limit=limit, offset=offset, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -549,9 +545,9 @@ class AionixhubPackageResource:
     ) -> _types_aionixhub.AionixHubPackageResponse:
         """Read AionixHub package
 
-        Read AionixHub resources
+        Read one package and its manifest
 
-        Read the current package intent resource
+        Read one saved package and its manifest
 
         Replay: has no effect; retried after an attempt with an unknown result.
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `AionixHub_PackageNotFound`.
@@ -580,11 +576,11 @@ class AionixhubPackageResource:
         *,
         timeout: float | None = None,
     ) -> _types_aionixhub.AionixHubPackageWriteResponse:
-        """Update AionixHub package intent
+        """Update AionixHub package
 
         Update package
 
-        Update the declarative package intent that later drives deployment planning, release creation, and operations
+        Replace a saved package manifest; the next planned deployment uses it
 
         Replay: not idempotent; an attempt answered with `AionixHub_InvalidDescriptor`, `AionixHub_PackageNotFound` did not run.
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `AionixHub_InvalidDescriptor`, `AionixHub_PackageNotFound`, `Internal_Conflict`.
@@ -622,7 +618,6 @@ class AionixhubReleaseResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -630,7 +625,7 @@ class AionixhubReleaseResource:
     ) -> _types_core.OffsetPage[_types_aionixhub.AionixHubReleaseListItem]:
         """List AionixHub releases
 
-        Read AionixHub resources
+        List the immutable releases of a package
 
         List immutable releases for one AionixHub package with pagination
 
@@ -639,8 +634,7 @@ class AionixhubReleaseResource:
 
         Args:
             trn: AionixHub package TRN whose immutable releases will be listed
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the release version.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -652,7 +646,7 @@ class AionixhubReleaseResource:
         return _typing.cast("_types_core.OffsetPage[_types_aionixhub.AionixHubReleaseListItem]", self._engine.call(
             _catalog.AIONIXHUB_RELEASE_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -664,7 +658,6 @@ class AionixhubReleaseResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -676,8 +669,7 @@ class AionixhubReleaseResource:
 
         Args:
             trn: AionixHub package TRN whose immutable releases will be listed
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the release version.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -687,7 +679,7 @@ class AionixhubReleaseResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(trn, search=search, tag=tag, sort=sort, limit=limit, offset=offset, timeout=timeout)
+            _page = self.list(trn, search=search, sort=sort, limit=limit, offset=offset, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -703,7 +695,7 @@ class AionixhubReleaseResource:
     ) -> _types_aionixhub.AionixHubReleaseResponse:
         """Read AionixHub release
 
-        Read AionixHub resources
+        Read one immutable release of a package
 
         Read one immutable release snapshot by package TRN and release version
 
@@ -979,7 +971,6 @@ class AionixhubResourceResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: list[_types_core.TagSelector] | None = None,
         sort: _types_aionixhub.AionixHubOperationEventSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -993,8 +984,7 @@ class AionixhubResourceResource:
         Args:
             trn: Canonical owner TRN of the operation execution record
             operation_id: Operation execution identifier whose immutable events will be listed
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the event ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1006,7 +996,7 @@ class AionixhubResourceResource:
         return _typing.cast("_types_core.OffsetPage[_types_aionixhub.AionixHubOperationTimelineEvent]", self._engine.call(
             _catalog.AIONIXHUB_RESOURCE_OPERATION_EVENT_LIST,
             path={"trn": trn, "operation_id": operation_id},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -1019,7 +1009,6 @@ class AionixhubResourceResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: list[_types_core.TagSelector] | None = None,
         sort: _types_aionixhub.AionixHubOperationEventSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -1032,8 +1021,7 @@ class AionixhubResourceResource:
         Args:
             trn: Canonical owner TRN of the operation execution record
             operation_id: Operation execution identifier whose immutable events will be listed
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the event ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1043,7 +1031,7 @@ class AionixhubResourceResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.operation_event_list(trn, operation_id, search=search, tag=tag, sort=sort, limit=limit, offset=offset, timeout=timeout)
+            _page = self.operation_event_list(trn, operation_id, search=search, sort=sort, limit=limit, offset=offset, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -1055,7 +1043,6 @@ class AionixhubResourceResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -1066,7 +1053,7 @@ class AionixhubResourceResource:
     ) -> _types_core.OffsetPage[_types_aionixhub.AionixHubOperationListItem]:
         """List AionixHub resource operations
 
-        Read AionixHub resources
+        List the operations of one resource deployed on its own
 
         List operation execution records for one standalone AionixHub-managed resource
 
@@ -1075,8 +1062,7 @@ class AionixhubResourceResource:
 
         Args:
             trn: Canonical owner TRN whose operation executions will be listed
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the operation ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1091,7 +1077,7 @@ class AionixhubResourceResource:
         return _typing.cast("_types_core.OffsetPage[_types_aionixhub.AionixHubOperationListItem]", self._engine.call(
             _catalog.AIONIXHUB_RESOURCE_OPERATION_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset, "status": status, "action": action, "idempotencyKey": idempotency_key},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset, "status": status, "action": action, "idempotencyKey": idempotency_key},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -1103,7 +1089,6 @@ class AionixhubResourceResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -1118,8 +1103,7 @@ class AionixhubResourceResource:
 
         Args:
             trn: Canonical owner TRN whose operation executions will be listed
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the operation ID.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1132,7 +1116,7 @@ class AionixhubResourceResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.operation_list(trn, search=search, tag=tag, sort=sort, limit=limit, offset=offset, status=status, action=action, idempotency_key=idempotency_key, timeout=timeout)
+            _page = self.operation_list(trn, search=search, sort=sort, limit=limit, offset=offset, status=status, action=action, idempotency_key=idempotency_key, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -1148,7 +1132,7 @@ class AionixhubResourceResource:
     ) -> _types_aionixhub.AionixHubOperationDetailResponse:
         """Read AionixHub resource operation
 
-        Read AionixHub resources
+        Read one operation of a resource deployed on its own
 
         Read one standalone resource operation execution record
 
@@ -1215,7 +1199,7 @@ class AionixhubResourceResource:
     ) -> _types_aionixhub.AionixHubResourcePackageManagementResponse:
         """Read a resource's package management
 
-        Read AionixHub resources
+        Read the package that manages one resource
 
         Read the package that manages one resource, whether it has confirmed creating it, and the declaration that last wrote it
 

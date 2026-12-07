@@ -153,7 +153,7 @@ ReconcileItemOutcomeCandidate = TypedDict("ReconcileItemOutcomeCandidate", {
 
 ReconcileItemOutcomeTransitioned = TypedDict("ReconcileItemOutcomeTransitioned", {
     "outcome": Required["Literal[\"transitioned\"]"],
-    "transition_id": Required["TransitionId"],
+    "transitionId": Required["TransitionId"],
 })
 
 ReconcileItemOutcomeStillLive = TypedDict("ReconcileItemOutcomeStillLive", {

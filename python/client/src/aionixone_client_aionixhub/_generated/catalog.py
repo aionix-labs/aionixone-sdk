@@ -234,7 +234,6 @@ AIONIXHUB_PACKAGE_PLAN_LIST = OperationFacts(
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="sort", required=False, type_id="contracts.core.CollectionSort"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="offset", required=False, type_id="contracts.core.UInt32"),
@@ -320,7 +319,6 @@ AIONIXHUB_RELEASE_LIST = OperationFacts(
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="sort", required=False, type_id="contracts.core.CollectionSort"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="offset", required=False, type_id="contracts.core.UInt32"),
@@ -510,7 +508,6 @@ AIONIXHUB_RESOURCE_OPERATION_EVENT_LIST = OperationFacts(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
         ParameterFacts(location="path", wire_name="operation_id", required=True, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="sort", required=False, type_id="contracts.aionixhub.AionixHubOperationEventSort"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="offset", required=False, type_id="contracts.core.UInt32"),
@@ -535,7 +532,6 @@ AIONIXHUB_RESOURCE_OPERATION_LIST = OperationFacts(
     parameters=(
         ParameterFacts(location="path", wire_name="trn", required=True, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="sort", required=False, type_id="contracts.core.CollectionSort"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="offset", required=False, type_id="contracts.core.UInt32"),

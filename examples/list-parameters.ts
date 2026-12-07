@@ -11,7 +11,7 @@ const client = new AionixOne({
   credentials: {
     kind: 'apiKey',
     tenant: required('AIONIX_TENANT'),
-    apiKey: required('AIONIX_API_KEY'),
+    apiKey: required('AIONIX_ACCESS_CREDENTIAL'),
   },
 });
 console.log(await client.paramstore.param.list({ limit: 10 }));

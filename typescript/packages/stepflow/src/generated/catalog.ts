@@ -367,7 +367,7 @@ export const OPERATIONS = {
     responseBodyEncoding: "standard_envelope",
     successStatus: 202,
     safeReplay: true,
-    rejections: ["Stepflow_DefinitionNotFound"],
+    rejections: ["Stepflow_DefinitionNotFound", "Stepflow_ExecutionModeMismatch", "Stepflow_InputSchemaViolation", "Stepflow_RuntimeIdentityRequired"],
     idempotencyKey: "per_call",
     replayWindowSeconds: 604800,
     admitsExecutionName: true,
@@ -456,3 +456,9 @@ export const OPERATIONS = {
 } as const satisfies Readonly<Record<string, SdkOperation>>;
 
 export const SDK_OPERATIONS: readonly SdkOperation[] = Object.values(OPERATIONS);
+
+/** What applying or deleting each resource of this service requires. AionixHub calls these operations; a client never does. */
+export const DECLARATIVE_TARGET_OPERATIONS = {
+  stepflow_workflow_target_apply: { operationId: "stepflow.workflow.target_apply" },
+  stepflow_workflow_target_delete: { operationId: "stepflow.workflow.target_delete" },
+} as const satisfies Record<string, Pick<SdkOperation, 'operationId' | 'commercialRequirement'>>;

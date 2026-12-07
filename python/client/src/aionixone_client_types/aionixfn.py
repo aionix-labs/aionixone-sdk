@@ -70,6 +70,11 @@ FunctionFailureDetails = TypedDict("FunctionFailureDetails", {
     "stack": NotRequired["None | str"],
 })
 
+FunctionProcessExitDetails = TypedDict("FunctionProcessExitDetails", {
+    "exitCode": NotRequired["None | int"],
+    "signal": NotRequired["None | int"],
+})
+
 FunctionResponse = TypedDict("FunctionResponse", {
     "apiVersion": Required["Literal[\"v1\"]"],
     "createdAt": Required["Timestamp"],

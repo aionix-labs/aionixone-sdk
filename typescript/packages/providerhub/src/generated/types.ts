@@ -31,7 +31,7 @@ export interface ProviderhubProviderListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the provider's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**

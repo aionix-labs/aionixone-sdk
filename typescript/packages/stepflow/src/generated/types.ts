@@ -48,13 +48,9 @@ export type StepflowExecutionListResponse = CountedCursorPage<ExecutionSummary>;
 /** The query of `stepflow.execution.list`, by wire names. */
 export interface StepflowExecutionListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the execution ID.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Page size, between one and the shared maximum.
    */
@@ -142,7 +138,7 @@ export interface StepflowWorkflowListQuery {
    */
   readonly search?: SearchTerm | null;
   /**
-   * Tag selectors written as key:value; every selector must match.
+   * Tag selectors written as key:value, matched against the workflow's tags; every selector must match.
    */
   readonly tag?: readonly TagSelector[];
   /**
@@ -178,13 +174,9 @@ export type StepflowWorkflowStatisticsListResponse = OffsetPage<WorkflowStatisti
 /** The query of `stepflow.workflow.statistics_list`, by wire names. */
 export interface StepflowWorkflowStatisticsListQuery {
   /**
-   * Case-insensitive literal substring matched against name and description.
+   * Case-insensitive literal substring matched against the workflow name.
    */
   readonly search?: SearchTerm | null;
-  /**
-   * Tag selectors written as key:value; every selector must match.
-   */
-  readonly tag?: readonly TagSelector[];
   /**
    * Ordering; omitted means the collection's default order.
    */

@@ -18,8 +18,6 @@ WORKER_ACTIVITY_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="occurrenceId", required=False, type_id="contracts.worker.OccurrenceId"),
@@ -103,8 +101,6 @@ WORKER_INCIDENT_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="startAt", required=False, type_id="contracts.core.String"),
@@ -191,8 +187,6 @@ WORKER_OCCURRENCE_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="poolKey", required=False, type_id="contracts.worker.PoolKey"),
@@ -259,8 +253,6 @@ WORKER_POOL_VERSION_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="poolKey", required=False, type_id="contracts.worker.PoolKey"),
@@ -364,8 +356,6 @@ WORKER_SLOT_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="occurrenceId", required=False, type_id="contracts.worker.OccurrenceId"),
@@ -410,8 +400,6 @@ WORKER_STALE_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="poolKey", required=False, type_id="contracts.worker.PoolKey"),
@@ -456,8 +444,6 @@ WORKER_TRANSITION_LIST = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(
-        ParameterFacts(location="query", wire_name="search", required=False, type_id="contracts.core.SearchTerm"),
-        ParameterFacts(location="query", wire_name="tag", required=False, type_id="contracts.core.TagSelector"),
         ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
         ParameterFacts(location="query", wire_name="entityKind", required=False, type_id="contracts.worker.WorkerEntityKind"),

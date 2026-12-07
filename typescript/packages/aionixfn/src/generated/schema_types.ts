@@ -13,6 +13,7 @@ export type { ExecutionCancellationSource } from "@aionixone/client-types/aionix
 export type { ExecutionCancelledDetails } from "@aionixone/client-types/aionixfn";
 export type { ExecutionProfileUnsupportedDetails } from "@aionixone/client-types/aionixfn";
 export type { FunctionFailureDetails } from "@aionixone/client-types/aionixfn";
+export type { FunctionProcessExitDetails } from "@aionixone/client-types/aionixfn";
 export type { FunctionResponse } from "@aionixone/client-types/aionixfn";
 export type { FunctionStatus } from "@aionixone/client-types/aionixfn";
 export type { FunctionTimeoutDetails } from "@aionixone/client-types/aionixfn";

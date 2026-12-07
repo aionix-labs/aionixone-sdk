@@ -36,16 +36,16 @@ type IdentityStateRevision = int
 
 OperationTargetDeclFactResource = TypedDict("OperationTargetDeclFactResource", {
     "kind": Required["Literal[\"resource\"]"],
-    "resource_type": Required["str"],
+    "resourceType": Required["str"],
     "scope": Required["TargetScope"],
-    "shape_id": Required["str"],
+    "shapeId": Required["str"],
 })
 
 OperationTargetDeclFactResourceOrOperationScoped = TypedDict("OperationTargetDeclFactResourceOrOperationScoped", {
     "kind": Required["Literal[\"resourceOrOperationScoped\"]"],
-    "resource_type": Required["str"],
+    "resourceType": Required["str"],
     "scope": Required["TargetScope"],
-    "shape_id": Required["str"],
+    "shapeId": Required["str"],
 })
 
 OperationTargetDeclFactCanonicalTenantResource = TypedDict("OperationTargetDeclFactCanonicalTenantResource", {
@@ -59,12 +59,12 @@ OperationTargetDeclFactOperationScoped = TypedDict("OperationTargetDeclFactOpera
 
 OperationTargetDeclFactPlatformEntity = TypedDict("OperationTargetDeclFactPlatformEntity", {
     "domain": Required["PlatformDomainId"],
-    "entity_kind": Required["str"],
+    "entityKind": Required["str"],
     "kind": Required["Literal[\"platformEntity\"]"],
 })
 
 OperationTargetDeclFactPlatformCollection = TypedDict("OperationTargetDeclFactPlatformCollection", {
-    "collection_kind": Required["str"],
+    "collectionKind": Required["str"],
     "domain": Required["PlatformDomainId"],
     "kind": Required["Literal[\"platformCollection\"]"],
 })
@@ -72,7 +72,7 @@ OperationTargetDeclFactPlatformCollection = TypedDict("OperationTargetDeclFactPl
 OperationTargetDeclFactPlatformOperation = TypedDict("OperationTargetDeclFactPlatformOperation", {
     "domain": Required["PlatformDomainId"],
     "kind": Required["Literal[\"platformOperation\"]"],
-    "operation_scope": Required["str"],
+    "operationScope": Required["str"],
 })
 
 type OperationTargetDeclFact = OperationTargetDeclFactResource | OperationTargetDeclFactResourceOrOperationScoped | OperationTargetDeclFactCanonicalTenantResource | OperationTargetDeclFactOperationScoped | OperationTargetDeclFactPlatformEntity | OperationTargetDeclFactPlatformCollection | OperationTargetDeclFactPlatformOperation

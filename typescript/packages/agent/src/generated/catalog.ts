@@ -856,3 +856,15 @@ export const OPERATIONS = {
 } as const satisfies Readonly<Record<string, SdkOperation>>;
 
 export const SDK_OPERATIONS: readonly SdkOperation[] = Object.values(OPERATIONS);
+
+/** What applying or deleting each resource of this service requires. AionixHub calls these operations; a client never does. */
+export const DECLARATIVE_TARGET_OPERATIONS = {
+  agent_mcp_endpoint_delete: { operationId: "agent.mcp-endpoint.delete" },
+  agent_mcp_endpoint_upsert: { operationId: "agent.mcp-endpoint.upsert" },
+  agent_profile_delete: { operationId: "agent.profile.delete" },
+  agent_profile_upsert: { operationId: "agent.profile.upsert" },
+  agent_prompt_target_apply: { operationId: "agent.prompt.target_apply" },
+  agent_prompt_target_delete: { operationId: "agent.prompt.target_delete" },
+  agent_skill_target_apply: { operationId: "agent.skill.target_apply" },
+  agent_skill_target_delete: { operationId: "agent.skill.target_delete" },
+} as const satisfies Record<string, Pick<SdkOperation, 'operationId' | 'commercialRequirement'>>;

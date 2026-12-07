@@ -486,7 +486,7 @@ export class StepflowWorkflowResource {
    *
    * Start a new execution for one Stepflow workflow TRN using the provided frozen input payload.
    *
-   * Replay: the idempotency key replays the accepted execution for 604800 seconds. An attempt answered with `Stepflow_DefinitionNotFound` was not admitted.
+   * Replay: the idempotency key replays the accepted execution for 604800 seconds. An attempt answered with `Stepflow_DefinitionNotFound`, `Stepflow_ExecutionModeMismatch`, `Stepflow_InputSchemaViolation`, `Stepflow_RuntimeIdentityRequired` was not admitted.
    * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Stepflow_DefinitionNotFound`, `Stepflow_VersionNotFound`, `Stepflow_ExecutionModeMismatch`, `Stepflow_InputSchemaViolation`, `Stepflow_RuntimeIdentityRequired`, `Stepflow_InvalidDefinition`, `Execution_PayloadLimitExceeded`, `Internal_IdempotencyKeyReused`, `Internal_Conflict`, `Stepflow_AdmissionOutcomeUnknown`.
    *
    * @param trn Stepflow TRN in the route path, for example trn:stepflow:tenant:test0001:workflow/order-processing or trn:stepflow:tenant:test0001:execution/order-processing/<execution_id> depending on the command
@@ -553,7 +553,7 @@ export class StepflowWorkflowResource {
   /**
    * List workflow versions
    *
-   * List immutable DB-native workflow versions
+   * List the immutable versions of a workflow
    *
    * List the immutable versions of one Workflow.
    *
@@ -591,7 +591,7 @@ export class StepflowWorkflowResource {
   /**
    * Read workflow version
    *
-   * Get an immutable DB-native workflow version
+   * Read one immutable version of a workflow
    *
    * Read the version a `:v<n>` qualifier names; the Workflow's `currentVersionTrn` names the current one.
    *

@@ -1,6 +1,6 @@
 {
   "name": "@aionixone/client-observability",
-  "version": "0.3.0-beta.5",
+  "version": "0.3.0-beta.6",
   "license": "Apache-2.0",
   "type": "module",
   "main": "dist/index.js",
@@ -18,6 +18,10 @@
     "NOTICE",
     "README.md"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aionix-labs/aionixone-sdk.git"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "clean": "rm -rf dist"

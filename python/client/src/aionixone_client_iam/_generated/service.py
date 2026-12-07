@@ -59,8 +59,6 @@ class IamAccessGroupResource:
         trn: str,
         /,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -74,8 +72,6 @@ class IamAccessGroupResource:
 
         Args:
             trn: IAM resource TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of the whole call in seconds, retries and waits included.
@@ -86,7 +82,7 @@ class IamAccessGroupResource:
         return _typing.cast("_types_iam.IamAccessGrantPage", self._engine.call(
             _catalog.IAM_ACCESS_GROUP_ACCESS_GRANT_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor},
+            query={"limit": limit, "cursor": cursor},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -97,8 +93,6 @@ class IamAccessGroupResource:
         trn: str,
         /,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -109,8 +103,6 @@ class IamAccessGroupResource:
 
         Args:
             trn: IAM resource TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of each page's call in seconds, retries and waits included.
@@ -119,7 +111,7 @@ class IamAccessGroupResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.access_grant_list(trn, search=search, tag=tag, limit=limit, cursor=cursor, timeout=timeout)["page"]
+            _page = self.access_grant_list(trn, limit=limit, cursor=cursor, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -145,7 +137,7 @@ class IamAccessGroupResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the resource's tags; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             provider: Provider the resource is filed under: `any`, `none`, or a Provider TRN.
@@ -180,7 +172,7 @@ class IamAccessGroupResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the resource's tags; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             provider: Provider the resource is filed under: `any`, `none`, or a Provider TRN.
@@ -232,8 +224,6 @@ class IamAccessGroupResource:
         trn: str,
         /,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -247,8 +237,6 @@ class IamAccessGroupResource:
 
         Args:
             trn: IAM resource TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of the whole call in seconds, retries and waits included.
@@ -259,7 +247,7 @@ class IamAccessGroupResource:
         return _typing.cast("_types_iam.IamPrincipalReferencePage", self._engine.call(
             _catalog.IAM_ACCESS_GROUP_REFERENCE_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor},
+            query={"limit": limit, "cursor": cursor},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -270,8 +258,6 @@ class IamAccessGroupResource:
         trn: str,
         /,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -282,8 +268,6 @@ class IamAccessGroupResource:
 
         Args:
             trn: IAM resource TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of each page's call in seconds, retries and waits included.
@@ -292,7 +276,7 @@ class IamAccessGroupResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.reference_list(trn, search=search, tag=tag, limit=limit, cursor=cursor, timeout=timeout)["page"]
+            _page = self.reference_list(trn, limit=limit, cursor=cursor, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -328,7 +312,7 @@ class IamAccessPolicyResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the resource's tags; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             provider: Provider the resource is filed under: `any`, `none`, or a Provider TRN.
@@ -363,7 +347,7 @@ class IamAccessPolicyResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the resource's tags; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             provider: Provider the resource is filed under: `any`, `none`, or a Provider TRN.
@@ -611,7 +595,6 @@ class IamAuthorizationResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         service: _types_core.AionixService | None = None,
@@ -627,8 +610,7 @@ class IamAuthorizationResource:
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Conflict`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the operation ID.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             service: Only operations of this service.
@@ -642,7 +624,7 @@ class IamAuthorizationResource:
         return _typing.cast("_types_iam.IamAccessPolicyTargetCatalogPage", self._engine.call(
             _catalog.IAM_AUTHORIZATION_ACCESS_POLICY_TARGET_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor, "service": service, "resourceType": resource_type, "operation": operation},
+            query={"search": search, "limit": limit, "cursor": cursor, "service": service, "resourceType": resource_type, "operation": operation},
             body=None,
             timeout=timeout,
         ))
@@ -651,7 +633,6 @@ class IamAuthorizationResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         service: _types_core.AionixService | None = None,
@@ -664,8 +645,7 @@ class IamAuthorizationResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the operation ID.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             service: Only operations of this service.
@@ -677,7 +657,7 @@ class IamAuthorizationResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.access_policy_target_list(search=search, tag=tag, limit=limit, cursor=cursor, service=service, resource_type=resource_type, operation=operation, timeout=timeout)["page"]
+            _page = self.access_policy_target_list(search=search, limit=limit, cursor=cursor, service=service, resource_type=resource_type, operation=operation, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -737,7 +717,7 @@ class IamIdentityProviderResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the resource's tags; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             provider: Provider the resource is filed under: `any`, `none`, or a Provider TRN.
@@ -772,7 +752,7 @@ class IamIdentityProviderResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the resource's tags; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             provider: Provider the resource is filed under: `any`, `none`, or a Provider TRN.
@@ -982,7 +962,7 @@ class IamRoleBindingResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the resource's tags; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             provider: Provider the resource is filed under: `any`, `none`, or a Provider TRN.
@@ -1017,7 +997,7 @@ class IamRoleBindingResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the resource's tags; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             provider: Provider the resource is filed under: `any`, `none`, or a Provider TRN.
@@ -1079,8 +1059,6 @@ class IamServiceAccountResource:
         trn: str,
         /,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -1094,8 +1072,6 @@ class IamServiceAccountResource:
 
         Args:
             trn: IAM resource TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of the whole call in seconds, retries and waits included.
@@ -1106,7 +1082,7 @@ class IamServiceAccountResource:
         return _typing.cast("_types_iam.IamAccessGrantPage", self._engine.call(
             _catalog.IAM_SERVICE_ACCOUNT_ACCESS_GRANT_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor},
+            query={"limit": limit, "cursor": cursor},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -1117,8 +1093,6 @@ class IamServiceAccountResource:
         trn: str,
         /,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -1129,8 +1103,6 @@ class IamServiceAccountResource:
 
         Args:
             trn: IAM resource TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of each page's call in seconds, retries and waits included.
@@ -1139,7 +1111,7 @@ class IamServiceAccountResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.access_grant_list(trn, search=search, tag=tag, limit=limit, cursor=cursor, timeout=timeout)["page"]
+            _page = self.access_grant_list(trn, limit=limit, cursor=cursor, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -1185,7 +1157,6 @@ class IamServiceAccountResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -1202,8 +1173,7 @@ class IamServiceAccountResource:
 
         Args:
             trn: IAM ServiceAccount TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the access key name.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1215,7 +1185,7 @@ class IamServiceAccountResource:
         return _typing.cast("_types_core.OffsetPage[_types_iam.IamServiceAccountAccessKeyMetadata]", self._engine.call(
             _catalog.IAM_SERVICE_ACCOUNT_ACCESS_KEY_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "sort": sort, "limit": limit, "offset": offset},
+            query={"search": search, "sort": sort, "limit": limit, "offset": offset},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -1227,7 +1197,6 @@ class IamServiceAccountResource:
         /,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         sort: _types_core.CollectionSort | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -1239,8 +1208,7 @@ class IamServiceAccountResource:
 
         Args:
             trn: IAM ServiceAccount TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the access key name.
             sort: Ordering; omitted means the collection's default order.
             limit: Page size, between one and the shared maximum.
             offset: Row offset, counted from zero.
@@ -1250,7 +1218,7 @@ class IamServiceAccountResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.access_key_list(trn, search=search, tag=tag, sort=sort, limit=limit, offset=offset, timeout=timeout)
+            _page = self.access_key_list(trn, search=search, sort=sort, limit=limit, offset=offset, timeout=timeout)
             yield from _page["items"]
             if not _page["hasMore"]:
                 return
@@ -1346,7 +1314,7 @@ class IamServiceAccountResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the resource's tags; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             provider: Provider the resource is filed under: `any`, `none`, or a Provider TRN.
@@ -1381,7 +1349,7 @@ class IamServiceAccountResource:
 
         Args:
             search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            tag: Tag selectors written as key:value, matched against the resource's tags; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             provider: Provider the resource is filed under: `any`, `none`, or a Provider TRN.
@@ -1433,8 +1401,6 @@ class IamServiceAccountResource:
         trn: str,
         /,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -1448,8 +1414,6 @@ class IamServiceAccountResource:
 
         Args:
             trn: IAM resource TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of the whole call in seconds, retries and waits included.
@@ -1460,7 +1424,7 @@ class IamServiceAccountResource:
         return _typing.cast("_types_iam.IamPrincipalReferencePage", self._engine.call(
             _catalog.IAM_SERVICE_ACCOUNT_REFERENCE_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor},
+            query={"limit": limit, "cursor": cursor},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -1471,8 +1435,6 @@ class IamServiceAccountResource:
         trn: str,
         /,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -1483,8 +1445,6 @@ class IamServiceAccountResource:
 
         Args:
             trn: IAM resource TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of each page's call in seconds, retries and waits included.
@@ -1493,7 +1453,7 @@ class IamServiceAccountResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.reference_list(trn, search=search, tag=tag, limit=limit, cursor=cursor, timeout=timeout)["page"]
+            _page = self.reference_list(trn, limit=limit, cursor=cursor, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -1673,8 +1633,6 @@ class IamUserResource:
         trn: str,
         /,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -1688,8 +1646,6 @@ class IamUserResource:
 
         Args:
             trn: IAM User TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of the whole call in seconds, retries and waits included.
@@ -1700,7 +1656,7 @@ class IamUserResource:
         return _typing.cast("_types_iam.IamAccessGrantPage", self._engine.call(
             _catalog.IAM_USER_ACCESS_GRANT_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor},
+            query={"limit": limit, "cursor": cursor},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -1711,8 +1667,6 @@ class IamUserResource:
         trn: str,
         /,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -1723,8 +1677,6 @@ class IamUserResource:
 
         Args:
             trn: IAM User TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of each page's call in seconds, retries and waits included.
@@ -1733,7 +1685,7 @@ class IamUserResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.access_grant_list(trn, search=search, tag=tag, limit=limit, cursor=cursor, timeout=timeout)["page"]
+            _page = self.access_grant_list(trn, limit=limit, cursor=cursor, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -1866,8 +1818,6 @@ class IamUserResource:
     def current_access_grant_list(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -1880,8 +1830,6 @@ class IamUserResource:
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Conflict`, `Auth_IamResourceNotFound`, `Auth_IamTenantRevisionConflict`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of the whole call in seconds, retries and waits included.
@@ -1892,7 +1840,7 @@ class IamUserResource:
         return _typing.cast("_types_iam.IamAccessGrantPage", self._engine.call(
             _catalog.IAM_USER_CURRENT_ACCESS_GRANT_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor},
+            query={"limit": limit, "cursor": cursor},
             body=None,
             timeout=timeout,
         ))
@@ -1900,8 +1848,6 @@ class IamUserResource:
     def current_access_grant_list_iter(
         self,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -1911,8 +1857,6 @@ class IamUserResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of each page's call in seconds, retries and waits included.
@@ -1921,7 +1865,7 @@ class IamUserResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.current_access_grant_list(search=search, tag=tag, limit=limit, cursor=cursor, timeout=timeout)["page"]
+            _page = self.current_access_grant_list(limit=limit, cursor=cursor, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -2115,7 +2059,6 @@ class IamUserResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         username_prefix: _types_core.PathPrefix | None = None,
@@ -2130,8 +2073,7 @@ class IamUserResource:
         Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Conflict`, `Auth_IamTenantRevisionConflict`.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the user ID.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             username_prefix: Only Users whose id starts with this prefix, bytewise.
@@ -2144,7 +2086,7 @@ class IamUserResource:
         return _typing.cast("_types_iam.IamUserDirectoryPage", self._engine.call(
             _catalog.IAM_USER_LIST,
             path={},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor, "usernamePrefix": username_prefix, "status": status},
+            query={"search": search, "limit": limit, "cursor": cursor, "usernamePrefix": username_prefix, "status": status},
             body=None,
             timeout=timeout,
         ))
@@ -2153,7 +2095,6 @@ class IamUserResource:
         self,
         *,
         search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         username_prefix: _types_core.PathPrefix | None = None,
@@ -2165,8 +2106,7 @@ class IamUserResource:
         Each page is one call with its own time budget and retries.
 
         Args:
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
+            search: Case-insensitive literal substring matched against the user ID.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             username_prefix: Only Users whose id starts with this prefix, bytewise.
@@ -2177,7 +2117,7 @@ class IamUserResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.list(search=search, tag=tag, limit=limit, cursor=cursor, username_prefix=username_prefix, status=status, timeout=timeout)["page"]
+            _page = self.list(search=search, limit=limit, cursor=cursor, username_prefix=username_prefix, status=status, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
@@ -2305,8 +2245,6 @@ class IamUserResource:
         trn: str,
         /,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -2320,8 +2258,6 @@ class IamUserResource:
 
         Args:
             trn: IAM User TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of the whole call in seconds, retries and waits included.
@@ -2332,7 +2268,7 @@ class IamUserResource:
         return _typing.cast("_types_iam.IamPrincipalReferencePage", self._engine.call(
             _catalog.IAM_USER_REMOVAL_BLOCKER_LIST,
             path={"trn": trn},
-            query={"search": search, "tag": tag, "limit": limit, "cursor": cursor},
+            query={"limit": limit, "cursor": cursor},
             body=None,
             primary_resource_trn=trn,
             timeout=timeout,
@@ -2343,8 +2279,6 @@ class IamUserResource:
         trn: str,
         /,
         *,
-        search: _types_core.SearchTerm | None = None,
-        tag: _builtins.list[_types_core.TagSelector] | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: float | None = None,
@@ -2355,8 +2289,6 @@ class IamUserResource:
 
         Args:
             trn: IAM User TRN in the route path
-            search: Case-insensitive literal substring matched against name and description.
-            tag: Tag selectors written as key:value; every selector must match.
             limit: Page size, between one and the shared maximum.
             cursor: Opaque cursor returned by the previous page.
             timeout: The time budget of each page's call in seconds, retries and waits included.
@@ -2365,7 +2297,7 @@ class IamUserResource:
             AionixCallError: When a call fails, summarized over its attempts.
         """
         while True:
-            _page = self.removal_blocker_list(trn, search=search, tag=tag, limit=limit, cursor=cursor, timeout=timeout)["page"]
+            _page = self.removal_blocker_list(trn, limit=limit, cursor=cursor, timeout=timeout)["page"]
             yield from _page["items"]
             cursor = _page.get("nextCursor")
             if cursor is None:
