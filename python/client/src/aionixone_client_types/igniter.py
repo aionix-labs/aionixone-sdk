@@ -439,7 +439,6 @@ WebhookVerificationAuthBinding = TypedDict("WebhookVerificationAuthBinding", {
 
 WebhookVerificationFunction = TypedDict("WebhookVerificationFunction", {
     "functionRef": Required["str"],
-    "material": Required["JsonValue"],
     "type": Required["Literal[\"function\"]"],
 })
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal, overload
 
-from aionixone_client_types import agent as _types_agent, aionixfn as _types_aionixfn, core as _types_core, credvault as _types_credvault, declarative as _types_declarative, execution as _types_execution, governance as _types_governance, openact as _types_openact, paramstore as _types_paramstore, product as _types_product, stepflow as _types_stepflow
+from aionixone_client_types import agent as _types_agent, aionixfn as _types_aionixfn, authn as _types_authn, core as _types_core, credvault as _types_credvault, declarative as _types_declarative, execution as _types_execution, governance as _types_governance, openact as _types_openact, paramstore as _types_paramstore, product as _types_product, stepflow as _types_stepflow
 
 from .errors import AionixCallError, ServiceError
 from .models import JsonValue
@@ -38,6 +38,9 @@ def error_details(error: AionixCallError | ServiceError, code: Literal["AionixFn
 
 @overload
 def error_details(error: AionixCallError | ServiceError, code: Literal["AionixFn_WorkloadConcurrencyLimitExceeded"]) -> _types_core.WorkloadConcurrencyAdmission | None: ...
+
+@overload
+def error_details(error: AionixCallError | ServiceError, code: Literal["Auth_IamPasswordPolicyViolation"]) -> _types_authn.PasswordPolicyView | None: ...
 
 @overload
 def error_details(error: AionixCallError | ServiceError, code: Literal["CredVault_OAuth2AuthorizationFailed"]) -> _types_credvault.OAuth2AuthorizationFailedDetails | None: ...

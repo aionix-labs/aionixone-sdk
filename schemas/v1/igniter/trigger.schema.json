@@ -253,7 +253,7 @@
           "default": "INBOX"
         },
         "credentialRef": {
-          "description": "The credential `login` reads at `auth`, revealed under the Trigger's\nService Account each round.",
+          "description": "Credential mapped at `auth` after the trigger account is authorized to use it.",
           "type": [
             "string",
             "null"

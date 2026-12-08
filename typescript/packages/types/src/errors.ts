@@ -2,6 +2,7 @@
 
 import type { AgentStateRejectionDetails } from "./agent/index.js";
 import type { ExecutionBackendUnavailableDetails, ExecutionCancelledDetails, ExecutionProfileUnsupportedDetails, FunctionFailureDetails, FunctionProcessExitDetails, FunctionTimeoutDetails } from "./aionixfn/index.js";
+import type { PasswordPolicyView } from "./authn/index.js";
 import type { HttpResponseDetails, JsonSchemaViolation, PermissionDeniedDetails, ValidationFailedDetails, WorkloadConcurrencyAdmission } from "./core/index.js";
 import type { OAuth2AuthorizationFailedDetails } from "./credvault/index.js";
 import type { RemovalBlocked } from "./declarative/index.js";
@@ -24,6 +25,7 @@ export interface RegisteredErrorDetails {
   "AionixFn_ProcessExited": FunctionProcessExitDetails;
   "AionixFn_Timeout": FunctionTimeoutDetails;
   "AionixFn_WorkloadConcurrencyLimitExceeded": WorkloadConcurrencyAdmission;
+  "Auth_IamPasswordPolicyViolation": PasswordPolicyView;
   "CredVault_OAuth2AuthorizationFailed": OAuth2AuthorizationFailedDetails;
   "Declarative_RemovalBlocked": RemovalBlocked;
   "Execution_PayloadLimitExceeded": ExecutionPayloadLimitExceededDetails;

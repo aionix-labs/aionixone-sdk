@@ -49,17 +49,21 @@ def verify(batch: Path, source: Path, tag: str) -> dict[str, Path]:
     return files
 
 
-def npm_state(path: Path, registry: str) -> tuple[str, bool]:
+def npm_state(path: Path, registry: str) -> tuple[str, str | None]:
+    """The package's name and, when npm does not have this version yet, the
+    dist-tag to publish it under: a preview is `latest` until the package has
+    a final version, and `beta` from then on."""
     with tarfile.open(path) as archive:
         package = json.load(archive.extractfile("package/package.json"))
     integrity = "sha512-" + base64.b64encode(hashlib.sha512(path.read_bytes()).digest()).decode()
-    published = fetch(f"{registry}/{urllib.parse.quote(package['name'], safe='@')}")
-    release = (published or {}).get("versions", {}).get(package["version"])
+    published = (fetch(f"{registry}/{urllib.parse.quote(package['name'], safe='@')}") or {}).get("versions", {})
+    release = published.get(package["version"])
     if release is None:
-        return package["name"], False
+        has_final = any("-" not in version for version in published)
+        return package["name"], "beta" if "-" in package["version"] and has_final else "latest"
     if release["dist"]["integrity"] != integrity:
         raise ValueError(f"npm has {package['name']}@{package['version']} with other contents")
-    return package["name"], True
+    return package["name"], None
 
 
 def pypi_state(path: Path, index: str) -> bool:
@@ -81,14 +85,14 @@ def stage(batch: Path, source: Path, tag: str, pending: Path, npm: str, pypi: st
     order = []
     for name, path in sorted(files.items()):
         if name.startswith("typescript/"):
-            package, present = npm_state(path, npm)
-            if not present:
+            package, dist_tag = npm_state(path, npm)
+            if dist_tag is not None:
                 shutil.copyfile(path, pending / "npm" / path.name)
                 # The aggregate client goes last, once every package it depends on is there.
-                order.append((package == "@aionixone/client", path.name))
+                order.append((package == "@aionixone/client", path.name, dist_tag))
         elif name.startswith("python/") and not pypi_state(path, pypi):
             shutil.copyfile(path, pending / "python" / path.name)
-    (pending / "npm-order.txt").write_text("".join(f"{name}\n" for _, name in sorted(order)))
+    (pending / "npm-order.txt").write_text("".join(f"{name} {dist_tag}\n" for _, name, dist_tag in sorted(order)))
     staged = [path.name for path in sorted(pending.rglob("*")) if path.is_file() and path.suffix != ".txt"]
     print(f"{tag}: {len(staged)} files to publish" + "".join(f"\n  {name}" for name in staged))
 

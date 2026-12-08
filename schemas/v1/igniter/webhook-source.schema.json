@@ -383,9 +383,6 @@
               "type": "string",
               "x-aionix-reference": true
             },
-            "material": {
-              "description": "Selects material using the existing auth-only template semantics."
-            },
             "type": {
               "type": "string",
               "const": "function"
@@ -394,8 +391,7 @@
           "additionalProperties": false,
           "required": [
             "type",
-            "functionRef",
-            "material"
+            "functionRef"
           ]
         },
         {

@@ -57,9 +57,9 @@ jobs:
         run: |
           # Trusted publishing needs npm 11.5.1 or later.
           npm install --global npm@11.6.2
-          dist_tag=latest
-          case "$TAG" in *-*) dist_tag=beta ;; esac
-          while read -r tarball; do
+          # Each line names a tarball and its dist-tag: a preview is `latest`
+          # until the package has a final version, and `beta` from then on.
+          while read -r tarball dist_tag; do
             npm publish "$RUNNER_TEMP/pending/npm/$tarball" --access public --provenance --tag "$dist_tag"
           done < "$RUNNER_TEMP/pending/npm-order.txt"
       - name: Publish to PyPI

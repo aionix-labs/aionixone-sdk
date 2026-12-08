@@ -72,7 +72,7 @@ PLATFORM_IDENTITY_AUTH_PASSWORD_ACTIVATE = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(),
-    error_codes=("Internal_ValidationFailed", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_Unauthorized", "Internal_PermissionDenied", "Internal_Conflict", "Product_CapabilityUnavailable", "Internal_RateLimited"),
+    error_codes=("Internal_ValidationFailed", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Auth_IamPasswordPolicyViolation", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_Unauthorized", "Internal_PermissionDenied", "Internal_Conflict", "Product_CapabilityUnavailable", "Internal_RateLimited"),
 )
 
 PLATFORM_IDENTITY_AUTH_PASSWORD_LOGIN = OperationFacts(
@@ -126,7 +126,7 @@ PLATFORM_IDENTITY_AUTH_PASSWORD_RESET_COMPLETE = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(),
-    error_codes=("Internal_ValidationFailed", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_Unauthorized", "Internal_PermissionDenied", "Internal_Conflict", "Product_CapabilityUnavailable", "Internal_RateLimited"),
+    error_codes=("Internal_ValidationFailed", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Auth_IamPasswordPolicyViolation", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_Unauthorized", "Internal_PermissionDenied", "Internal_Conflict", "Product_CapabilityUnavailable", "Internal_RateLimited"),
 )
 
 PLATFORM_IDENTITY_GROUP_APPLY = OperationFacts(
@@ -683,7 +683,7 @@ PLATFORM_IDENTITY_USER_PASSWORD_REPLACE = OperationFacts(
     admits_execution_name=False,
     replay_window_seconds=None,
     parameters=(),
-    error_codes=("Internal_ValidationFailed", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ServiceUnavailable", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_Conflict", "Internal_RateLimited", "Product_CapabilityUnavailable"),
+    error_codes=("Internal_ValidationFailed", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ServiceUnavailable", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Auth_IamPasswordPolicyViolation", "Internal_Conflict", "Internal_RateLimited", "Product_CapabilityUnavailable"),
 )
 
 PLATFORM_IDENTITY_USER_PASSWORD_RESET_START = OperationFacts(

@@ -68,7 +68,7 @@ export const OPERATIONS = {
     idempotencyKey: "none",
     replayWindowSeconds: null,
     admitsExecutionName: false,
-    errorCodes: ["Internal_ValidationFailed", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_Unauthorized", "Internal_PermissionDenied", "Internal_Conflict", "Product_CapabilityUnavailable", "Internal_RateLimited"],
+    errorCodes: ["Internal_ValidationFailed", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Auth_IamPasswordPolicyViolation", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_Unauthorized", "Internal_PermissionDenied", "Internal_Conflict", "Product_CapabilityUnavailable", "Internal_RateLimited"],
   },
   platform_identity_auth_password_login: {
     operationId: "platform-identity.auth.password_login",
@@ -117,7 +117,7 @@ export const OPERATIONS = {
     idempotencyKey: "none",
     replayWindowSeconds: null,
     admitsExecutionName: false,
-    errorCodes: ["Internal_ValidationFailed", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_Unauthorized", "Internal_PermissionDenied", "Internal_Conflict", "Product_CapabilityUnavailable", "Internal_RateLimited"],
+    errorCodes: ["Internal_ValidationFailed", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Auth_IamPasswordPolicyViolation", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_Unauthorized", "Internal_PermissionDenied", "Internal_Conflict", "Product_CapabilityUnavailable", "Internal_RateLimited"],
   },
   platform_identity_group_apply: {
     operationId: "platform-identity.group.apply",
@@ -573,7 +573,7 @@ export const OPERATIONS = {
     idempotencyKey: "none",
     replayWindowSeconds: null,
     admitsExecutionName: false,
-    errorCodes: ["Internal_ValidationFailed", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ServiceUnavailable", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Internal_Conflict", "Internal_RateLimited", "Product_CapabilityUnavailable"],
+    errorCodes: ["Internal_ValidationFailed", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ServiceUnavailable", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Auth_IamPasswordPolicyViolation", "Internal_Conflict", "Internal_RateLimited", "Product_CapabilityUnavailable"],
   },
   platform_identity_user_password_reset_start: {
     operationId: "platform-identity.user.password_reset_start",

@@ -143,7 +143,7 @@ class PlatformIdentityAuthResource:
         Activate a pending platform user with its first password and issue its credential
 
         Replay: not declared; an attempt with an unknown result is not retried.
-        Declared errors: `Internal_ValidationFailed`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_Conflict`, `Product_CapabilityUnavailable`, `Internal_RateLimited`.
+        Declared errors: `Internal_ValidationFailed`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Auth_IamPasswordPolicyViolation`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_Conflict`, `Product_CapabilityUnavailable`, `Internal_RateLimited`.
 
         Args:
             body: The request body.
@@ -227,7 +227,7 @@ class PlatformIdentityAuthResource:
         Consume a password-reset proof and replace the platform user's password
 
         Replay: not declared; an attempt with an unknown result is not retried.
-        Declared errors: `Internal_ValidationFailed`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_Conflict`, `Product_CapabilityUnavailable`, `Internal_RateLimited`.
+        Declared errors: `Internal_ValidationFailed`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Auth_IamPasswordPolicyViolation`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_Conflict`, `Product_CapabilityUnavailable`, `Internal_RateLimited`.
 
         Args:
             body: The request body.
@@ -1255,7 +1255,7 @@ class PlatformIdentityUserResource:
         Replace the authenticated platform user's password and its current credential
 
         Replay: not declared; an attempt with an unknown result is not retried.
-        Declared errors: `Internal_ValidationFailed`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ServiceUnavailable`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Internal_Conflict`, `Internal_RateLimited`, `Product_CapabilityUnavailable`.
+        Declared errors: `Internal_ValidationFailed`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ServiceUnavailable`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Auth_IamPasswordPolicyViolation`, `Internal_Conflict`, `Internal_RateLimited`, `Product_CapabilityUnavailable`.
 
         Args:
             body: The request body.
