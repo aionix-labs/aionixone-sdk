@@ -733,6 +733,23 @@ export const AUDIT_ACTIVITY_CATALOG = [
   },
   {
     "eventType": "iam.tenant.iam_committed",
+    "sourceOperation": "iam.user.client_authorization_answer",
+    "activity": "Allow or deny an outside client's authorization request as the authenticated User who took it up",
+    "successResultLabel": "Succeeded",
+    "sourceDomain": {
+      "family": "service",
+      "namespace": "iam"
+    },
+    "sourceLabel": "IAM",
+    "resourceType": "tenant",
+    "factClass": "security_action",
+    "results": [
+      "success"
+    ],
+    "tenantQueryable": true
+  },
+  {
+    "eventType": "iam.tenant.iam_committed",
     "sourceOperation": "iam.user.create",
     "activity": "Create pending user",
     "successResultLabel": "Succeeded",
@@ -752,6 +769,23 @@ export const AUDIT_ACTIVITY_CATALOG = [
     "eventType": "iam.tenant.iam_committed",
     "sourceOperation": "iam.user.credential_revoke",
     "activity": "Revoke user credentials",
+    "successResultLabel": "Succeeded",
+    "sourceDomain": {
+      "family": "service",
+      "namespace": "iam"
+    },
+    "sourceLabel": "IAM",
+    "resourceType": "tenant",
+    "factClass": "security_action",
+    "results": [
+      "success"
+    ],
+    "tenantQueryable": true
+  },
+  {
+    "eventType": "iam.tenant.iam_committed",
+    "sourceOperation": "iam.user.current_client_authorization_revoke",
+    "activity": "End one client authorization of the authenticated User and every credential issued under it",
     "successResultLabel": "Succeeded",
     "sourceDomain": {
       "family": "service",

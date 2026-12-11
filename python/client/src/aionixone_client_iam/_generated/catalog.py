@@ -790,6 +790,46 @@ IAM_USER_ACTIVATION_REISSUE = OperationFacts(
     error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_Conflict", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Auth_IamUserStateConflict", "Internal_PreconditionFailed", "Internal_IdempotencyKeyReused"),
 )
 
+IAM_USER_CLIENT_AUTHORIZATION_ANSWER = OperationFacts(
+    operation_id="iam.user.client_authorization_answer",
+    sdk_method=("iam", "user", "client_authorization_answer"),
+    method="POST",
+    service_base_path="/api/iam",
+    path_template="/users/current/client-authorization-attempts/{attempt_id}/answer",
+    request_body_encoding="json",
+    response_body_encoding="standard_envelope",
+    success_http_status=200,
+    safe_replay=False,
+    rejections=(),
+    idempotency_key="none",
+    admits_execution_name=False,
+    replay_window_seconds=None,
+    parameters=(
+        ParameterFacts(location="path", wire_name="attempt_id", required=True, type_id="contracts.core.String"),
+    ),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_Conflict", "Internal_PayloadTooLarge", "Internal_UnsupportedMediaType", "Auth_IamAuthenticationProofInvalid"),
+)
+
+IAM_USER_CLIENT_AUTHORIZATION_CONTINUE = OperationFacts(
+    operation_id="iam.user.client_authorization_continue",
+    sdk_method=("iam", "user", "client_authorization_continue"),
+    method="POST",
+    service_base_path="/api/iam",
+    path_template="/users/current/client-authorization-attempts/{attempt_id}/continue",
+    request_body_encoding="none",
+    response_body_encoding="standard_envelope",
+    success_http_status=200,
+    safe_replay=False,
+    rejections=(),
+    idempotency_key="none",
+    admits_execution_name=False,
+    replay_window_seconds=None,
+    parameters=(
+        ParameterFacts(location="path", wire_name="attempt_id", required=True, type_id="contracts.core.String"),
+    ),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_Conflict", "Auth_IamAuthenticationProofInvalid"),
+)
+
 IAM_USER_CREATE = OperationFacts(
     operation_id="iam.user.create",
     sdk_method=("iam", "user", "create"),
@@ -847,6 +887,49 @@ IAM_USER_CURRENT_ACCESS_GRANT_LIST = OperationFacts(
         ParameterFacts(location="query", wire_name="cursor", required=False, type_id="contracts.core.String"),
     ),
     error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_Conflict", "Auth_IamResourceNotFound", "Auth_IamTenantRevisionConflict"),
+)
+
+IAM_USER_CURRENT_CLIENT_AUTHORIZATION_LIST = OperationFacts(
+    operation_id="iam.user.current_client_authorization_list",
+    sdk_method=("iam", "user", "current_client_authorization_list"),
+    method="GET",
+    service_base_path="/api/iam",
+    path_template="/users/current/client-authorizations",
+    request_body_encoding="none",
+    response_body_encoding="standard_envelope",
+    success_http_status=200,
+    safe_replay=True,
+    rejections=(),
+    idempotency_key="none",
+    admits_execution_name=False,
+    replay_window_seconds=None,
+    parameters=(
+        ParameterFacts(location="query", wire_name="sort", required=False, type_id="contracts.core.CollectionSort"),
+        ParameterFacts(location="query", wire_name="limit", required=False, type_id="contracts.core.UInt32"),
+        ParameterFacts(location="query", wire_name="offset", required=False, type_id="contracts.core.UInt32"),
+        ParameterFacts(location="query", wire_name="resourceTrn", required=False, type_id="contracts.core.String"),
+    ),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_Conflict"),
+)
+
+IAM_USER_CURRENT_CLIENT_AUTHORIZATION_REVOKE = OperationFacts(
+    operation_id="iam.user.current_client_authorization_revoke",
+    sdk_method=("iam", "user", "current_client_authorization_revoke"),
+    method="POST",
+    service_base_path="/api/iam",
+    path_template="/users/current/client-authorizations/{authorization_uid}/revoke",
+    request_body_encoding="none",
+    response_body_encoding="standard_envelope",
+    success_http_status=200,
+    safe_replay=False,
+    rejections=(),
+    idempotency_key="none",
+    admits_execution_name=False,
+    replay_window_seconds=None,
+    parameters=(
+        ParameterFacts(location="path", wire_name="authorization_uid", required=True, type_id="contracts.core.ResourceUid"),
+    ),
+    error_codes=("Internal_Unauthorized", "Internal_PermissionDenied", "Internal_ValidationFailed", "Internal_ServiceUnavailable", "Internal_SystemError", "Internal_DatabaseError", "Internal_DatabaseConnectionError", "Internal_InvalidState", "Internal_Conflict", "Auth_IamResourceNotFound"),
 )
 
 IAM_USER_CURRENT_READ = OperationFacts(
@@ -1149,9 +1232,13 @@ OPERATIONS = (
     IAM_USER_ACCESS_GRANT_LIST,
     IAM_USER_ACTIVATE,
     IAM_USER_ACTIVATION_REISSUE,
+    IAM_USER_CLIENT_AUTHORIZATION_ANSWER,
+    IAM_USER_CLIENT_AUTHORIZATION_CONTINUE,
     IAM_USER_CREATE,
     IAM_USER_CREDENTIAL_REVOKE,
     IAM_USER_CURRENT_ACCESS_GRANT_LIST,
+    IAM_USER_CURRENT_CLIENT_AUTHORIZATION_LIST,
+    IAM_USER_CURRENT_CLIENT_AUTHORIZATION_REVOKE,
     IAM_USER_CURRENT_READ,
     IAM_USER_DISABLE,
     IAM_USER_ENABLE,

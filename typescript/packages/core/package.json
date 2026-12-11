@@ -1,6 +1,6 @@
 {
   "name": "@aionixone/client-core",
-  "version": "0.3.0-beta.7",
+  "version": "0.3.0-beta.8",
   "license": "Apache-2.0",
   "type": "module",
   "main": "dist/index.js",
@@ -20,7 +20,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aionix-labs/aionixone-sdk.git"
+    "url": "git+https://github.com/aionixone/aionixone-sdk.git"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

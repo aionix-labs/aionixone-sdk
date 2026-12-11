@@ -73,6 +73,17 @@ AccessPolicyStatement = TypedDict("AccessPolicyStatement", {
     "targets": Required["NonEmptySet[PolicyTargetPattern]"],
 })
 
+AnswerIamClientAuthorizationRequestAllow = TypedDict("AnswerIamClientAuthorizationRequestAllow", {
+    "decision": Required["Literal[\"allow\"]"],
+    "resourceUid": Required["ResourceUid"],
+})
+
+AnswerIamClientAuthorizationRequestDeny = TypedDict("AnswerIamClientAuthorizationRequestDeny", {
+    "decision": Required["Literal[\"deny\"]"],
+})
+
+type AnswerIamClientAuthorizationRequest = AnswerIamClientAuthorizationRequestAllow | AnswerIamClientAuthorizationRequestDeny
+
 AuthAccessPolicyResource = TypedDict("AuthAccessPolicyResource", {
     "apiVersion": Required["Literal[\"v1\"]"],
     "metadata": Required["ResourceMetadata"],
@@ -388,6 +399,41 @@ IamAccessPolicyTargetOption = TypedDict("IamAccessPolicyTargetOption", {
     "target": Required["OperationTargetDeclFact"],
 })
 
+IamClientAuthorizationAnswer = TypedDict("IamClientAuthorizationAnswer", {
+    "redirectTo": Required["str"],
+})
+
+IamClientAuthorizationAttemptViewAllowed = TypedDict("IamClientAuthorizationAttemptViewAllowed", {
+    "access": Required["Literal[\"allowed\"]"],
+    "clientHost": Required["str"],
+    "clientName": NotRequired["None | str"],
+    "expiresAt": Required["Timestamp"],
+    "redirectHost": Required["str"],
+    "resourceTrn": Required["Trn"],
+    "resourceUid": Required["ResourceUid"],
+})
+
+IamClientAuthorizationAttemptViewDenied = TypedDict("IamClientAuthorizationAttemptViewDenied", {
+    "access": Required["Literal[\"denied\"]"],
+})
+
+IamClientAuthorizationAttemptViewAbsent = TypedDict("IamClientAuthorizationAttemptViewAbsent", {
+    "access": Required["Literal[\"absent\"]"],
+})
+
+type IamClientAuthorizationAttemptView = IamClientAuthorizationAttemptViewAllowed | IamClientAuthorizationAttemptViewDenied | IamClientAuthorizationAttemptViewAbsent
+
+IamClientAuthorizationView = TypedDict("IamClientAuthorizationView", {
+    "authorizationUid": Required["ResourceUid"],
+    "clientHost": Required["str"],
+    "clientName": NotRequired["None | str"],
+    "createdAt": Required["Timestamp"],
+    "expiresAt": Required["Timestamp"],
+    "lastUsedAt": Required["Timestamp"],
+    "redirectHost": Required["str"],
+    "resourceTrn": Required["Trn"],
+})
+
 IamCurrentUserContext = TypedDict("IamCurrentUserContext", {
     "access": Required["IamUserAccessSummary"],
     "authentication": Required["IamUserAuthenticationSummary"],
@@ -650,6 +696,10 @@ PrincipalSet = TypedDict("PrincipalSet", {
 ReissueActivationResponse = TypedDict("ReissueActivationResponse", {
     "activation": Required["ChallengeIssued"],
     "mutation": Required["IamUserMutationResponse"],
+})
+
+RevokeIamClientAuthorizationResponse = TypedDict("RevokeIamClientAuthorizationResponse", {
+    "revokedAt": Required["Timestamp"],
 })
 
 RevokeIdentityProviderSecretRequest = TypedDict("RevokeIdentityProviderSecretRequest", {

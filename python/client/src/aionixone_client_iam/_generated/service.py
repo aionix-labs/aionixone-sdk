@@ -1754,6 +1754,66 @@ class IamUserResource:
             timeout=timeout,
         ))
 
+    def client_authorization_answer(
+        self,
+        attempt_id: str,
+        body: _types_iam.AnswerIamClientAuthorizationRequest,
+        /,
+        *,
+        timeout: float | None = None,
+    ) -> _types_iam.IamClientAuthorizationAnswer:
+        """Answer a client's authorization request
+
+        Allow or deny an outside client's authorization request as the authenticated User who took it up
+
+        Replay: not declared; an attempt with an unknown result is not retried.
+        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Conflict`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Auth_IamAuthenticationProofInvalid`.
+
+        Args:
+            attempt_id: The attempt the decision page was opened for
+            body: The request body.
+            timeout: The time budget of the whole call in seconds, retries and waits included.
+
+        Raises:
+            AionixCallError: When a call fails, summarized over its attempts.
+        """
+        return _typing.cast("_types_iam.IamClientAuthorizationAnswer", self._engine.call(
+            _catalog.IAM_USER_CLIENT_AUTHORIZATION_ANSWER,
+            path={"attempt_id": attempt_id},
+            query={},
+            body=body,
+            timeout=timeout,
+        ))
+
+    def client_authorization_continue(
+        self,
+        attempt_id: str,
+        /,
+        *,
+        timeout: float | None = None,
+    ) -> _types_iam.IamClientAuthorizationAttemptView:
+        """Take up a client's authorization request
+
+        Take up an outside client's authorization request as the authenticated User and read what it asks
+
+        Replay: not declared; an attempt with an unknown result is not retried.
+        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Conflict`, `Auth_IamAuthenticationProofInvalid`.
+
+        Args:
+            attempt_id: The attempt the decision page was opened for
+            timeout: The time budget of the whole call in seconds, retries and waits included.
+
+        Raises:
+            AionixCallError: When a call fails, summarized over its attempts.
+        """
+        return _typing.cast("_types_iam.IamClientAuthorizationAttemptView", self._engine.call(
+            _catalog.IAM_USER_CLIENT_AUTHORIZATION_CONTINUE,
+            path={"attempt_id": attempt_id},
+            query={},
+            body=None,
+            timeout=timeout,
+        ))
+
     def create(
         self,
         body: _types_iam.CreatePendingUserRequest,
@@ -1870,6 +1930,99 @@ class IamUserResource:
             cursor = _page.get("nextCursor")
             if cursor is None:
                 return
+
+    def current_client_authorization_list(
+        self,
+        *,
+        sort: _types_core.CollectionSort | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+        resource_trn: str | None = None,
+        timeout: float | None = None,
+    ) -> _types_core.OffsetPage[_types_iam.IamClientAuthorizationView]:
+        """List current IAM User client authorizations
+
+        List one page of the client authorizations of the authenticated User that are in force
+
+        Replay: has no effect; retried after an attempt with an unknown result.
+        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Conflict`.
+
+        Args:
+            sort: Ordering; omitted means the collection's default order.
+            limit: Page size, between one and the shared maximum.
+            offset: Row offset, counted from zero.
+            resource_trn: Only authorizations for this resource.
+            timeout: The time budget of the whole call in seconds, retries and waits included.
+
+        Raises:
+            AionixCallError: When a call fails, summarized over its attempts.
+        """
+        return _typing.cast("_types_core.OffsetPage[_types_iam.IamClientAuthorizationView]", self._engine.call(
+            _catalog.IAM_USER_CURRENT_CLIENT_AUTHORIZATION_LIST,
+            path={},
+            query={"sort": sort, "limit": limit, "offset": offset, "resourceTrn": resource_trn},
+            body=None,
+            timeout=timeout,
+        ))
+
+    def current_client_authorization_list_iter(
+        self,
+        *,
+        sort: _types_core.CollectionSort | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+        resource_trn: str | None = None,
+        timeout: float | None = None,
+    ) -> Iterator[_types_iam.IamClientAuthorizationView]:
+        """Every item of `iam.user.current_client_authorization_list`, page after page, starting from the query given; `limit` is the size of every page.
+
+        Each page is one call with its own time budget and retries.
+
+        Args:
+            sort: Ordering; omitted means the collection's default order.
+            limit: Page size, between one and the shared maximum.
+            offset: Row offset, counted from zero.
+            resource_trn: Only authorizations for this resource.
+            timeout: The time budget of each page's call in seconds, retries and waits included.
+
+        Raises:
+            AionixCallError: When a call fails, summarized over its attempts.
+        """
+        while True:
+            _page = self.current_client_authorization_list(sort=sort, limit=limit, offset=offset, resource_trn=resource_trn, timeout=timeout)
+            yield from _page["items"]
+            if not _page["hasMore"]:
+                return
+            offset = (offset or 0) + len(_page["items"])
+
+    def current_client_authorization_revoke(
+        self,
+        authorization_uid: _types_core.ResourceUid,
+        /,
+        *,
+        timeout: float | None = None,
+    ) -> _types_iam.RevokeIamClientAuthorizationResponse:
+        """Revoke a current IAM User client authorization
+
+        End one client authorization of the authenticated User and every credential issued under it
+
+        Replay: not declared; an attempt with an unknown result is not retried.
+        Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Conflict`, `Auth_IamResourceNotFound`.
+
+        Args:
+            authorization_uid: One client authorization of the authenticated User
+            timeout: The time budget of the whole call in seconds, retries and waits included.
+
+        Raises:
+            AionixCallError: When a call fails, summarized over its attempts.
+        """
+        return _typing.cast("_types_iam.RevokeIamClientAuthorizationResponse", self._engine.call(
+            _catalog.IAM_USER_CURRENT_CLIENT_AUTHORIZATION_REVOKE,
+            path={"authorization_uid": authorization_uid},
+            query={},
+            body=None,
+            timeout=timeout,
+        ))
 
     def current_read(
         self,

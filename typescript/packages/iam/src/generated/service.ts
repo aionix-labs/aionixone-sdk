@@ -3,10 +3,10 @@
 import { encodePathParam, withQuery } from '@aionixone/client-core';
 import type { CallEngine, CallOptions, KeyedCallOptions } from '@aionixone/client-core';
 import { OPERATIONS } from './catalog.js';
-import type { IamAccessGroupAccessGrantListQuery, IamAccessGroupAccessGrantListResponse, IamAccessGroupListQuery, IamAccessGroupListResponse, IamAccessGroupReadResponse, IamAccessGroupReferenceListQuery, IamAccessGroupReferenceListResponse, IamAccessPolicyListQuery, IamAccessPolicyListResponse, IamAccessPolicyReadResponse, IamAuthenticationOidcCodeExchangeResponse, IamAuthenticationOidcProviderListResponse, IamAuthenticationOidcStartResponse, IamAuthenticationPasswordLoginResponse, IamAuthenticationPasswordPolicyReadResponse, IamAuthenticationPasswordResetCompleteResponse, IamAuthorizationAccessPolicyTargetListQuery, IamAuthorizationAccessPolicyTargetListResponse, IamIdentityProviderCallbackEndpointReadResponse, IamIdentityProviderListQuery, IamIdentityProviderListResponse, IamIdentityProviderReadResponse, IamIdentityProviderSecretReplaceResponse, IamIdentityProviderSecretRevokeResponse, IamRoleBindingListQuery, IamRoleBindingListResponse, IamRoleBindingReadResponse, IamRoleListResponse, IamRoleReadResponse, IamServiceAccountAccessGrantListQuery, IamServiceAccountAccessGrantListResponse, IamServiceAccountAccessKeyIssueResponse, IamServiceAccountAccessKeyListQuery, IamServiceAccountAccessKeyListResponse, IamServiceAccountAccessKeyRevokeResponse, IamServiceAccountCredentialRevokeResponse, IamServiceAccountListQuery, IamServiceAccountListResponse, IamServiceAccountReadResponse, IamServiceAccountReferenceListQuery, IamServiceAccountReferenceListResponse, IamTenantAccessCheckResponse, IamTenantAccessGenerateResponse, IamTenantAuthorizationExplainResponse, IamTenantIamStatusReadResponse, IamTenantRenameResponse, IamUserAccessGrantListQuery, IamUserAccessGrantListResponse, IamUserActivateResponse, IamUserActivationReissueResponse, IamUserCreateResponse, IamUserCredentialRevokeResponse, IamUserCurrentAccessGrantListQuery, IamUserCurrentAccessGrantListResponse, IamUserCurrentReadResponse, IamUserDisableResponse, IamUserEnableResponse, IamUserExternalIdentityDisableResponse, IamUserExternalIdentityLinkStartResponse, IamUserExternalIdentityListResponse, IamUserListQuery, IamUserListResponse, IamUserLogoutResponse, IamUserPasswordReplaceResponse, IamUserPasswordResetStartResponse, IamUserReadResponse, IamUserRemovalBlockerListQuery, IamUserRemovalBlockerListResponse, IamUserRetireResponse } from './types.js';
+import type { IamAccessGroupAccessGrantListQuery, IamAccessGroupAccessGrantListResponse, IamAccessGroupListQuery, IamAccessGroupListResponse, IamAccessGroupReadResponse, IamAccessGroupReferenceListQuery, IamAccessGroupReferenceListResponse, IamAccessPolicyListQuery, IamAccessPolicyListResponse, IamAccessPolicyReadResponse, IamAuthenticationOidcCodeExchangeResponse, IamAuthenticationOidcProviderListResponse, IamAuthenticationOidcStartResponse, IamAuthenticationPasswordLoginResponse, IamAuthenticationPasswordPolicyReadResponse, IamAuthenticationPasswordResetCompleteResponse, IamAuthorizationAccessPolicyTargetListQuery, IamAuthorizationAccessPolicyTargetListResponse, IamIdentityProviderCallbackEndpointReadResponse, IamIdentityProviderListQuery, IamIdentityProviderListResponse, IamIdentityProviderReadResponse, IamIdentityProviderSecretReplaceResponse, IamIdentityProviderSecretRevokeResponse, IamRoleBindingListQuery, IamRoleBindingListResponse, IamRoleBindingReadResponse, IamRoleListResponse, IamRoleReadResponse, IamServiceAccountAccessGrantListQuery, IamServiceAccountAccessGrantListResponse, IamServiceAccountAccessKeyIssueResponse, IamServiceAccountAccessKeyListQuery, IamServiceAccountAccessKeyListResponse, IamServiceAccountAccessKeyRevokeResponse, IamServiceAccountCredentialRevokeResponse, IamServiceAccountListQuery, IamServiceAccountListResponse, IamServiceAccountReadResponse, IamServiceAccountReferenceListQuery, IamServiceAccountReferenceListResponse, IamTenantAccessCheckResponse, IamTenantAccessGenerateResponse, IamTenantAuthorizationExplainResponse, IamTenantIamStatusReadResponse, IamTenantRenameResponse, IamUserAccessGrantListQuery, IamUserAccessGrantListResponse, IamUserActivateResponse, IamUserActivationReissueResponse, IamUserClientAuthorizationAnswerResponse, IamUserClientAuthorizationContinueResponse, IamUserCreateResponse, IamUserCredentialRevokeResponse, IamUserCurrentAccessGrantListQuery, IamUserCurrentAccessGrantListResponse, IamUserCurrentClientAuthorizationListQuery, IamUserCurrentClientAuthorizationListResponse, IamUserCurrentClientAuthorizationRevokeResponse, IamUserCurrentReadResponse, IamUserDisableResponse, IamUserEnableResponse, IamUserExternalIdentityDisableResponse, IamUserExternalIdentityLinkStartResponse, IamUserExternalIdentityListResponse, IamUserListQuery, IamUserListResponse, IamUserLogoutResponse, IamUserPasswordReplaceResponse, IamUserPasswordResetStartResponse, IamUserReadResponse, IamUserRemovalBlockerListQuery, IamUserRemovalBlockerListResponse, IamUserRetireResponse } from './types.js';
 import type { AccessCredentialId, ActivateUserWithPasswordRequest, ChangeOwnPasswordRequest, CompletePasswordResetRequest, ExchangeOidcCodeRequest, PasswordLoginRequest } from "@aionixone/client-types/authn";
 import type { ResourceUid } from "@aionixone/client-types/core";
-import type { CheckAccessRequest, CreatePendingUserRequest, ExplainAuthorizationRequest, GenerateAccessRequest, IamUserMutationRequest, IssueServiceAccountAccessKeyRequest, RevokeIdentityProviderSecretRequest, RevokeServiceAccountAccessKeyRequest, RevokeServiceAccountCredentialsRequest, RotateIdentityProviderSecretRequest, StartExternalIdentityLinkRequest, StartIamOidcLoginRequest, UpdateIamTenantDisplayNameRequest } from "@aionixone/client-types/iam";
+import type { AnswerIamClientAuthorizationRequest, CheckAccessRequest, CreatePendingUserRequest, ExplainAuthorizationRequest, GenerateAccessRequest, IamUserMutationRequest, IssueServiceAccountAccessKeyRequest, RevokeIdentityProviderSecretRequest, RevokeServiceAccountAccessKeyRequest, RevokeServiceAccountCredentialsRequest, RotateIdentityProviderSecretRequest, StartExternalIdentityLinkRequest, StartIamOidcLoginRequest, UpdateIamTenantDisplayNameRequest } from "@aionixone/client-types/iam";
 
 /** The `iam` service. */
 export class IamService {
@@ -993,6 +993,39 @@ export class IamUserResource {
   }
 
   /**
+   * Answer a client's authorization request
+   *
+   * Allow or deny an outside client's authorization request as the authenticated User who took it up
+   *
+   * Replay: not declared; an attempt with an unknown result is not retried.
+   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Conflict`, `Internal_PayloadTooLarge`, `Internal_UnsupportedMediaType`, `Auth_IamAuthenticationProofInvalid`.
+   *
+   * @param attemptId The attempt the decision page was opened for
+   * @param body The request body.
+   * @param options Call options.
+   * @throws {AionixCallError} when the call fails, summarized over its attempts.
+   */
+  clientAuthorizationAnswer(attemptId: string, body: AnswerIamClientAuthorizationRequest, options?: CallOptions): Promise<IamUserClientAuthorizationAnswerResponse> {
+    return this.#engine.call<IamUserClientAuthorizationAnswerResponse>(OPERATIONS.iam_user_client_authorization_answer, { path: `/users/current/client-authorization-attempts/${encodePathParam(attemptId)}/answer`, body }, options);
+  }
+
+  /**
+   * Take up a client's authorization request
+   *
+   * Take up an outside client's authorization request as the authenticated User and read what it asks
+   *
+   * Replay: not declared; an attempt with an unknown result is not retried.
+   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Conflict`, `Auth_IamAuthenticationProofInvalid`.
+   *
+   * @param attemptId The attempt the decision page was opened for
+   * @param options Call options.
+   * @throws {AionixCallError} when the call fails, summarized over its attempts.
+   */
+  clientAuthorizationContinue(attemptId: string, options?: CallOptions): Promise<IamUserClientAuthorizationContinueResponse> {
+    return this.#engine.call<IamUserClientAuthorizationContinueResponse>(OPERATIONS.iam_user_client_authorization_continue, { path: `/users/current/client-authorization-attempts/${encodePathParam(attemptId)}/continue` }, options);
+  }
+
+  /**
    * Create pending IAM User
    *
    * Create pending user
@@ -1057,6 +1090,56 @@ export class IamUserResource {
       if (page.nextCursor == null) return;
       cursor = page.nextCursor;
     }
+  }
+
+  /**
+   * List current IAM User client authorizations
+   *
+   * List one page of the client authorizations of the authenticated User that are in force
+   *
+   * Replay: has no effect; retried after an attempt with an unknown result.
+   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Conflict`.
+   *
+   * @param query The query, by wire names.
+   * @param options Call options.
+   * @throws {AionixCallError} when the call fails, summarized over its attempts.
+   */
+  currentClientAuthorizationList(query?: IamUserCurrentClientAuthorizationListQuery, options?: CallOptions): Promise<IamUserCurrentClientAuthorizationListResponse> {
+    return this.#engine.call<IamUserCurrentClientAuthorizationListResponse>(OPERATIONS.iam_user_current_client_authorization_list, { path: withQuery(`/users/current/client-authorizations`, query) }, options);
+  }
+
+  /**
+   * Every item of `iam.user.current_client_authorization_list`, page after page, starting from `query`.
+   * Each page is one call with its own time budget and retries.
+   *
+   * @param query The query of the first page; `limit` is the size of every page.
+   * @param options Call options of every page.
+   */
+  async *currentClientAuthorizationListIter(query?: IamUserCurrentClientAuthorizationListQuery, options?: CallOptions): AsyncGenerator<IamUserCurrentClientAuthorizationListResponse['items'][number], void, undefined> {
+    let offset = query?.offset ?? 0;
+    for (;;) {
+      const response = await this.currentClientAuthorizationList({ ...query, offset }, options);
+      const page = response;
+      yield* page.items;
+      if (!page.hasMore) return;
+      offset += page.items.length;
+    }
+  }
+
+  /**
+   * Revoke a current IAM User client authorization
+   *
+   * End one client authorization of the authenticated User and every credential issued under it
+   *
+   * Replay: not declared; an attempt with an unknown result is not retried.
+   * Declared errors: `Internal_Unauthorized`, `Internal_PermissionDenied`, `Internal_ValidationFailed`, `Internal_ServiceUnavailable`, `Internal_SystemError`, `Internal_DatabaseError`, `Internal_DatabaseConnectionError`, `Internal_InvalidState`, `Internal_Conflict`, `Auth_IamResourceNotFound`.
+   *
+   * @param authorizationUid One client authorization of the authenticated User
+   * @param options Call options.
+   * @throws {AionixCallError} when the call fails, summarized over its attempts.
+   */
+  currentClientAuthorizationRevoke(authorizationUid: ResourceUid, options?: CallOptions): Promise<IamUserCurrentClientAuthorizationRevokeResponse> {
+    return this.#engine.call<IamUserCurrentClientAuthorizationRevokeResponse>(OPERATIONS.iam_user_current_client_authorization_revoke, { path: `/users/current/client-authorizations/${encodePathParam(authorizationUid)}/revoke` }, options);
   }
 
   /**

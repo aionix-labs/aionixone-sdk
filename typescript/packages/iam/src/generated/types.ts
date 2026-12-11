@@ -3,7 +3,7 @@
 import type { LogoutResponse, OidcAuthorizationStartResponse, PasswordPolicyView, UserStatus } from "@aionixone/client-types/authn";
 import type { SystemRoleCatalog, SystemRoleDefinition } from "@aionixone/client-types/authz";
 import type { AionixService, CollectionSort, OffsetPage, OperationId, PathPrefix, ProviderFilter, SearchTerm, TagSelector } from "@aionixone/client-types/core";
-import type { AuthResourceObservation, AuthenticateUserResponse, BeginPasswordResetResponse, CheckAccessResponse, CreatePendingUserResponse, DisableExternalUserBindingResponse, ExplainAuthorizationResponse, GenerateAccessResponse, GetIamStatusResponse, IamAccessGrantPage, IamAccessPolicyTargetCatalogPage, IamCurrentUserContext, IamManagedUserResponse, IamPrincipalReferencePage, IamResourceSummaryPage, IamServiceAccountAccessKeyMetadata, IamTenantMutationResponse, IamUserDirectoryPage, IamUserMutationResponse, IdentityProviderCallbackEndpointResponse, IdentityProviderSecretMutationResponse, IssueServiceAccountAccessKeyResponse, ListExternalUserBindingsResponse, ListIamOidcLoginProvidersResponse, ReissueActivationResponse, RevokeServiceAccountAccessKeyResponse, RevokeServiceAccountCredentialsResponse, RevokeUserCredentialsResponse } from "@aionixone/client-types/iam";
+import type { AuthResourceObservation, AuthenticateUserResponse, BeginPasswordResetResponse, CheckAccessResponse, CreatePendingUserResponse, DisableExternalUserBindingResponse, ExplainAuthorizationResponse, GenerateAccessResponse, GetIamStatusResponse, IamAccessGrantPage, IamAccessPolicyTargetCatalogPage, IamClientAuthorizationAnswer, IamClientAuthorizationAttemptView, IamClientAuthorizationView, IamCurrentUserContext, IamManagedUserResponse, IamPrincipalReferencePage, IamResourceSummaryPage, IamServiceAccountAccessKeyMetadata, IamTenantMutationResponse, IamUserDirectoryPage, IamUserMutationResponse, IdentityProviderCallbackEndpointResponse, IdentityProviderSecretMutationResponse, IssueServiceAccountAccessKeyResponse, ListExternalUserBindingsResponse, ListIamOidcLoginProvidersResponse, ReissueActivationResponse, RevokeIamClientAuthorizationResponse, RevokeServiceAccountAccessKeyResponse, RevokeServiceAccountCredentialsResponse, RevokeUserCredentialsResponse } from "@aionixone/client-types/iam";
 
 /** The result of `iam.access-group.access_grant_list`. */
 export type IamAccessGroupAccessGrantListResponse = IamAccessGrantPage;
@@ -367,6 +367,12 @@ export type IamUserActivateResponse = AuthenticateUserResponse;
 /** The result of `iam.user.activation_reissue`. */
 export type IamUserActivationReissueResponse = ReissueActivationResponse;
 
+/** The result of `iam.user.client_authorization_answer`. */
+export type IamUserClientAuthorizationAnswerResponse = IamClientAuthorizationAnswer;
+
+/** The result of `iam.user.client_authorization_continue`. */
+export type IamUserClientAuthorizationContinueResponse = IamClientAuthorizationAttemptView;
+
 /** The result of `iam.user.create`. */
 export type IamUserCreateResponse = CreatePendingUserResponse;
 
@@ -387,6 +393,32 @@ export interface IamUserCurrentAccessGrantListQuery {
    */
   readonly cursor?: string | null;
 }
+
+/** The result of `iam.user.current_client_authorization_list`. */
+export type IamUserCurrentClientAuthorizationListResponse = OffsetPage<IamClientAuthorizationView>;
+
+/** The query of `iam.user.current_client_authorization_list`, by wire names. */
+export interface IamUserCurrentClientAuthorizationListQuery {
+  /**
+   * Ordering; omitted means the collection's default order.
+   */
+  readonly sort?: CollectionSort | null;
+  /**
+   * Page size, between one and the shared maximum.
+   */
+  readonly limit?: number | null;
+  /**
+   * Row offset, counted from zero.
+   */
+  readonly offset?: number | null;
+  /**
+   * Only authorizations for this resource.
+   */
+  readonly resourceTrn?: string | null;
+}
+
+/** The result of `iam.user.current_client_authorization_revoke`. */
+export type IamUserCurrentClientAuthorizationRevokeResponse = RevokeIamClientAuthorizationResponse;
 
 /** The result of `iam.user.current_read`. */
 export type IamUserCurrentReadResponse = IamCurrentUserContext;
